@@ -177,7 +177,6 @@ class NotificationService:
         notification_type: NotificationType,
         title: str,
         message: str,
-        event_id: Optional[UUID] = None,
         attendance_id: Optional[UUID] = None
     ) -> Notification:
         """
@@ -188,7 +187,6 @@ class NotificationService:
             notification_type: Type of notification
             title: Notification title
             message: Notification message
-            event_id: Optional related event ID
             attendance_id: Optional related attendance record ID
             
         Returns:
@@ -196,7 +194,6 @@ class NotificationService:
         """
         notification = Notification(
             user_id=user_id,
-            event_id=event_id,
             attendance_id=attendance_id,
             type=notification_type,
             title=title,

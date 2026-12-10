@@ -19,6 +19,12 @@ class AssignmentStatus(str, enum.Enum):
     NEEDS_CHANGES = "NEEDS_CHANGES"
 
 
+class AssignmentSource(str, enum.Enum):
+    """Source of assignment origin."""
+    ADMIN_ASSIGNED = "ADMIN_ASSIGNED"
+    VOLUNTEER_SELECTED = "VOLUNTEER_SELECTED"
+
+
 class ActivityAssignment(Base):
     """
     Activity assignment to a volunteer.
@@ -34,7 +40,15 @@ class ActivityAssignment(Base):
     # Foreign keys
     activity_id = Column(UUID(as_uuid=True), ForeignKey("activities.id", ondelete="CASCADE"), nullable=False)
     user_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
-    assigned_by = Column(UUID(as_uuid=True), ForeignKey("users.id"), nullable=False)
+    assigned_by = Column(UUID(as_uuid=True), ForeignKey("users.id"), nullable=True)
+    
+    # Assignment source
+    source = Column(
+        SQLEnum(AssignmentSource, name="assignment_source"),
+        nullable=False,
+        default=AssignmentSource.ADMIN_ASSIGNED,
+        server_default=None
+    )
     
     # Status
     status = Column(
@@ -64,3 +78,9 @@ class ActivityAssignment(Base):
     __table_args__ = (
         UniqueConstraint("activity_id", "user_id", name="uq_activity_assignment"),
     )
+    
+    def __init__(self, **kwargs):
+        """Initialize assignment with source default if not provided."""
+        if 'source' not in kwargs:
+            kwargs['source'] = AssignmentSource.ADMIN_ASSIGNED
+        super().__init__(**kwargs)

@@ -122,6 +122,23 @@ async def create_ticket(
             }
         )
     
+    # Create EMERGENCY_CREATED notification (non-blocking)
+    try:
+        from app.services.notification_service import NotificationService
+        from app.models.notification import NotificationType
+        notification_service = NotificationService(db)
+        await notification_service.create_notification(
+            user_id=uuid.UUID(user_id),
+            notification_type=NotificationType.EMERGENCY_CREATED,
+            title="Emergency Leave Request Submitted",
+            message=f"Your emergency leave request has been submitted. Reason: {reason}",
+            attendance_id=uuid.UUID(attendance_id)
+        )
+    except Exception as e:
+        # Log notification creation failure but don't fail the ticket creation
+        import logging
+        logging.warning(f"Failed to create EMERGENCY_CREATED notification: {str(e)}")
+    
     return CreateTicketResponse(
         ticket_id=str(ticket.id),
         status=ticket.status
@@ -357,6 +374,23 @@ async def approve_ticket(
     
     await db.commit()
     
+    # Create EMERGENCY_APPROVED notification (non-blocking)
+    try:
+        from app.services.notification_service import NotificationService
+        from app.models.notification import NotificationType
+        notification_service = NotificationService(db)
+        await notification_service.create_notification(
+            user_id=ticket.user_id,
+            notification_type=NotificationType.EMERGENCY_APPROVED,
+            title="Emergency Leave Approved",
+            message="Your emergency leave request has been approved.",
+            attendance_id=ticket.attendance_id
+        )
+    except Exception as e:
+        # Log notification creation failure but don't fail the approval
+        import logging
+        logging.warning(f"Failed to create EMERGENCY_APPROVED notification: {str(e)}")
+    
     return {
         "success": True,
         "message": "Emergency ticket approved successfully.",
@@ -423,6 +457,23 @@ async def reject_ticket(
     ticket.admin_notes = admin_notes
     
     await db.commit()
+    
+    # Create EMERGENCY_REJECTED notification (non-blocking)
+    try:
+        from app.services.notification_service import NotificationService
+        from app.models.notification import NotificationType
+        notification_service = NotificationService(db)
+        await notification_service.create_notification(
+            user_id=ticket.user_id,
+            notification_type=NotificationType.EMERGENCY_REJECTED,
+            title="Emergency Leave Rejected",
+            message=f"Your emergency leave request has been rejected. Reason: {admin_notes}",
+            attendance_id=ticket.attendance_id
+        )
+    except Exception as e:
+        # Log notification creation failure but don't fail the rejection
+        import logging
+        logging.warning(f"Failed to create EMERGENCY_REJECTED notification: {str(e)}")
     
     return {
         "success": True,
@@ -494,6 +545,23 @@ async def cancel_ticket(
     ticket.status = TicketStatus.CANCELLED
     
     await db.commit()
+    
+    # Create EMERGENCY_CANCELLED notification (non-blocking)
+    try:
+        from app.services.notification_service import NotificationService
+        from app.models.notification import NotificationType
+        notification_service = NotificationService(db)
+        await notification_service.create_notification(
+            user_id=ticket.user_id,
+            notification_type=NotificationType.EMERGENCY_CANCELLED,
+            title="Emergency Leave Cancelled",
+            message="Your emergency leave request has been cancelled.",
+            attendance_id=ticket.attendance_id
+        )
+    except Exception as e:
+        # Log notification creation failure but don't fail the cancellation
+        import logging
+        logging.warning(f"Failed to create EMERGENCY_CANCELLED notification: {str(e)}")
     
     return {
         "success": True,

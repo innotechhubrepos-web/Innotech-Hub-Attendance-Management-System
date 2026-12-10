@@ -258,18 +258,58 @@ async def test_get_activity_not_found(admin_token, override_get_db):
 
 
 @pytest.mark.asyncio
-async def test_patch_activities_endpoint_not_available(admin_token, override_get_db):
-    """Test PATCH /activities/{id} - Endpoint not available (FR-31: Activities NOT editable)."""
+async def test_patch_activity_draft_success(admin_token, override_get_db):
+    """Test PATCH /activities/{id} - Update DRAFT activity succeeds (FR-31)."""
     token = admin_token
     
-    # Create activity first
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
         create_response = await client.post(
             "/activities",
             json={
                 "session_id": None,
                 "title": "Test Activity",
-                "description": "Test",
+                "description": "Original description",
+                "category": "Testing",
+                "priority": "LOW"
+            },
+            headers={"Authorization": f"Bearer {token}"}
+        )
+        activity_id = create_response.json()["id"]
+        status = create_response.json()["status"]
+        assert status == "DRAFT"  # Newly created activities start in DRAFT
+        
+        # Update DRAFT activity - should succeed
+        response = await client.patch(
+            f"/activities/{activity_id}",
+            json={
+                "title": "Updated Activity",
+                "description": "Updated description",
+                "priority": "HIGH"
+            },
+            headers={"Authorization": f"Bearer {token}"}
+        )
+    
+    assert response.status_code == 200
+    data = response.json()
+    assert data["title"] == "Updated Activity"
+    assert data["description"] == "Updated description"
+    assert data["priority"] == "HIGH"
+    assert data["status"] == "DRAFT"  # Status unchanged
+
+
+@pytest.mark.asyncio
+async def test_patch_activity_published_fails(admin_token, override_get_db):
+    """Test PATCH /activities/{id} - Update PUBLISHED activity fails (FR-31: immutable)."""
+    token = admin_token
+    
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        # Create activity
+        create_response = await client.post(
+            "/activities",
+            json={
+                "session_id": None,
+                "title": "Test Activity",
+                "description": "Original",
                 "category": "Testing",
                 "priority": "LOW"
             },
@@ -277,15 +317,121 @@ async def test_patch_activities_endpoint_not_available(admin_token, override_get
         )
         activity_id = create_response.json()["id"]
         
-        # Try to PATCH - endpoint should not exist (405 or 404)
+        # Publish it
+        await client.post(
+            f"/activities/{activity_id}/publish",
+            headers={"Authorization": f"Bearer {token}"}
+        )
+        
+        # Try to PATCH published activity - should fail
         response = await client.patch(
             f"/activities/{activity_id}",
             json={"title": "New Title"},
             headers={"Authorization": f"Bearer {token}"}
         )
     
-    # Should return 404 or 405 (method not allowed)
-    assert response.status_code in [404, 405]
+    assert response.status_code == 409
+    data = response.json()
+    assert data["detail"]["code"] == "ACTIVITY_CANNOT_BE_UPDATED"
+
+
+@pytest.mark.asyncio
+async def test_patch_activity_cancelled_fails(admin_token, override_get_db):
+    """Test PATCH /activities/{id} - Update CANCELLED activity fails (FR-31: immutable)."""
+    token = admin_token
+    
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        # Create activity
+        create_response = await client.post(
+            "/activities",
+            json={
+                "session_id": None,
+                "title": "Test Activity",
+                "description": "Original",
+                "category": "Testing",
+                "priority": "LOW"
+            },
+            headers={"Authorization": f"Bearer {token}"}
+        )
+        activity_id = create_response.json()["id"]
+        
+        # Cancel it
+        await client.post(
+            f"/activities/{activity_id}/cancel",
+            json={"reason": "Test cancellation"},
+            headers={"Authorization": f"Bearer {token}"}
+        )
+        
+        # Try to PATCH cancelled activity - should fail
+        response = await client.patch(
+            f"/activities/{activity_id}",
+            json={"title": "New Title"},
+            headers={"Authorization": f"Bearer {token}"}
+        )
+    
+    assert response.status_code == 409
+    data = response.json()
+    assert data["detail"]["code"] == "ACTIVITY_CANNOT_BE_UPDATED"
+
+
+@pytest.mark.asyncio
+async def test_patch_activity_archived_fails(admin_token, override_get_db):
+    """Test PATCH /activities/{id} - Update ARCHIVED activity fails (FR-31: immutable)."""
+    token = admin_token
+    
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        # Create activity
+        create_response = await client.post(
+            "/activities",
+            json={
+                "session_id": None,
+                "title": "Test Activity",
+                "description": "Original",
+                "category": "Testing",
+                "priority": "LOW"
+            },
+            headers={"Authorization": f"Bearer {token}"}
+        )
+        activity_id = create_response.json()["id"]
+        
+        # Publish first (required before archiving)
+        await client.post(
+            f"/activities/{activity_id}/publish",
+            headers={"Authorization": f"Bearer {token}"}
+        )
+        
+        # Archive it
+        await client.post(
+            f"/activities/{activity_id}/archive",
+            headers={"Authorization": f"Bearer {token}"}
+        )
+        
+        # Try to PATCH archived activity - should fail
+        response = await client.patch(
+            f"/activities/{activity_id}",
+            json={"title": "New Title"},
+            headers={"Authorization": f"Bearer {token}"}
+        )
+    
+    assert response.status_code == 409
+    data = response.json()
+    assert data["detail"]["code"] == "ACTIVITY_CANNOT_BE_UPDATED"
+
+
+@pytest.mark.asyncio
+async def test_patch_activity_requires_admin(member_token, override_get_db):
+    """Test PATCH /activities/{id} - Member role rejected (admin only)."""
+    token = member_token
+    fake_id = str(uuid4())
+    
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        response = await client.patch(
+            f"/activities/{fake_id}",
+            json={"title": "New Title"},
+            headers={"Authorization": f"Bearer {token}"}
+        )
+    
+    assert response.status_code == 403
 
 
 @pytest.mark.asyncio
@@ -660,7 +806,7 @@ async def test_choose_activity_as_member_success(
     # Verify assignment created
     assert data["activity_id"] == str(activity.id)
     assert data["user_id"] == str(test_member_user.id)
-    assert data["assigned_by"] == str(test_member_user.id)  # Self-assignment
+    assert data["assigned_by"] is None  # Volunteer selection has no admin
     assert data["status"] == "ASSIGNED"
 
 

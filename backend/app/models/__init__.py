@@ -17,6 +17,7 @@ from app.models.spoofing_event import SpoofingEvent
 from app.models.member_device import MemberDevice
 from app.models.synchronized_operation import SynchronizedOperation
 from app.models.backup_metadata import BackupMetadata
+from app.models.volunteer_block import VolunteerBlock, BlockStatus
 
 __all__ = [
     "Base",
@@ -41,4 +42,6 @@ __all__ = [
     "MemberDevice",
     "SynchronizedOperation",
     "BackupMetadata",
+    "VolunteerBlock",
+    "BlockStatus",
 ]

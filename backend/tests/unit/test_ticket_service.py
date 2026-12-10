@@ -397,7 +397,8 @@ async def test_approve_ticket_success():
     assert response["success"] is True
     assert ticket.status == TicketStatus.APPROVED
     assert ticket.reviewed_by is not None
-    db.commit.assert_called_once()
+    # commit is called (can be multiple times now due to notifications)
+    assert db.commit.call_count >= 1
 
 
 @pytest.mark.asyncio
@@ -496,7 +497,8 @@ async def test_reject_ticket_success():
     assert response["success"] is True
     assert ticket.status == TicketStatus.REJECTED
     assert ticket.admin_notes == "Reason"
-    db.commit.assert_called_once()
+    # commit is called (can be multiple times now due to notifications)
+    assert db.commit.call_count >= 1
 
 
 @pytest.mark.asyncio
@@ -578,7 +580,8 @@ async def test_cancel_ticket_success():
     
     assert response["success"] is True
     assert ticket.status == TicketStatus.CANCELLED
-    db.commit.assert_called_once()
+    # commit is called (can be multiple times now due to notifications)
+    assert db.commit.call_count >= 1
 
 
 @pytest.mark.asyncio

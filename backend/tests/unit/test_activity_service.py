@@ -6,7 +6,7 @@ from fastapi import HTTPException
 from app.services import activity_service
 from app.schemas.activity import ActivityCreate, ActivityUpdate
 from app.models.activity import ActivityStatus, ActivityPriority
-from app.models.activity_assignment import AssignmentStatus
+from app.models.activity_assignment import AssignmentStatus, AssignmentSource
 
 
 # ============================================================================
@@ -306,8 +306,38 @@ async def test_update_activity_wrong_owner(test_db, test_admin_user, test_member
 
 
 @pytest.mark.asyncio
+async def test_update_activity_published_error(test_db, test_admin_user):
+    """Test: 409 when trying to update published activity (FR-31: immutable)."""
+    data = ActivityCreate(
+        session_id=None,
+        title="To Be Published",
+        description="Will publish",
+        category="Testing",
+        priority="LOW"
+    )
+    activity = await activity_service.create_activity(data, test_admin_user.id, test_db)
+    
+    activity.status = ActivityStatus.PUBLISHED
+    await test_db.commit()
+    await test_db.refresh(activity)
+    
+    update_data = ActivityUpdate(title="Should Fail")
+    
+    with pytest.raises(HTTPException) as exc_info:
+        await activity_service.update_activity(
+            activity.id,
+            update_data,
+            test_admin_user.id,
+            test_db
+        )
+    
+    assert exc_info.value.status_code == 409
+    assert exc_info.value.detail["code"] == "ACTIVITY_CANNOT_BE_UPDATED"
+
+
+@pytest.mark.asyncio
 async def test_update_activity_cancelled_error(test_db, test_admin_user):
-    """Test: 409 when trying to update cancelled activity."""
+    """Test: 409 when trying to update cancelled activity (FR-31: immutable)."""
     data = ActivityCreate(
         session_id=None,
         title="To Be Cancelled",
@@ -332,12 +362,12 @@ async def test_update_activity_cancelled_error(test_db, test_admin_user):
         )
     
     assert exc_info.value.status_code == 409
-    assert exc_info.value.detail["code"] == "ACTIVITY_CANCELLED"
+    assert exc_info.value.detail["code"] == "ACTIVITY_CANNOT_BE_UPDATED"
 
 
 @pytest.mark.asyncio
 async def test_update_activity_archived_error(test_db, test_admin_user):
-    """Test: 409 when trying to update archived activity."""
+    """Test: 409 when trying to update archived activity (FR-31: immutable)."""
     data = ActivityCreate(
         session_id=None,
         title="To Be Archived",
@@ -362,7 +392,7 @@ async def test_update_activity_archived_error(test_db, test_admin_user):
         )
     
     assert exc_info.value.status_code == 409
-    assert exc_info.value.detail["code"] == "ACTIVITY_ARCHIVED"
+    assert exc_info.value.detail["code"] == "ACTIVITY_CANNOT_BE_UPDATED"
 
 
 # ============================================================================
@@ -764,7 +794,8 @@ async def test_choose_activity_success(test_db, test_admin_user, test_member_use
     
     assert assignment.activity_id == activity.id
     assert assignment.user_id == test_member_user.id
-    assert assignment.assigned_by == test_member_user.id
+    assert assignment.assigned_by is None  # Volunteer selection has no admin
+    assert assignment.source == AssignmentSource.VOLUNTEER_SELECTED  # Volunteer-selected
     assert assignment.status == AssignmentStatus.ASSIGNED
 
 

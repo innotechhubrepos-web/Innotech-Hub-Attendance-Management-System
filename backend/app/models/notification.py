@@ -51,8 +51,6 @@ class Notification(Base):
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     user_id = Column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), 
                      nullable=False, index=True)
-    event_id = Column(UUID(as_uuid=True), ForeignKey("events.id", ondelete="SET NULL"), 
-                      nullable=True, index=True)
     attendance_id = Column(UUID(as_uuid=True), ForeignKey("attendance_records.id", ondelete="SET NULL"), 
                           nullable=True)
     

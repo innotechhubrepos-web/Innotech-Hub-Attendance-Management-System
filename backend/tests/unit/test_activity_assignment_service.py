@@ -49,7 +49,11 @@ async def test_assign_members_success_single():
     mock_result3 = MagicMock()
     mock_result3.scalars.return_value.all.return_value = []
     
-    mock_db.execute.side_effect = [mock_result1, mock_result2, mock_result3]
+    # Fourth execute: check active assignments (has_active_assignment)
+    mock_result4 = MagicMock()
+    mock_result4.scalar_one_or_none.return_value = None  # No active assignment
+    
+    mock_db.execute.side_effect = [mock_result1, mock_result2, mock_result3, mock_result4]
     
     # Mock audit service by patching at import location
     with patch('app.services.audit_log_service.record_event', new_callable=AsyncMock):
@@ -65,7 +69,8 @@ async def test_assign_members_success_single():
     assert result[0].user_id == member_id
     assert result[0].activity_id == activity_id
     assert result[0].assigned_by == admin_id
-    mock_db.commit.assert_called_once()
+    # commit is called (can be multiple times now due to notifications)
+    assert mock_db.commit.call_count >= 1
 
 
 @pytest.mark.asyncio
@@ -95,7 +100,17 @@ async def test_assign_members_success_multiple():
     mock_result3 = MagicMock()
     mock_result3.scalars.return_value.all.return_value = []
     
-    mock_db.execute.side_effect = [mock_result1, mock_result2, mock_result3]
+    # Four calls to has_active_assignment (one for each member)
+    mock_result4 = MagicMock()
+    mock_result4.scalar_one_or_none.return_value = None
+    
+    mock_result5 = MagicMock()
+    mock_result5.scalar_one_or_none.return_value = None
+    
+    mock_result6 = MagicMock()
+    mock_result6.scalar_one_or_none.return_value = None
+    
+    mock_db.execute.side_effect = [mock_result1, mock_result2, mock_result3, mock_result4, mock_result5, mock_result6]
     
     with patch('app.services.audit_log_service.record_event', new_callable=AsyncMock):
         data = AssignmentCreate(member_ids=member_ids)
@@ -332,7 +347,11 @@ async def test_assign_members_partial_duplicates():
     mock_result3 = MagicMock()
     mock_result3.scalars.return_value.all.return_value = [mock_existing]
     
-    mock_db.execute.side_effect = [mock_result1, mock_result2, mock_result3]
+    # has_active_assignment check for member2 (member1 is already assigned to same activity)
+    mock_result4 = MagicMock()
+    mock_result4.scalar_one_or_none.return_value = None
+    
+    mock_db.execute.side_effect = [mock_result1, mock_result2, mock_result3, mock_result4]
     
     with patch('app.services.audit_log_service.record_event', new_callable=AsyncMock):
         data = AssignmentCreate(member_ids=[member1_id, member2_id])
@@ -373,7 +392,14 @@ async def test_assign_members_audit_logging():
     mock_result3 = MagicMock()
     mock_result3.scalars.return_value.all.return_value = []
     
-    mock_db.execute.side_effect = [mock_result1, mock_result2, mock_result3]
+    # Two calls to has_active_assignment
+    mock_result4 = MagicMock()
+    mock_result4.scalar_one_or_none.return_value = None
+    
+    mock_result5 = MagicMock()
+    mock_result5.scalar_one_or_none.return_value = None
+    
+    mock_db.execute.side_effect = [mock_result1, mock_result2, mock_result3, mock_result4, mock_result5]
     
     with patch('app.services.audit_log_service.record_event', new_callable=AsyncMock) as mock_audit:
         data = AssignmentCreate(member_ids=member_ids)

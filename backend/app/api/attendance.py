@@ -29,6 +29,20 @@ async def check_in(
     db: AsyncSession = Depends(get_db)
 ):
     """Check in to a session (member only)."""
+    from fastapi import HTTPException, status
+    from app.services.block_service import BlockService
+    
+    # Check if volunteer is blocked
+    block_service = BlockService(db)
+    if await block_service.is_volunteer_blocked(current_user.id):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail={
+                "code": "VOLUNTEER_BLOCKED",
+                "message": "You are currently blocked from participating in events"
+            }
+        )
+    
     attendance = await attendance_service.check_in(
         session_id=session_id,
         member_id=current_user.id,

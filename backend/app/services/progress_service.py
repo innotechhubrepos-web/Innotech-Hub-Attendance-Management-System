@@ -228,6 +228,31 @@ async def submit_for_review(
     await db.commit()
     await db.refresh(assignment)
     
+    # Create ACTIVITY_COMPLETED notification (non-blocking)
+    try:
+        from app.services.notification_service import NotificationService
+        from app.models.notification import NotificationType
+        from app.models.activity import Activity
+        
+        # Fetch activity to get title
+        result = await db.execute(
+            select(Activity).where(Activity.id == assignment.activity_id)
+        )
+        activity = result.scalar_one_or_none()
+        activity_title = activity.title if activity else "Activity"
+        
+        notification_service = NotificationService(db)
+        await notification_service.create_notification(
+            user_id=member_id,
+            notification_type=NotificationType.ACTIVITY_COMPLETED,
+            title="Work Submitted for Review",
+            message=f"Your work on '{activity_title}' has been submitted for review."
+        )
+    except Exception as e:
+        # Log notification creation failure but don't fail the submission
+        import logging
+        logging.warning(f"Failed to create ACTIVITY_COMPLETED notification: {str(e)}")
+    
     return assignment
 
 

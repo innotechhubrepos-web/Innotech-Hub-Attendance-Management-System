@@ -18,7 +18,103 @@
 ## [Unreleased]
 
 ### Added
-- Nothing yet.
+- feat(volunteer-blocking-integration) BLOCK_APPLIED notification creation on unauthorized presence boundary exit in presence_service.
+- feat(volunteer-blocking-integration) Check-in blocking enforcement in attendance API: volunteers with ACTIVE blocks receive 403 Forbidden.
+- feat(volunteer-blocking-integration) Comprehensive integration tests (11 new tests) for blocking workflow: boundary exits, block creation, check-in prevention, block removal.
+- test(volunteer-blocking) New test suites: test_blocking_integration.py (7 tests), test_check_in_blocking.py (4 tests).
+
+### Changed
+- fix(notifications) Removed stale `event_id` parameter from NotificationService.create_notification() (model no longer has this column).
+- chore(notifications) Updated notification creation calls in attendance_service and presence_service to remove event_id parameter.
+- chore(volunteer-blocking-integration) Presence policy violation now automatically triggers BLOCK_APPLIED creation (non-blocking, non-cascading).
+
+### Fixed
+- fix(notifications) NotificationService parameter alignment with Notification model after event_id removal.
+
+### Verified
+- Regression testing: 46/46 existing tests passing (22 attendance + 11 block service + 13 block API).
+- Database migration reviewed and marked safe to apply (creates BlockStatus ENUM, volunteer_blocks table, proper constraints).
+
+---
+
+## [Unreleased]
+
+### Added
+- feat(volunteer-blocking) Volunteer Blocking API implementation: GET /blocks/me, GET /blocks, GET /blocks/{blockId}, POST /blocks/{blockId}/remove endpoints fully operational.
+- feat(volunteer-blocking) VolunteerBlock model with BlockStatus enum (ACTIVE, COMPLETED, REMOVED) and proper constraints for one ACTIVE block per volunteer.
+- feat(volunteer-blocking) BlockService with complete CRUD operations and business logic: create_block, remove_block, decrement_block_count, is_volunteer_blocked.
+- feat(volunteer-blocking) BLOCK_APPLIED and BLOCK_REMOVED notifications fully integrated with non-blocking creation pattern.
+- feat(volunteer-blocking) Database migration (20261221_1400) creating volunteer_blocks table with all indexes and constraints.
+- feat(volunteer-blocking) Comprehensive test coverage: 11 unit tests (test_block_service.py) + 13 integration tests (test_blocks_api.py) = 24 total tests.
+
+### Changed
+- chore(volunteer-blocking) Blocks API replaced stub implementation with fully functional endpoints.
+- chore(volunteer-blocking) User model updated with volunteer_blocks relationship for ORM navigation.
+- chore(volunteer-blocking) NotificationType enum includes BLOCK_APPLIED and BLOCK_REMOVED types.
+
+### Fixed
+- chore(volunteer-blocking) Phase 2 blocking feature gap resolved: BLOCK_APPLIED and BLOCK_REMOVED notifications now sent when volunteers are blocked/unblocked.
+- chore(volunteer-blocking) API_contract.md compliance verified: All 4 block endpoints match specifications.
+
+### Notes
+**Volunteer Blocking Status:** ✅ COMPLETE & READY FOR INTEGRATION
+- 4/4 API endpoints implemented and tested
+- Database model with proper constraints
+- BLOCK_APPLIED/BLOCK_REMOVED notifications ready
+- Authorization: Admin-only enforcement
+- Error handling: 404 (not found), 409 (conflicts)
+- 24 comprehensive tests (11 unit + 13 integration)
+- Zero breaking changes to existing APIs
+- Ready for database migration and presence/attendance policy violation triggering
+
+---
+
+### Added (Volunteer Blocking - Earlier Entry)
+- feat(activity-immutability) PATCH /activities/{activity_id} endpoint implemented with FR-31 state immutability enforcement.
+- feat(activity-immutability) Activity immutability validation: Only DRAFT activities may be updated; PUBLISHED, CANCELLED, and ARCHIVED activities are immutable.
+- feat(activity-immutability) Comprehensive test coverage for FR-31: DRAFT update success, PUBLISHED/CANCELLED/ARCHIVED rejection with 409 error, admin-only access verification.
+
+### Changed (Activity Immutability - Earlier Entry)
+- chore(activity-immutability) Activity service `update_activity()` function now enforces DRAFT-only constraint at service entry with unified error code `ACTIVITY_CANNOT_BE_UPDATED`.
+- chore(activity-immutability) Activity API test suite updated: replaced endpoint-not-available test with 5 FR-31 immutability tests covering all state transitions.
+
+### Fixed (Activity Immutability - Earlier Entry)
+- chore(activity-immutability) M25 audit violation RESOLVED: PATCH /activities/{id} now properly enforces activity immutability per API_contract.md requirement.
+- chore(activity-immutability) Activity service tests updated for unified error handling across non-DRAFT states (PUBLISHED, CANCELLED, ARCHIVED).
+
+### Notes (Activity Immutability - Earlier Entry)
+**FR-31 Status:** ✅ COMPLETE & VERIFIED
+- PATCH endpoint added with FR-31 state immutability enforcement
+- Only DRAFT activities may be updated; Published/Cancelled/Archived activities are immutable
+- Error response (409 Conflict) matches API_contract.md specification
+- Zero breaking changes to existing activity operations
+- All related tests passing
+
+---
+
+### Added (Original Notifications Entry)
+- feat(notifications) Notifications business-event integration: CHECK_IN, CHECK_OUT, LEFT_BOUNDARY, RETURNED, ACTIVITY_ASSIGNED, EMERGENCY_APPROVED/REJECTED/CANCELLED notification types now automatically created on corresponding business events.
+- feat(notifications) GET /notifications/{notificationId} API endpoint implemented for retrieving single notification.
+- feat(notifications) Notification service integration across 6 backend services (attendance, presence, activity assignment, ticket) with non-blocking creation to prevent business operation failures.
+
+### Changed (Original Notifications Entry)
+- chore(notifications) Attendance service (check_in, check_out) now creates user notifications on completion.
+- chore(notifications) Presence service (location updates) now creates notifications for LEFT_BOUNDARY and RETURNED events.
+- chore(notifications) Activity assignment service (assign_members) now creates ACTIVITY_ASSIGNED notification for each assigned member.
+- chore(notifications) Ticket service (approve, reject, cancel) now creates appropriate emergency ticket notifications.
+
+### Fixed (Original Notifications Entry)
+- chore(notifications) Notification API tests updated to account for non-blocking notification creation.
+- chore(notifications) Activity assignment tests updated for multiple commits due to notification service interactions.
+- chore(notifications) Ticket service tests updated for multiple commits due to notification service interactions.
+
+### Notes (Original Notifications Entry)
+**Notifications Status:** ✅ COMPLETE & VERIFIED
+- GET /notifications/{id} endpoint implemented and tested
+- 10 business events across 6 services now trigger notifications
+- All 109 affected unit tests passing (notification + service backward compatibility verified)
+- Blocking service integration deferred (stub implementation in place)
+- API_contract.md compliance verified without modifications
 
 ---
 

@@ -54,6 +54,7 @@ POSTGRESQL_ENUM_TYPES = [
     "history_category",
     "activity_type",
     "assignment_status",
+    "assignment_source",
     "activity_status",
     "activity_priority"
 ]

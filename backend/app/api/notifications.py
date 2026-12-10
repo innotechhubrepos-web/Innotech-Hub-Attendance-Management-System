@@ -68,6 +68,35 @@ async def list_notifications(
     }
 
 
+@router.get("/{notification_id}")
+async def get_notification(
+    notification_id: UUID,
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db)
+):
+    """
+    Retrieve a single notification by ID.
+    
+    Per API_contract.md: Returns notification details if it belongs to the authenticated user.
+    Authorization: User can only view their own notifications.
+    """
+    service = NotificationService(db)
+    
+    notification = await service.get_notification(notification_id, current_user.id)
+    
+    if not notification:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail={"code": "NOT_FOUND", "message": "Notification not found"}
+        )
+    
+    return {
+        "success": True,
+        "message": "Notification retrieved successfully.",
+        "data": _serialize_notification(notification)
+    }
+
+
 @router.patch("/{notification_id}/read")
 async def mark_notification_read(
     notification_id: UUID,

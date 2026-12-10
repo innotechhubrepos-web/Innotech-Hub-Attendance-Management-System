@@ -7,7 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
 from app.core.security import get_current_user, require_admin
-from app.schemas.activity import ActivityCreate, ActivityRead
+from app.schemas.activity import ActivityCreate, ActivityRead, ActivityUpdate
 from app.services import activity_service
 
 router = APIRouter()
@@ -62,6 +62,23 @@ async def get_activity(
 ):
     """Get activity by ID."""
     activity = await activity_service.get_activity(activity_id, db)
+    return activity
+
+
+@router.patch("/{activity_id}", response_model=ActivityRead)
+async def update_activity(
+    activity_id: UUID,
+    data: ActivityUpdate,
+    current_user = Depends(require_admin),
+    db: AsyncSession = Depends(get_db)
+):
+    """
+    Update an activity (admin only).
+    
+    FR-31: Only activities in DRAFT state may be updated.
+    Published, Cancelled, and Archived activities are immutable.
+    """
+    activity = await activity_service.update_activity(activity_id, data, current_user.id, db)
     return activity
 
 

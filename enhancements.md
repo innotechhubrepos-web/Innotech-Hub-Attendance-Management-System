@@ -22,6 +22,7 @@ sentences — put longer reasoning in the Rationale column.
 | 2026-07-20 | Claude (docs setup) | Frontend | Consider adding Flutter mobile client | Explicitly deferred per project decision — web-first for now | Deferred — later phase |
 | 2026-10-29 | Kiro (My Activities Fix) | Backend / Frontend | Add GET /attendance/current-session endpoint | Enables automatic active session detection for My Activities workflow; backend authoritative | Accepted |
 | 2026-10-29 | Kiro (My Activities Fix) | Backend / Frontend | Add GET /attendance/current-session endpoint | Enables automatic active session detection for My Activities workflow without URL query parameters; backend authoritative about session membership | Accepted |
+| 2026-12-21 | Kiro (Volunteer Blocking Notifications) | Backend | Add BLOCK_AUTO_COMPLETED notification | When a volunteer block auto-completes (remaining_events reaches zero), notify the volunteer of block expiration; not specified in API contract but would improve UX | Deferred — Phase 2+ enhancement |
 
 ## Status definitions
 

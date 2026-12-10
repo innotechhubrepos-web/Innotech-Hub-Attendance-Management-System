@@ -174,6 +174,23 @@ async def check_in(
     await db.commit()
     await db.refresh(attendance)
 
+    # Create notification for successful check-in (non-blocking)
+    try:
+        from app.services.notification_service import NotificationService
+        from app.models.notification import NotificationType
+        notification_service = NotificationService(db)
+        await notification_service.create_notification(
+            user_id=member_id,
+            notification_type=NotificationType.CHECK_IN,
+            title="Check-In Successful",
+            message=f"You have checked in to the session. Status: {final_status.value}",
+            attendance_id=attendance.id
+        )
+    except Exception as e:
+        # Log notification creation failure but don't fail the check-in
+        import logging
+        logging.warning(f"Failed to create CHECK_IN notification: {str(e)}")
+
     return attendance
 async def save_photo(photo_file: UploadFile, member_id: UUID, session_id: UUID) -> str:
     """Save uploaded photo and return path."""
@@ -360,7 +377,8 @@ async def associate_photo_with_checkin(
     upload = result.scalar_one_or_none()
     
     if upload:
-     upload.associated_checkin_id = attendance_id
+        upload.associated_checkin_id = attendance_id
+        await db.commit()
 
 
 async def get_attendance_history(member_id: UUID, db: AsyncSession):
@@ -469,5 +487,22 @@ async def check_out(
     
     await db.commit()
     await db.refresh(attendance)
+    
+    # Create notification for successful check-out (non-blocking)
+    try:
+        from app.services.notification_service import NotificationService
+        from app.models.notification import NotificationType
+        notification_service = NotificationService(db)
+        await notification_service.create_notification(
+            user_id=member_id,
+            notification_type=NotificationType.CHECK_OUT,
+            title="Check-Out Successful",
+            message=f"You have checked out. Attendance duration: {attendance.attendance_duration_minutes} minutes",
+            attendance_id=attendance.id
+        )
+    except Exception as e:
+        # Log notification creation failure but don't fail the check-out
+        import logging
+        logging.warning(f"Failed to create CHECK_OUT notification: {str(e)}")
     
     return attendance

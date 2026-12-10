@@ -8,11 +8,42 @@ from fastapi import HTTPException, status
 from sqlalchemy import select, and_
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import joinedload
+from sqlalchemy.exc import IntegrityError
 
 from app.models.activity import Activity, ActivityStatus
 from app.models.activity_assignment import ActivityAssignment, AssignmentStatus
 from app.models.user import User
 from app.schemas.activity_assignment import AssignmentCreate
+
+
+async def has_active_assignment(user_id: UUID, db: AsyncSession) -> bool:
+    """
+    Check if user has any active assignment (ASSIGNED, IN_PROGRESS, UNDER_REVIEW).
+    
+    Active statuses are those that occupy the volunteer's global active-assignment slot.
+    This is a preliminary application-level check; the database constraint provides
+    the final enforcement.
+    
+    Args:
+        user_id: Volunteer to check
+        db: Database session
+        
+    Returns:
+        True if user has at least one active assignment, False otherwise
+    """
+    result = await db.execute(
+        select(ActivityAssignment).where(
+            and_(
+                ActivityAssignment.user_id == user_id,
+                ActivityAssignment.status.in_([
+                    AssignmentStatus.ASSIGNED,
+                    AssignmentStatus.IN_PROGRESS,
+                    AssignmentStatus.UNDER_REVIEW
+                ])
+            )
+        ).limit(1)  # Only need to know if one exists
+    )
+    return result.scalar_one_or_none() is not None
 
 
 async def assign_members(
@@ -27,8 +58,13 @@ async def assign_members(
     Business rules:
     - Activity must be in PUBLISHED state
     - Only admins can assign activities
-    - Duplicate assignments prevented by unique constraint
-    - Creates independent assignment for each member
+    - Duplicate assignments to same activity prevented by unique constraint
+    - GLOBAL: Each volunteer can have only ONE active assignment
+    
+    Safe IntegrityError handling:
+    - Application checks for active assignments first (application layer)
+    - Database index constraint provides final enforcement (database layer)
+    - If constraint violated despite app check, rollback + return 409
     
     Args:
         activity_id: Activity to assign
@@ -41,7 +77,7 @@ async def assign_members(
         
     Raises:
         HTTPException 404: Activity not found
-        HTTPException 409: Activity not published
+        HTTPException 409: Activity not published, duplicate for same activity, or active assignment exists
         HTTPException 400: Member not found or invalid
     """
     # Fetch activity
@@ -89,7 +125,7 @@ async def assign_members(
             }
         )
     
-    # Check for existing assignments
+    # Check for existing assignments to same activity (duplicate prevention)
     result = await db.execute(
         select(ActivityAssignment).where(
             and_(
@@ -113,6 +149,23 @@ async def assign_members(
             }
         )
     
+    # NEW: Application-layer check for active assignments (defensive check)
+    # This prevents most conflicts, but database constraint is the final safety mechanism
+    members_with_active = []
+    for member_id in new_member_ids:
+        if await has_active_assignment(member_id, db):
+            members_with_active.append(member_id)
+    
+    if members_with_active:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail={
+                "code": "ACTIVE_ASSIGNMENT_EXISTS",
+                "message": "Cannot assign: member(s) have active assignments",
+                "member_ids": [str(mid) for mid in members_with_active]
+            }
+        )
+    
     # Create assignments
     assignments = []
     now = datetime.now(timezone.utc)
@@ -129,7 +182,46 @@ async def assign_members(
         db.add(assignment)
         assignments.append(assignment)
     
-    await db.flush()
+    # CRITICAL: Use try/except for IntegrityError at flush time
+    # This catches constraint violations from concurrent requests
+    try:
+        await db.flush()
+    except IntegrityError as e:
+        # Must rollback failed transaction immediately
+        await db.rollback()
+        
+        # Extract constraint name from the original asyncpg error
+        # asyncpg provides constraint_name directly
+        constraint_name = None
+        if hasattr(e, 'orig') and e.orig is not None:
+            # asyncpg error has constraint_name attribute
+            if hasattr(e.orig, 'constraint_name'):
+                constraint_name = e.orig.constraint_name
+        
+        # Map constraint name to business logic error
+        if constraint_name == 'idx_active_assignment_per_user':
+            # OUR constraint: global one-active-assignment violated
+            # This can happen if another concurrent request created an assignment
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail={
+                    "code": "ACTIVE_ASSIGNMENT_EXISTS",
+                    "message": "Cannot assign: member already has active assignment (concurrent request)"
+                }
+            )
+        elif constraint_name == 'uq_activity_assignment':
+            # Existing constraint: duplicate assignment to same activity (should not happen, already checked)
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail={
+                    "code": "DUPLICATE_ASSIGNMENTS",
+                    "message": "Member already assigned to this activity (concurrent request)"
+                }
+            )
+        else:
+            # UNKNOWN IntegrityError - preserve for investigation
+            # Re-raise so error logging captures the original constraint name and details
+            raise
     
     # M21: Audit admin assignment for each member
     from app.services.audit_log_service import record_event
@@ -157,6 +249,25 @@ async def assign_members(
             pass
     
     await db.commit()
+    
+    # Create notifications for assigned members (non-blocking)
+    try:
+        from app.services.notification_service import NotificationService
+        from app.models.notification import NotificationType
+        notification_service = NotificationService(db)
+        
+        for member_id in new_member_ids:
+            await notification_service.create_notification(
+                user_id=member_id,
+                notification_type=NotificationType.ACTIVITY_ASSIGNED,
+                title="Activity Assigned",
+                message=f"You have been assigned to: {activity.title}",
+                event_id=activity.session_id if hasattr(activity, 'session_id') else None
+            )
+    except Exception as e:
+        # Log notification creation failure but don't fail the assignment
+        import logging
+        logging.warning(f"Failed to create ACTIVITY_ASSIGNED notification: {str(e)}")
     
     # Refresh to get relationships
     for assignment in assignments:

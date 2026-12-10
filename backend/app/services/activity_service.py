@@ -5,6 +5,7 @@ from typing import Optional, List
 from datetime import datetime, timezone
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, or_
+from sqlalchemy.exc import IntegrityError
 from fastapi import HTTPException, status
 
 from app.models.activity import Activity, ActivityStatus, ActivityPriority
@@ -198,17 +199,11 @@ async def update_activity(
             detail={"code": "ACTIVITY_NOT_FOUND", "message": "Activity not found"}
         )
     
-    # Check status - cannot update cancelled or archived activities
-    if activity.status == ActivityStatus.CANCELLED:
+    # FR-31: Only DRAFT activities may be updated
+    if activity.status != ActivityStatus.DRAFT:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
-            detail={"code": "ACTIVITY_CANCELLED", "message": "Cannot update cancelled activity"}
-        )
-    
-    if activity.status == ActivityStatus.ARCHIVED:
-        raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
-            detail={"code": "ACTIVITY_ARCHIVED", "message": "Cannot update archived activity"}
+            detail={"code": "ACTIVITY_CANNOT_BE_UPDATED", "message": "Activity cannot be updated in its current state"}
         )
     
     # Update fields if provided in update_data
@@ -799,11 +794,15 @@ async def choose_activity(
     Member self-assigns to a published activity (member only) with M21 audit logging.
     
     Business rules:
-    - Activity must exist
-    - Activity status must be PUBLISHED
+    - Activity must exist and be PUBLISHED
     - Activity must belong to a session (session_id not null)
-    - Member must not already have an assignment for this activity
-    - Creates ActivityAssignment with assigned_by = member_id (self-assignment)
+    - Member must not already have assignment for this activity
+    - GLOBAL: Member can have only ONE active assignment
+    
+    Safe IntegrityError handling:
+    - Application checks for active assignments first (application layer)
+    - Database index constraint provides final enforcement (database layer)
+    - If constraint violated despite app check, rollback + return 409
     
     Args:
         activity_id: Activity ID to choose
@@ -814,10 +813,11 @@ async def choose_activity(
         Created ActivityAssignment object
         
     Raises:
-        404: Activity not found
-        409: Activity not published, no session, or already assigned
+        HTTPException 404: Activity not found
+        HTTPException 409: Activity not published, not in session, already assigned, or has active assignment
     """
     from app.models.activity_assignment import ActivityAssignment, AssignmentStatus
+    from app.services.activity_assignment_service import has_active_assignment
     
     # Fetch activity
     result = await db.execute(select(Activity).where(Activity.id == activity_id))
@@ -843,7 +843,7 @@ async def choose_activity(
             detail={"code": "ACTIVITY_NOT_IN_SESSION", "message": "Activity must belong to a session"}
         )
     
-    # Check for existing assignment (duplicate prevention)
+    # Check for existing assignment to same activity (duplicate prevention)
     result = await db.execute(
         select(ActivityAssignment).where(
             ActivityAssignment.activity_id == activity_id,
@@ -858,18 +858,72 @@ async def choose_activity(
             detail={"code": "ALREADY_ASSIGNED", "message": "You are already assigned to this activity"}
         )
     
+    # NEW: Application-layer check for active assignments (defensive check)
+    # This prevents most conflicts, but database constraint is the final safety mechanism
+    if await has_active_assignment(member_id, db):
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail={
+                "code": "ACTIVE_ASSIGNMENT_EXISTS",
+                "message": "Cannot select while another activity is in progress"
+            }
+        )
+    
     # Create self-assignment
+    from app.models.activity_assignment import AssignmentSource
+    
     assignment = ActivityAssignment(
         activity_id=activity_id,
         user_id=member_id,
-        assigned_by=member_id,  # Member assigns themselves
+        assigned_by=None,  # Volunteer selection has no administrator
+        source=AssignmentSource.VOLUNTEER_SELECTED,  # Explicit volunteer selection
         status=AssignmentStatus.ASSIGNED,
         created_at=datetime.now(timezone.utc),
         updated_at=datetime.now(timezone.utc)
     )
     
     db.add(assignment)
-    await db.flush()
+    
+    # CRITICAL: Use try/except for IntegrityError at flush time
+    # This catches constraint violations from concurrent requests
+    try:
+        await db.flush()
+    except IntegrityError as e:
+        # Must rollback failed transaction immediately
+        await db.rollback()
+        
+        # Extract constraint name from the original asyncpg error
+        # asyncpg provides constraint_name directly
+        constraint_name = None
+        if hasattr(e, 'orig') and e.orig is not None:
+            # asyncpg error has constraint_name attribute
+            if hasattr(e.orig, 'constraint_name'):
+                constraint_name = e.orig.constraint_name
+        
+        # Map constraint name to business logic error
+        if constraint_name == 'idx_active_assignment_per_user':
+            # OUR constraint: global one-active-assignment violated
+            # This can happen if another concurrent request created an assignment
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail={
+                    "code": "ACTIVE_ASSIGNMENT_EXISTS",
+                    "message": "Cannot select while another activity is in progress (concurrent request)"
+                }
+            )
+        elif constraint_name == 'uq_activity_assignment':
+            # Existing constraint: duplicate assignment to same activity (should not happen, already checked)
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail={
+                    "code": "ALREADY_ASSIGNED",
+                    "message": "You are already assigned to this activity (concurrent request)"
+                }
+            )
+        else:
+            # UNKNOWN IntegrityError - preserve for investigation
+            # Re-raise so error logging captures the original constraint name and details
+            raise
     
     # M21: Audit self-assignment
     from app.services.audit_log_service import record_event
@@ -897,6 +951,22 @@ async def choose_activity(
     
     await db.commit()
     await db.refresh(assignment)
+    
+    # Create ACTIVITY_ASSIGNED notification for volunteer self-selection (non-blocking)
+    try:
+        from app.services.notification_service import NotificationService
+        from app.models.notification import NotificationType
+        notification_service = NotificationService(db)
+        await notification_service.create_notification(
+            user_id=member_id,
+            notification_type=NotificationType.ACTIVITY_ASSIGNED,
+            title="Activity Selected",
+            message=f"You have selected: {activity.title}"
+        )
+    except Exception as e:
+        # Log notification creation failure but don't fail the assignment
+        import logging
+        logging.warning(f"Failed to create ACTIVITY_ASSIGNED notification for self-selection: {str(e)}")
     
     return assignment
 
