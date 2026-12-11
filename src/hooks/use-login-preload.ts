@@ -1,5 +1,5 @@
 /**
- * Login-Time Preload Hook — Offline Data Initialization
+ * Login-Time Preload Hook ï¿½ Offline Data Initialization
  *
  * On successful member login, preloads and persists:
  * 1. The member's eligible session to cached_sessions
@@ -55,5 +55,5 @@ export function useLoginPreload(): void {
         logger.warn(`[useLoginPreload] Activities fetch failed:`, activitiesQuery.error)
       }
     }
-  }, [isAuthenticated, eventsQuery.isSuccess, activitiesQuery.isSuccess, eventsQuery.isError, activitiesQuery.isError, eventsQuery.error, activitiesQuery.error])
+  }, [isAuthenticated, eventsQuery.isSuccess, activitiesQuery.isSuccess, eventsQuery.isError, activitiesQuery.isError, eventsQuery.error, activitiesQuery.error, eventsQuery.data?.length, activitiesQuery.data?.length])
 }

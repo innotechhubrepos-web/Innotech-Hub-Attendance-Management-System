@@ -9,8 +9,8 @@
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { useLoginPreload } from '@/hooks/use-login-preload'
-import * as useEventsModule from '@/hooks/use-events'
-import * as useMemberActivitiesModule from '@/hooks/use-member-activities'
+import * as _useEventsModule from '@/hooks/use-events'
+import * as _useMemberActivitiesModule from '@/hooks/use-member-activities'
 import { clearAllCachedSessions, clearCachedMemberActivities } from '@/lib/db/offline-db'
 
 describe('Login Preload - Hook Integration', () => {
@@ -31,7 +31,6 @@ describe('Login Preload - Hook Integration', () => {
 
   it('verifies MemberDashboardPage imports and calls useLoginPreload', async () => {
     const dashboardModule = await import('@/pages/member/MemberDashboardPage')
-    const source = dashboardModule.toString()
     
     // Check that the component is exported
     expect(dashboardModule.MemberDashboardPage).toBeDefined()

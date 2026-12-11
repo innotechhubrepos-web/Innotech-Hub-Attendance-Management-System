@@ -95,8 +95,7 @@ async function getCachedResource(url: string): Promise<ArrayBuffer | null> {
         resolve(result ? result.data : null)
       }
     })
-  } catch (error) {
-    console.warn(`[WASM Cache] Failed to get cached resource ${url}:`, error)
+  } catch {
     return null
   }
 }
@@ -129,8 +128,8 @@ async function cacheResource(
         resolve()
       }
     })
-  } catch (error) {
-    console.warn(`[WASM Cache] Failed to cache resource ${url}:`, error)
+  } catch {
+    // Silently fail caching
   }
 }
 
@@ -157,7 +156,6 @@ async function fetchResource(url: string): Promise<ArrayBuffer> {
     // Network failed, try cache
     const cached = await getCachedResource(url)
     if (cached) {
-      console.info(`[WASM Cache] Using cached resource: ${url}`)
       return cached
     }
 
@@ -191,28 +189,22 @@ export function preloadWasmResources(): Promise<void> {
  */
 async function loadWasmResourcesInBackground(): Promise<void> {
   if (!navigator.onLine) {
-    console.info('[WASM Cache] App is offline at startup, skipping pre-load')
     return
   }
 
-  console.info('[WASM Cache] Pre-loading WASM resources...')
-
-  const results = await Promise.allSettled(
+  await Promise.allSettled(
     WASM_RESOURCES.map((url) =>
       fetchResource(url)
         .then(() => {
-          console.debug(`[WASM Cache] Pre-loaded: ${url}`)
+          // Resource loaded successfully
         })
-        .catch((error) => {
-          console.warn(`[WASM Cache] Failed to pre-load ${url}:`, error)
+        .catch(() => {
+          // Resource failed to load, continue with others
         })
     )
   )
 
-  const successCount = results.filter((r) => r.status === 'fulfilled').length
-  console.info(
-    `[WASM Cache] Pre-load complete: ${successCount}/${WASM_RESOURCES.length} resources loaded`
-  )
+  // Pre-load complete
 }
 
 /**
@@ -286,8 +278,8 @@ export function initializeFetchInterceptor(): void {
       const mimeType = response.headers.get('content-type') || 'application/octet-stream'
 
       // Cache for offline use (non-blocking)
-      cacheResource(url, data, mimeType).catch((err) => {
-        console.debug(`[WASM Cache] Failed to cache ${url}:`, err)
+      cacheResource(url, data, mimeType).catch(() => {
+        // Cache failure is non-critical
       })
 
       // Return the network response
@@ -300,9 +292,8 @@ export function initializeFetchInterceptor(): void {
           'X-Cached': 'false',
         },
       })
-    } catch (error) {
+    } catch {
       // Fall back to original fetch for error handling
-      console.debug(`[WASM Cache] Fetch interceptor error, falling back: ${error}`)
       return originalFetch(input, init)
     }
   }) as typeof fetch
@@ -324,12 +315,11 @@ export async function clearWasmCache(): Promise<void> {
       }
 
       request.onsuccess = () => {
-        console.info('[WASM Cache] Cache cleared')
         resolve()
       }
     })
-  } catch (error) {
-    console.warn('[WASM Cache] Failed to clear cache:', error)
+  } catch {
+    // Clear failure is non-critical
   }
 }
 
@@ -366,8 +356,7 @@ export async function getWasmCacheStats(): Promise<{
         })
       }
     })
-  } catch (error) {
-    console.warn('[WASM Cache] Failed to get cache stats:', error)
+  } catch {
     return {
       resourceCount: 0,
       totalSize: 0,

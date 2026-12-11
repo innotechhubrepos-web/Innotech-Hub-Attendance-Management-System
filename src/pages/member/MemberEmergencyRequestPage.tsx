@@ -83,7 +83,7 @@ export function MemberEmergencyRequestPage() {
           message: 'Emergency leave request submitted successfully. An admin will review it shortly.',
         },
       })
-    } catch (error) {
+    } catch {
       // Error is handled by the mutation hook and displayed in the UI
     }
   }

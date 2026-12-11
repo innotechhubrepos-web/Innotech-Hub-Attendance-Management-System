@@ -38,16 +38,14 @@ export function LocationCapture({
   useEffect(() => {
     // Start continuous location improvement when enabled
     if (enableBackgroundImprovement) {
-      console.log('[LOCATION] Starting background improvement')
       geolocation.startImprovement()
       
       // Cleanup: stop improvement on unmount
       return () => {
-        console.log('[LOCATION] Stopping background improvement')
         geolocation.stopImprovement()
       }
     }
-  }, [enableBackgroundImprovement, geolocation.startImprovement, geolocation.stopImprovement])
+  }, [enableBackgroundImprovement, geolocation])
 
   useEffect(() => {
     // Call callback when location is captured
