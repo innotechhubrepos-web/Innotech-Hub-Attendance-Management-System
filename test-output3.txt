@@ -1,0 +1,1706 @@
+﻿node.exe : npm warn Unknown cli config "--run". This will stop working in the next major 
+version of npm.
+At C:\Program Files\nodejs\npm.ps1:29 char:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm warn Unknow...version of npm.:String) [], Re 
+   moteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+> ith-attendance-frontend@0.1.0 test
+> vitest run
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mD:/InnoTech-Hub/ITH_attendance_docs-Repo-B-[39m
+
+ [32mΓ£ô[39m src/lib/db/offline-db.v6-migration.test.ts [2m([22m[2m8 tests[22m[2m)[22m[90m 65[2mms[22m[39m
+ [32mΓ£ô[39m src/lib/presence-aggregation.test.ts [2m([22m[2m45 tests[22m[2m)[22m[90m 36[2mms[22m[39m
+ [32mΓ£ô[39m src/lib/geo-utils.test.ts [2m([22m[2m33 tests[22m[2m)[22m[90m 42[2mms[22m[39m
+[90mstdout[2m | src/lib/db/offline-db.test.ts[2m > [22m[2mOffline Database - Issue #2 Fix[2m > [22m[2mshould store pending evidence with actual Blob data
+[22m[39m[2026-10-01T04:38:56.470Z] [INFO] ========== IndexedDB Initialization Start ==========
+[2026-10-01T04:38:56.472Z] [INFO] Database: ith-volunteering-offline, Requesting version: 8
+
+[90mstdout[2m | src/lib/db/offline-db.test.ts[2m > [22m[2mOffline Database - Issue #2 Fix[2m > [22m[2mshould store pending evidence with actual Blob data
+[22m[39m[2026-10-01T04:38:56.480Z] [INFO] onupgradeneeded FIRED: v0 ├óΓÇáΓÇÖ v8
+[2026-10-01T04:38:56.481Z] [INFO]   Stores before upgrade: (none)
+[2026-10-01T04:38:56.482Z] [INFO]   v2├óΓÇáΓÇÖv3: No store deletions needed
+[2026-10-01T04:38:56.482Z] [INFO]   v3├óΓÇáΓÇÖv4: No store deletions needed
+[2026-10-01T04:38:56.482Z] [INFO]   v4├óΓÇáΓÇÖv5: Handling session store schema fix
+[2026-10-01T04:38:56.482Z] [INFO]     No legacy session_cache store found
+[2026-10-01T04:38:56.483Z] [INFO]   Creating pending_evidence store
+[2026-10-01T04:38:56.487Z] [INFO]   Creating pending_updates store
+[2026-10-01T04:38:56.488Z] [INFO]   Creating pending_operations store
+[2026-10-01T04:38:56.489Z] [INFO]   Creating cached_sessions store
+[2026-10-01T04:38:56.489Z] [INFO]   v5├óΓÇáΓÇÖv6: No session_cache store found, skipping migration
+[2026-10-01T04:38:56.489Z] [INFO]   v6├óΓÇáΓÇÖv7: Creating cached_member_activities store
+[2026-10-01T04:38:56.490Z] [INFO]   v6├óΓÇáΓÇÖv7: Created cached_member_activities store
+[2026-10-01T04:38:56.490Z] [INFO]   Stores after upgrade: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:38:56.490Z] [INFO] onupgradeneeded completed successfully
+
+[90mstdout[2m | src/lib/db/offline-db.test.ts[2m > [22m[2mOffline Database - Issue #2 Fix[2m > [22m[2mshould store pending evidence with actual Blob data
+[22m[39m[2026-10-01T04:38:56.496Z] [INFO] onsuccess fired
+[2026-10-01T04:38:56.496Z] [INFO]   Database version: 8
+[2026-10-01T04:38:56.496Z] [INFO]   Stores available: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:38:56.496Z] [INFO]   onupgradeneeded fired during this connection: YES
+[2026-10-01T04:38:56.496Z] [INFO] ========== IndexedDB Initialization Complete (Success) ==========
+
+[90mstdout[2m | src/lib/db/offline-db.test.ts[2m > [22m[2mOffline Database - Issue #2 Fix[2m > [22m[2mshould store pending evidence with actual Blob data
+[22m[39m[2026-10-01T04:38:56.505Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstderr[2m | src/services/activity-management-service.test.ts[2m > 
+[22m[2mactivityManagementService[2m > [22m[2mmemberAcceptAssignment[2m > 
+[22m[2mshould accept an assignment
+[22m[39m[2026-10-01T04:38:56.511Z] [WARN] memberAcceptAssignment is deprecated - not in API 
+Contract
+
+[90mstderr[2m | src/services/activity-management-service.test.ts[2m > 
+[22m[2mactivityManagementService[2m > [22m[2mmemberDeclineAssignment[2m > 
+[22m[2mshould decline an assignment
+[22m[39m[2026-10-01T04:38:56.517Z] [WARN] memberDeclineAssignment is deprecated - not in 
+API Contract
+
+ [32mΓ£ô[39m src/services/activity-management-service.test.ts [2m([22m[2m23 tests[22m[2m)[22m[90m 79[2mms[22m[39m
+[90mstdout[2m | src/lib/db/offline-db.test.ts[2m > [22m[2mOffline Database - Issue #2 Fix[2m > [22m[2mshould store pending evidence with actual Blob data
+[22m[39m[2026-10-01T04:38:56.572Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.test.ts[2m > [22m[2mOffline Database - Issue #2 Fix[2m > [22m[2mshould store multiple files with Blob data
+[22m[39m[2026-10-01T04:38:56.595Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.test.ts[2m > [22m[2mOffline Database - Issue #2 Fix[2m > [22m[2mshould store multiple files with Blob data
+[22m[39m[2026-10-01T04:38:56.601Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.test.ts[2m > [22m[2mOffline Database - Issue #2 Fix[2m > [22m[2mshould store multiple files with Blob data
+[22m[39m[2026-10-01T04:38:56.608Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.test.ts[2m > [22m[2mOffline Database - Issue #2 Fix[2m > [22m[2mshould allow rebuilding File objects from stored Blobs
+[22m[39m[2026-10-01T04:38:56.612Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:38:56.613Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.test.ts[2m > [22m[2mOffline Database - Issue #2 Fix[2m > [22m[2mshould allow rebuilding File objects from stored Blobs
+[22m[39m[2026-10-01T04:38:56.619Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.test.ts[2m > [22m[2mOffline Database - Issue #2 Fix[2m > [22m[2mshould retrieve all pending evidence across activities
+[22m[39m[2026-10-01T04:38:56.624Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.test.ts[2m > [22m[2mOffline Database - Issue #2 Fix[2m > [22m[2mshould retrieve all pending evidence across activities
+[22m[39m[2026-10-01T04:38:56.627Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:38:56.630Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.test.ts[2m > [22m[2mOffline Database - Issue #2 Fix[2m > [22m[2mshould delete specific pending evidence after sync
+[22m[39m[2026-10-01T04:38:56.635Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.test.ts[2m > [22m[2mOffline Database - Issue #2 Fix[2m > [22m[2mshould delete specific pending evidence after sync
+[22m[39m[2026-10-01T04:38:56.637Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.test.ts[2m > [22m[2mOffline Database - Issue #2 Fix[2m > [22m[2mshould delete specific pending evidence after sync
+[22m[39m[2026-10-01T04:38:56.640Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.test.ts[2m > [22m[2mOffline Database - Issue #2 Fix[2m > [22m[2mshould delete specific pending evidence after sync
+[22m[39m[2026-10-01T04:38:56.641Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.test.ts[2m > [22m[2mOffline Database - Issue #2 Fix[2m > [22m[2mshould handle large Blob data (simulating actual photo)
+[22m[39m[2026-10-01T04:38:56.658Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.test.ts[2m > [22m[2mOffline Database - Issue #2 Fix[2m > [22m[2mshould handle large Blob data (simulating actual photo)
+[22m[39m[2026-10-01T04:38:56.659Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.test.ts[2m > [22m[2mOffline Database - Issue #2 Fix[2m > [22m[2mshould handle large Blob data (simulating actual photo)
+[22m[39m[2026-10-01T04:38:56.665Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+ [32mΓ£ô[39m src/lib/db/offline-db.test.ts [2m([22m[2m6 tests[22m[2m)[22m[90m 211[2mms[22m[39m
+ [32mΓ£ô[39m src/services/evidence-service.test.ts [2m([22m[2m16 tests[22m[2m)[22m[90m 96[2mms[22m[39m
+ [32mΓ£ô[39m src/tests/verification/authorization-headers.test.ts [2m([22m[2m21 tests[22m[2m)[22m[90m 113[2mms[22m[39m
+[90mstderr[2m | src/services/contract-endpoints.test.ts[2m > 
+[22m[2mactivityManagementService[2m > [22m[2mlists eligible volunteers from the activity 
+endpoint
+[22m[39m[2026-10-01T04:38:57.343Z] [WARN] getEligibleVolunteers is deprecated - not in API 
+Contract
+
+[90mstderr[2m | src/services/contract-endpoints.test.ts[2m > 
+[22m[2mactivityManagementService[2m > [22m[2mtolerates a bare array (no envelope) and a 
+malformed body
+[22m[39m[2026-10-01T04:38:57.351Z] [WARN] getEligibleVolunteers is deprecated - not in API 
+Contract
+[2026-10-01T04:38:57.351Z] [WARN] getEligibleVolunteers is deprecated - not in API Contract
+
+[90mstderr[2m | src/services/contract-endpoints.test.ts[2m > 
+[22m[2mactivityManagementService[2m > [22m[2mposts a bulk assignment and returns the 
+created/failed/errors result
+[22m[39m[2026-10-01T04:38:57.354Z] [WARN] assignMultipleVolunteers is deprecated - not in 
+API Contract. Assign individually.
+
+ [32mΓ£ô[39m src/services/contract-endpoints.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 459[2mms[22m[39m
+[90mstdout[2m | src/hooks/use-events.offline.test.tsx[2m > [22m[2museEvent - Offline Fallback (Layer 1)[2m > [22m[2mTest A: Online fetch stores session to IndexedDB
+[22m[39m[2026-10-01T04:38:57.512Z] [INFO] [storeSession] Attempting to cache session event-store
+[2026-10-01T04:38:57.517Z] [INFO] ========== IndexedDB Initialization Start ==========
+[2026-10-01T04:38:57.524Z] [INFO] Database: ith-volunteering-offline, Requesting version: 8
+
+[90mstdout[2m | src/hooks/use-events.offline.test.tsx[2m > [22m[2museEvent - Offline Fallback (Layer 1)[2m > [22m[2mTest A: Online fetch stores session to IndexedDB
+[22m[39m[2026-10-01T04:38:57.537Z] [INFO] onupgradeneeded FIRED: v0 ├óΓÇáΓÇÖ v8
+[2026-10-01T04:38:57.537Z] [INFO]   Stores before upgrade: (none)
+[2026-10-01T04:38:57.538Z] [INFO]   v2├óΓÇáΓÇÖv3: No store deletions needed
+[2026-10-01T04:38:57.538Z] [INFO]   v3├óΓÇáΓÇÖv4: No store deletions needed
+[2026-10-01T04:38:57.538Z] [INFO]   v4├óΓÇáΓÇÖv5: Handling session store schema fix
+[2026-10-01T04:38:57.539Z] [INFO]     No legacy session_cache store found
+[2026-10-01T04:38:57.540Z] [INFO]   Creating pending_evidence store
+[2026-10-01T04:38:57.545Z] [INFO]   Creating pending_updates store
+[2026-10-01T04:38:57.546Z] [INFO]   Creating pending_operations store
+[2026-10-01T04:38:57.547Z] [INFO]   Creating cached_sessions store
+[2026-10-01T04:38:57.548Z] [INFO]   v5├óΓÇáΓÇÖv6: No session_cache store found, skipping migration
+[2026-10-01T04:38:57.548Z] [INFO]   v6├óΓÇáΓÇÖv7: Creating cached_member_activities store
+[2026-10-01T04:38:57.549Z] [INFO]   v6├óΓÇáΓÇÖv7: Created cached_member_activities store
+[2026-10-01T04:38:57.549Z] [INFO]   Stores after upgrade: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:38:57.550Z] [INFO] onupgradeneeded completed successfully
+
+[90mstdout[2m | src/hooks/use-events.offline.test.tsx[2m > [22m[2museEvent - Offline Fallback (Layer 1)[2m > [22m[2mTest A: Online fetch stores session to IndexedDB
+[22m[39m[2026-10-01T04:38:57.558Z] [INFO] onsuccess fired
+[2026-10-01T04:38:57.558Z] [INFO]   Database version: 8
+[2026-10-01T04:38:57.558Z] [INFO]   Stores available: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:38:57.558Z] [INFO]   onupgradeneeded fired during this connection: YES
+[2026-10-01T04:38:57.558Z] [INFO] ========== IndexedDB Initialization Complete (Success) ==========
+[2026-10-01T04:38:57.558Z] [INFO] [storeSession] Database initialized - version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:38:57.559Z] [INFO] [storeSession] Creating transaction for store: cached_sessions
+[2026-10-01T04:38:57.559Z] [INFO] [storeSession] Storing session data
+
+[90mstdout[2m | src/hooks/use-events.offline.test.tsx[2m > [22m[2museEvent - Offline Fallback (Layer 1)[2m > [22m[2mTest A: Online fetch stores session to IndexedDB
+[22m[39m[2026-10-01T04:38:57.567Z] [INFO] [storeSession] Session cached successfully for event event-store
+[2026-10-01T04:38:57.568Z] [INFO] Cached session event-store for offline access
+
+[90mstdout[2m | src/hooks/use-events.offline.test.tsx[2m > [22m[2museEvent - Offline Fallback (Layer 1)[2m > [22m[2mTest A: Online fetch stores session to IndexedDB
+[22m[39m[2026-10-01T04:38:57.626Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:38:57.635Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/hooks/use-events.offline.test.tsx[2m > [22m[2museEvent - Offline Fallback (Layer 1)[2m > [22m[2mTest B: Online fetch with boundary data persists to IndexedDB
+[22m[39m[2026-10-01T04:38:57.668Z] [INFO] [storeSession] Attempting to cache session event-boundary
+[2026-10-01T04:38:57.668Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:38:57.668Z] [INFO] [storeSession] Database initialized - version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:38:57.668Z] [INFO] [storeSession] Creating transaction for store: cached_sessions
+[2026-10-01T04:38:57.669Z] [INFO] [storeSession] Storing session data
+[2026-10-01T04:38:57.670Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstderr[2m | src/hooks/use-events.offline.test.tsx[2m > [22m[2museEvent - Offline 
+Fallback (Layer 1)[2m > [22m[2mTest B: Online fetch with boundary data persists to 
+IndexedDB
+[22m[39mWarning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more 
+at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\node_modules\@testing-librar
+y\react\dist\pure.js:328:5)
+    at QueryClientProvider (file:///D:/InnoTech-Hub/ITH_attendance_docs-Repo-B-/node_modules/@
+tanstack/react-query/build/modern/QueryClientProvider.js:20:3)
+    at Wrapper 
+(D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\src\hooks\use-events.offline.test.tsx:57:29)
+
+[90mstdout[2m | src/hooks/use-events.offline.test.tsx[2m > [22m[2museEvent - Offline Fallback (Layer 1)[2m > [22m[2mTest B: Online fetch with boundary data persists to IndexedDB
+[22m[39m[2026-10-01T04:38:57.688Z] [INFO] [storeSession] Session cached successfully for event event-boundary
+[2026-10-01T04:38:57.689Z] [INFO] Cached session event-boundary for offline access
+[2026-10-01T04:38:57.691Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/hooks/use-events.offline.test.tsx[2m > [22m[2museEvent - Offline Fallback (Layer 1)[2m > [22m[2mTest C: Multiple sessions can be cached independently
+[22m[39m[2026-10-01T04:38:57.725Z] [INFO] [storeSession] Attempting to cache session event-1
+[2026-10-01T04:38:57.725Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:38:57.725Z] [INFO] [storeSession] Attempting to cache session event-2
+[2026-10-01T04:38:57.726Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:38:57.726Z] [INFO] [storeSession] Database initialized - version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:38:57.726Z] [INFO] [storeSession] Creating transaction for store: cached_sessions
+[2026-10-01T04:38:57.726Z] [INFO] [storeSession] Storing session data
+[2026-10-01T04:38:57.726Z] [INFO] [storeSession] Database initialized - version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:38:57.726Z] [INFO] [storeSession] Creating transaction for store: cached_sessions
+[2026-10-01T04:38:57.726Z] [INFO] [storeSession] Storing session data
+
+[90mstdout[2m | src/hooks/use-events.offline.test.tsx[2m > [22m[2museEvent - Offline Fallback (Layer 1)[2m > [22m[2mTest C: Multiple sessions can be cached independently
+[22m[39m[2026-10-01T04:38:57.729Z] [INFO] [storeSession] Session cached successfully for event event-1
+[2026-10-01T04:38:57.730Z] [INFO] Cached session event-1 for offline access
+
+[90mstdout[2m | src/hooks/use-events.offline.test.tsx[2m > [22m[2museEvent - Offline Fallback (Layer 1)[2m > [22m[2mTest C: Multiple sessions can be cached independently
+[22m[39m[2026-10-01T04:38:57.739Z] [INFO] [storeSession] Session cached successfully for event event-2
+[2026-10-01T04:38:57.739Z] [INFO] Cached session event-2 for offline access
+
+[90mstdout[2m | src/hooks/use-events.offline.test.tsx[2m > [22m[2museEvent - Offline Fallback (Layer 1)[2m > [22m[2mTest C: Multiple sessions can be cached independently
+[22m[39m[2026-10-01T04:38:57.828Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:38:57.833Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:38:57.835Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/hooks/use-events.offline.test.tsx[2m > [22m[2museEvent - Offline Fallback (Layer 1)[2m > [22m[2mTest D: After fetch, session data is usable for Check-In flow
+[22m[39m[2026-10-01T04:38:57.855Z] [INFO] [storeSession] Attempting to cache session event-checkin
+[2026-10-01T04:38:57.855Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:38:57.855Z] [INFO] [storeSession] Database initialized - version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:38:57.855Z] [INFO] [storeSession] Creating transaction for store: cached_sessions
+[2026-10-01T04:38:57.855Z] [INFO] [storeSession] Storing session data
+
+[90mstdout[2m | src/hooks/use-events.offline.test.tsx[2m > [22m[2museEvent - Offline Fallback (Layer 1)[2m > [22m[2mTest D: After fetch, session data is usable for Check-In flow
+[22m[39m[2026-10-01T04:38:57.857Z] [INFO] [storeSession] Session cached successfully for event event-checkin
+[2026-10-01T04:38:57.857Z] [INFO] Cached session event-checkin for offline access
+
+[90mstdout[2m | src/hooks/use-events.offline.test.tsx[2m > [22m[2museEvent - Offline Fallback (Layer 1)[2m > [22m[2mTest D: After fetch, session data is usable for Check-In flow
+[22m[39m[2026-10-01T04:38:57.935Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:38:57.938Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/hooks/use-events.offline.test.tsx[2m > [22m[2museEvent - Offline Fallback (Layer 1)[2m > [22m[2mTest E: API failure is surfaced when session not in cache
+[22m[39m[2026-10-01T04:38:58.026Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/hooks/use-events.offline.test.tsx[2m > [22m[2museEvent - Offline Fallback (Layer 1)[2m > [22m[2mTest F: Null ID does not attempt to fetch
+[22m[39m[2026-10-01T04:38:58.056Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/hooks/use-events.offline.test.tsx[2m > [22m[2museEvent - Offline Fallback (Layer 1)[2m > [22m[2mTest G: Session fetch stores all attendance records
+[22m[39m[2026-10-01T04:38:58.067Z] [INFO] [storeSession] Attempting to cache session event-records
+[2026-10-01T04:38:58.067Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:38:58.067Z] [INFO] [storeSession] Database initialized - version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:38:58.067Z] [INFO] [storeSession] Creating transaction for store: cached_sessions
+[2026-10-01T04:38:58.067Z] [INFO] [storeSession] Storing session data
+[2026-10-01T04:38:58.068Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/hooks/use-events.offline.test.tsx[2m > [22m[2museEvent - Offline Fallback (Layer 1)[2m > [22m[2mTest G: Session fetch stores all attendance records
+[22m[39m[2026-10-01T04:38:58.070Z] [INFO] [storeSession] Session cached successfully for event event-records
+[2026-10-01T04:38:58.070Z] [INFO] Cached session event-records for offline access
+
+[90mstderr[2m | src/hooks/use-events.offline.test.tsx[2m > [22m[2museEvent - Offline 
+Fallback (Layer 1)[2m > [22m[2mTest G: Session fetch stores all attendance records
+[22m[39mWarning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more 
+at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\node_modules\@testing-librar
+y\react\dist\pure.js:328:5)
+    at QueryClientProvider (file:///D:/InnoTech-Hub/ITH_attendance_docs-Repo-B-/node_modules/@
+tanstack/react-query/build/modern/QueryClientProvider.js:20:3)
+    at Wrapper 
+(D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\src\hooks\use-events.offline.test.tsx:57:29)
+
+[90mstdout[2m | src/hooks/use-events.offline.test.tsx[2m > [22m[2museEvent - Offline Fallback (Layer 1)[2m > [22m[2mTest G: Session fetch stores all attendance records
+[22m[39m[2026-10-01T04:38:58.073Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/hooks/use-events.offline.test.tsx[2m > [22m[2museEvent - Offline Fallback (Layer 1)[2m > [22m[2mTest H: Repeated fetch overwrites cached session
+[22m[39m[2026-10-01T04:38:58.090Z] [INFO] [storeSession] Attempting to cache session event-overwrite
+[2026-10-01T04:38:58.090Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:38:58.090Z] [INFO] [storeSession] Database initialized - version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:38:58.090Z] [INFO] [storeSession] Creating transaction for store: cached_sessions
+[2026-10-01T04:38:58.090Z] [INFO] [storeSession] Storing session data
+
+[90mstdout[2m | src/hooks/use-events.offline.test.tsx[2m > [22m[2museEvent - Offline Fallback (Layer 1)[2m > [22m[2mTest H: Repeated fetch overwrites cached session
+[22m[39m[2026-10-01T04:38:58.100Z] [INFO] [storeSession] Session cached successfully for event event-overwrite
+[2026-10-01T04:38:58.100Z] [INFO] Cached session event-overwrite for offline access
+
+[90mstdout[2m | src/hooks/use-events.offline.test.tsx[2m > [22m[2museEvent - Offline Fallback (Layer 1)[2m > [22m[2mTest H: Repeated fetch overwrites cached session
+[22m[39m[2026-10-01T04:38:58.158Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:38:58.170Z] [INFO] [storeSession] Attempting to cache session event-overwrite
+[2026-10-01T04:38:58.171Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:38:58.171Z] [INFO] [storeSession] Database initialized - version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:38:58.171Z] [INFO] [storeSession] Creating transaction for store: cached_sessions
+[2026-10-01T04:38:58.171Z] [INFO] [storeSession] Storing session data
+
+[90mstdout[2m | src/hooks/use-events.offline.test.tsx[2m > [22m[2museEvent - Offline Fallback (Layer 1)[2m > [22m[2mTest H: Repeated fetch overwrites cached session
+[22m[39m[2026-10-01T04:38:58.173Z] [INFO] [storeSession] Session cached successfully for event event-overwrite
+[2026-10-01T04:38:58.174Z] [INFO] Cached session event-overwrite for offline access
+
+[90mstdout[2m | src/hooks/use-events.offline.test.tsx[2m > [22m[2museEvent - Offline Fallback (Layer 1)[2m > [22m[2mTest H: Repeated fetch overwrites cached session
+[22m[39m[2026-10-01T04:38:58.283Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:38:58.285Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/hooks/use-events.offline.test.tsx[2m > [22m[2museEvent - Offline Fallback (Layer 1)[2m > [22m[2mTest I: Session stores with optional created_by and created_at fields
+[22m[39m[2026-10-01T04:38:58.305Z] [INFO] [storeSession] Attempting to cache session event-optional
+[2026-10-01T04:38:58.305Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:38:58.305Z] [INFO] [storeSession] Database initialized - version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:38:58.306Z] [INFO] [storeSession] Creating transaction for store: cached_sessions
+[2026-10-01T04:38:58.306Z] [INFO] [storeSession] Storing session data
+[2026-10-01T04:38:58.307Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/hooks/use-events.offline.test.tsx[2m > [22m[2museEvent - Offline Fallback (Layer 1)[2m > [22m[2mTest I: Session stores with optional created_by and created_at fields
+[22m[39m[2026-10-01T04:38:58.311Z] [INFO] [storeSession] Session cached successfully for event event-optional
+[2026-10-01T04:38:58.311Z] [INFO] Cached session event-optional for offline access
+
+[90mstderr[2m | src/hooks/use-events.offline.test.tsx[2m > [22m[2museEvent - Offline 
+Fallback (Layer 1)[2m > [22m[2mTest I: Session stores with optional created_by and 
+created_at fields
+[22m[39mWarning: An update to TestComponent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more 
+at https://reactjs.org/link/wrap-tests-with-act
+    at TestComponent (D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\node_modules\@testing-librar
+y\react\dist\pure.js:328:5)
+    at QueryClientProvider (file:///D:/InnoTech-Hub/ITH_attendance_docs-Repo-B-/node_modules/@
+tanstack/react-query/build/modern/QueryClientProvider.js:20:3)
+    at Wrapper 
+(D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\src\hooks\use-events.offline.test.tsx:57:29)
+
+[90mstdout[2m | src/hooks/use-events.offline.test.tsx[2m > [22m[2museEvent - Offline Fallback (Layer 1)[2m > [22m[2mTest I: Session stores with optional created_by and created_at fields
+[22m[39m[2026-10-01T04:38:58.322Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+ [32mΓ£ô[39m src/hooks/use-events.offline.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 899[2mms[22m[39m
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest A: Should store session to IndexedDB and retrieve it
+[22m[39m[2026-10-01T04:39:03.804Z] [INFO] [storeSession] Attempting to cache session session-123
+[2026-10-01T04:39:03.808Z] [INFO] ========== IndexedDB Initialization Start ==========
+[2026-10-01T04:39:03.809Z] [INFO] Database: ith-volunteering-offline, Requesting version: 8
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest A: Should store session to IndexedDB and retrieve it
+[22m[39m[2026-10-01T04:39:03.820Z] [INFO] onupgradeneeded FIRED: v0 ├óΓÇáΓÇÖ v8
+[2026-10-01T04:39:03.820Z] [INFO]   Stores before upgrade: (none)
+[2026-10-01T04:39:03.820Z] [INFO]   v2├óΓÇáΓÇÖv3: No store deletions needed
+[2026-10-01T04:39:03.821Z] [INFO]   v3├óΓÇáΓÇÖv4: No store deletions needed
+[2026-10-01T04:39:03.821Z] [INFO]   v4├óΓÇáΓÇÖv5: Handling session store schema fix
+[2026-10-01T04:39:03.821Z] [INFO]     No legacy session_cache store found
+[2026-10-01T04:39:03.822Z] [INFO]   Creating pending_evidence store
+[2026-10-01T04:39:03.827Z] [INFO]   Creating pending_updates store
+[2026-10-01T04:39:03.828Z] [INFO]   Creating pending_operations store
+[2026-10-01T04:39:03.829Z] [INFO]   Creating cached_sessions store
+[2026-10-01T04:39:03.829Z] [INFO]   v5├óΓÇáΓÇÖv6: No session_cache store found, skipping migration
+[2026-10-01T04:39:03.830Z] [INFO]   v6├óΓÇáΓÇÖv7: Creating cached_member_activities store
+[2026-10-01T04:39:03.831Z] [INFO]   v6├óΓÇáΓÇÖv7: Created cached_member_activities store
+[2026-10-01T04:39:03.831Z] [INFO]   Stores after upgrade: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:39:03.831Z] [INFO] onupgradeneeded completed successfully
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest A: Should store session to IndexedDB and retrieve it
+[22m[39m[2026-10-01T04:39:03.837Z] [INFO] onsuccess fired
+[2026-10-01T04:39:03.837Z] [INFO]   Database version: 8
+[2026-10-01T04:39:03.837Z] [INFO]   Stores available: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:39:03.837Z] [INFO]   onupgradeneeded fired during this connection: YES
+[2026-10-01T04:39:03.837Z] [INFO] ========== IndexedDB Initialization Complete (Success) ==========
+[2026-10-01T04:39:03.837Z] [INFO] [storeSession] Database initialized - version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:39:03.838Z] [INFO] [storeSession] Creating transaction for store: cached_sessions
+[2026-10-01T04:39:03.838Z] [INFO] [storeSession] Storing session data
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest A: Should store session to IndexedDB and retrieve it
+[22m[39m[2026-10-01T04:39:03.845Z] [INFO] [storeSession] Session cached successfully for event session-123
+[2026-10-01T04:39:03.846Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.852Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest B: Should retrieve exact same session data including boundary
+[22m[39m[2026-10-01T04:39:03.857Z] [INFO] [storeSession] Attempting to cache session session-geo
+[2026-10-01T04:39:03.857Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.857Z] [INFO] [storeSession] Database initialized - version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:39:03.858Z] [INFO] [storeSession] Creating transaction for store: cached_sessions
+[2026-10-01T04:39:03.858Z] [INFO] [storeSession] Storing session data
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest B: Should retrieve exact same session data including boundary
+[22m[39m[2026-10-01T04:39:03.860Z] [INFO] [storeSession] Session cached successfully for event session-geo
+[2026-10-01T04:39:03.861Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest B: Should retrieve exact same session data including boundary
+[22m[39m[2026-10-01T04:39:03.868Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest C: Should return null for non-existent session
+[22m[39m[2026-10-01T04:39:03.870Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.872Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest D: Should overwrite existing session with new data
+[22m[39m[2026-10-01T04:39:03.874Z] [INFO] [storeSession] Attempting to cache session session-update
+[2026-10-01T04:39:03.874Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.875Z] [INFO] [storeSession] Database initialized - version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:39:03.875Z] [INFO] [storeSession] Creating transaction for store: cached_sessions
+[2026-10-01T04:39:03.875Z] [INFO] [storeSession] Storing session data
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest D: Should overwrite existing session with new data
+[22m[39m[2026-10-01T04:39:03.880Z] [INFO] [storeSession] Session cached successfully for event session-update
+[2026-10-01T04:39:03.880Z] [INFO] [storeSession] Attempting to cache session session-update
+[2026-10-01T04:39:03.881Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.881Z] [INFO] [storeSession] Database initialized - version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:39:03.881Z] [INFO] [storeSession] Creating transaction for store: cached_sessions
+[2026-10-01T04:39:03.881Z] [INFO] [storeSession] Storing session data
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest D: Should overwrite existing session with new data
+[22m[39m[2026-10-01T04:39:03.886Z] [INFO] [storeSession] Session cached successfully for event session-update
+[2026-10-01T04:39:03.886Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest D: Should overwrite existing session with new data
+[22m[39m[2026-10-01T04:39:03.888Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest E: Should store multiple sessions independently
+[22m[39m[2026-10-01T04:39:03.889Z] [INFO] [storeSession] Attempting to cache session session-1
+[2026-10-01T04:39:03.890Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.890Z] [INFO] [storeSession] Database initialized - version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:39:03.890Z] [INFO] [storeSession] Creating transaction for store: cached_sessions
+[2026-10-01T04:39:03.890Z] [INFO] [storeSession] Storing session data
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest E: Should store multiple sessions independently
+[22m[39m[2026-10-01T04:39:03.892Z] [INFO] [storeSession] Session cached successfully for event session-1
+[2026-10-01T04:39:03.892Z] [INFO] [storeSession] Attempting to cache session session-2
+[2026-10-01T04:39:03.893Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.893Z] [INFO] [storeSession] Database initialized - version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:39:03.893Z] [INFO] [storeSession] Creating transaction for store: cached_sessions
+[2026-10-01T04:39:03.893Z] [INFO] [storeSession] Storing session data
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest E: Should store multiple sessions independently
+[22m[39m[2026-10-01T04:39:03.900Z] [INFO] [storeSession] Session cached successfully for event session-2
+[2026-10-01T04:39:03.900Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.901Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.902Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest F: Should clear specific session only
+[22m[39m[2026-10-01T04:39:03.904Z] [INFO] [storeSession] Attempting to cache session session-1
+[2026-10-01T04:39:03.904Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.904Z] [INFO] [storeSession] Database initialized - version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:39:03.905Z] [INFO] [storeSession] Creating transaction for store: cached_sessions
+[2026-10-01T04:39:03.905Z] [INFO] [storeSession] Storing session data
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest F: Should clear specific session only
+[22m[39m[2026-10-01T04:39:03.906Z] [INFO] [storeSession] Session cached successfully for event session-1
+[2026-10-01T04:39:03.906Z] [INFO] [storeSession] Attempting to cache session session-2
+[2026-10-01T04:39:03.907Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.907Z] [INFO] [storeSession] Database initialized - version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:39:03.907Z] [INFO] [storeSession] Creating transaction for store: cached_sessions
+[2026-10-01T04:39:03.907Z] [INFO] [storeSession] Storing session data
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest F: Should clear specific session only
+[22m[39m[2026-10-01T04:39:03.910Z] [INFO] [storeSession] Session cached successfully for event session-2
+[2026-10-01T04:39:03.912Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest F: Should clear specific session only
+[22m[39m[2026-10-01T04:39:03.917Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.918Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.919Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest G: Should clear all cached sessions
+[22m[39m[2026-10-01T04:39:03.920Z] [INFO] [storeSession] Attempting to cache session session-1
+[2026-10-01T04:39:03.921Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.921Z] [INFO] [storeSession] Database initialized - version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:39:03.921Z] [INFO] [storeSession] Creating transaction for store: cached_sessions
+[2026-10-01T04:39:03.921Z] [INFO] [storeSession] Storing session data
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest G: Should clear all cached sessions
+[22m[39m[2026-10-01T04:39:03.927Z] [INFO] [storeSession] Session cached successfully for event session-1
+[2026-10-01T04:39:03.928Z] [INFO] [storeSession] Attempting to cache session session-2
+[2026-10-01T04:39:03.928Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.928Z] [INFO] [storeSession] Database initialized - version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:39:03.928Z] [INFO] [storeSession] Creating transaction for store: cached_sessions
+[2026-10-01T04:39:03.928Z] [INFO] [storeSession] Storing session data
+[2026-10-01T04:39:03.929Z] [INFO] [storeSession] Session cached successfully for event session-2
+[2026-10-01T04:39:03.930Z] [INFO] [storeSession] Attempting to cache session session-3
+[2026-10-01T04:39:03.931Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.931Z] [INFO] [storeSession] Database initialized - version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:39:03.931Z] [INFO] [storeSession] Creating transaction for store: cached_sessions
+[2026-10-01T04:39:03.932Z] [INFO] [storeSession] Storing session data
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest G: Should clear all cached sessions
+[22m[39m[2026-10-01T04:39:03.935Z] [INFO] [storeSession] Session cached successfully for event session-3
+[2026-10-01T04:39:03.936Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.936Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest G: Should clear all cached sessions
+[22m[39m[2026-10-01T04:39:03.938Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.938Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.939Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest H: Should handle sessions with complex boundary data (GeoJSON)
+[22m[39m[2026-10-01T04:39:03.940Z] [INFO] [storeSession] Attempting to cache session session-complex-geo
+[2026-10-01T04:39:03.940Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.940Z] [INFO] [storeSession] Database initialized - version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:39:03.941Z] [INFO] [storeSession] Creating transaction for store: cached_sessions
+[2026-10-01T04:39:03.941Z] [INFO] [storeSession] Storing session data
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest H: Should handle sessions with complex boundary data (GeoJSON)
+[22m[39m[2026-10-01T04:39:03.946Z] [INFO] [storeSession] Session cached successfully for event session-complex-geo
+[2026-10-01T04:39:03.947Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest H: Should handle sessions with complex boundary data (GeoJSON)
+[22m[39m[2026-10-01T04:39:03.957Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest I: Should preserve attendance_records in cached session
+[22m[39m[2026-10-01T04:39:03.961Z] [INFO] [storeSession] Attempting to cache session session-with-records
+[2026-10-01T04:39:03.962Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.962Z] [INFO] [storeSession] Database initialized - version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:39:03.962Z] [INFO] [storeSession] Creating transaction for store: cached_sessions
+[2026-10-01T04:39:03.962Z] [INFO] [storeSession] Storing session data
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest I: Should preserve attendance_records in cached session
+[22m[39m[2026-10-01T04:39:03.964Z] [INFO] [storeSession] Session cached successfully for event session-with-records
+[2026-10-01T04:39:03.964Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest I: Should preserve attendance_records in cached session
+[22m[39m[2026-10-01T04:39:03.966Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest J: Should handle concurrent store/retrieve operations
+[22m[39m[2026-10-01T04:39:03.968Z] [INFO] [storeSession] Attempting to cache session concurrent-0
+[2026-10-01T04:39:03.969Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.969Z] [INFO] [storeSession] Attempting to cache session concurrent-1
+[2026-10-01T04:39:03.969Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.969Z] [INFO] [storeSession] Attempting to cache session concurrent-2
+[2026-10-01T04:39:03.969Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.969Z] [INFO] [storeSession] Attempting to cache session concurrent-3
+[2026-10-01T04:39:03.969Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.969Z] [INFO] [storeSession] Attempting to cache session concurrent-4
+[2026-10-01T04:39:03.969Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.969Z] [INFO] [storeSession] Database initialized - version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:39:03.969Z] [INFO] [storeSession] Creating transaction for store: cached_sessions
+[2026-10-01T04:39:03.970Z] [INFO] [storeSession] Storing session data
+[2026-10-01T04:39:03.970Z] [INFO] [storeSession] Database initialized - version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:39:03.970Z] [INFO] [storeSession] Creating transaction for store: cached_sessions
+[2026-10-01T04:39:03.970Z] [INFO] [storeSession] Storing session data
+[2026-10-01T04:39:03.970Z] [INFO] [storeSession] Database initialized - version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:39:03.971Z] [INFO] [storeSession] Creating transaction for store: cached_sessions
+[2026-10-01T04:39:03.971Z] [INFO] [storeSession] Storing session data
+[2026-10-01T04:39:03.972Z] [INFO] [storeSession] Database initialized - version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:39:03.972Z] [INFO] [storeSession] Creating transaction for store: cached_sessions
+[2026-10-01T04:39:03.972Z] [INFO] [storeSession] Storing session data
+[2026-10-01T04:39:03.972Z] [INFO] [storeSession] Database initialized - version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:39:03.972Z] [INFO] [storeSession] Creating transaction for store: cached_sessions
+[2026-10-01T04:39:03.972Z] [INFO] [storeSession] Storing session data
+[2026-10-01T04:39:03.973Z] [INFO] [storeSession] Session cached successfully for event concurrent-0
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest J: Should handle concurrent store/retrieve operations
+[22m[39m[2026-10-01T04:39:03.975Z] [INFO] [storeSession] Session cached successfully for event concurrent-1
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest J: Should handle concurrent store/retrieve operations
+[22m[39m[2026-10-01T04:39:03.976Z] [INFO] [storeSession] Session cached successfully for event concurrent-2
+[2026-10-01T04:39:03.977Z] [INFO] [storeSession] Session cached successfully for event concurrent-3
+[2026-10-01T04:39:03.977Z] [INFO] [storeSession] Session cached successfully for event concurrent-4
+[2026-10-01T04:39:03.978Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.978Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.978Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.978Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.978Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.982Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest K: Should preserve all required Check-In fields
+[22m[39m[2026-10-01T04:39:03.984Z] [INFO] [storeSession] Attempting to cache session session-checkin-fields
+[2026-10-01T04:39:03.984Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.984Z] [INFO] [storeSession] Database initialized - version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:39:03.985Z] [INFO] [storeSession] Creating transaction for store: cached_sessions
+[2026-10-01T04:39:03.985Z] [INFO] [storeSession] Storing session data
+
+[90mstdout[2m | src/lib/db/offline-db.session.test.ts[2m > [22m[2mOffline Database - Session Persistence (Layer 1)[2m > [22m[2mTest K: Should preserve all required Check-In fields
+[22m[39m[2026-10-01T04:39:03.988Z] [INFO] [storeSession] Session cached successfully for event session-checkin-fields
+[2026-10-01T04:39:03.988Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:03.989Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+ [32mΓ£ô[39m src/lib/db/offline-db.session.test.ts [2m([22m[2m11 tests[22m[2m)[22m[90m 193[2mms[22m[39m
+ [32mΓ£ô[39m src/lib/evidence/file-validation.test.ts [2m([22m[2m30 tests[22m[2m)[22m[90m 110[2mms[22m[39m
+ [32mΓ£ô[39m src/lib/event-detail-utils.test.ts [2m([22m[2m16 tests[22m[2m)[22m[90m 58[2mms[22m[39m
+ [32mΓ£ô[39m src/lib/event-filters.test.ts [2m([22m[2m31 tests[22m[2m)[22m[90m 86[2mms[22m[39m
+ [32mΓ£ô[39m src/lib/auth.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 640[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m Authentication Integration Tests[2m > [22mError Normalization[2m > [22mshould normalize backend error envelope 1 [33m553[2mms[22m[39m
+[90mstdout[2m | src/lib/db/offline-db-transactions.test.ts[2m > [22m[2mIndexedDB Transaction Handling - Issue #8 Fix[2m > [22m[2mshould handle batch writes without TransactionInactiveError
+[22m[39m[2026-10-01T04:39:05.698Z] [INFO] ========== IndexedDB Initialization Start ==========
+[2026-10-01T04:39:05.701Z] [INFO] Database: ith-volunteering-offline, Requesting version: 8
+
+[90mstdout[2m | src/lib/db/offline-db-transactions.test.ts[2m > [22m[2mIndexedDB Transaction Handling - Issue #8 Fix[2m > [22m[2mshould handle batch writes without TransactionInactiveError
+[22m[39m[2026-10-01T04:39:05.710Z] [INFO] onupgradeneeded FIRED: v0 ├óΓÇáΓÇÖ v8
+[2026-10-01T04:39:05.711Z] [INFO]   Stores before upgrade: (none)
+[2026-10-01T04:39:05.711Z] [INFO]   v2├óΓÇáΓÇÖv3: No store deletions needed
+[2026-10-01T04:39:05.711Z] [INFO]   v3├óΓÇáΓÇÖv4: No store deletions needed
+[2026-10-01T04:39:05.711Z] [INFO]   v4├óΓÇáΓÇÖv5: Handling session store schema fix
+[2026-10-01T04:39:05.712Z] [INFO]     No legacy session_cache store found
+[2026-10-01T04:39:05.712Z] [INFO]   Creating pending_evidence store
+[2026-10-01T04:39:05.718Z] [INFO]   Creating pending_updates store
+[2026-10-01T04:39:05.719Z] [INFO]   Creating pending_operations store
+[2026-10-01T04:39:05.720Z] [INFO]   Creating cached_sessions store
+[2026-10-01T04:39:05.721Z] [INFO]   v5├óΓÇáΓÇÖv6: No session_cache store found, skipping migration
+[2026-10-01T04:39:05.721Z] [INFO]   v6├óΓÇáΓÇÖv7: Creating cached_member_activities store
+[2026-10-01T04:39:05.722Z] [INFO]   v6├óΓÇáΓÇÖv7: Created cached_member_activities store
+[2026-10-01T04:39:05.722Z] [INFO]   Stores after upgrade: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:39:05.722Z] [INFO] onupgradeneeded completed successfully
+
+[90mstdout[2m | src/lib/db/offline-db-transactions.test.ts[2m > [22m[2mIndexedDB Transaction Handling - Issue #8 Fix[2m > [22m[2mshould handle batch writes without TransactionInactiveError
+[22m[39m[2026-10-01T04:39:05.731Z] [INFO] onsuccess fired
+[2026-10-01T04:39:05.732Z] [INFO]   Database version: 8
+[2026-10-01T04:39:05.732Z] [INFO]   Stores available: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:39:05.732Z] [INFO]   onupgradeneeded fired during this connection: YES
+[2026-10-01T04:39:05.732Z] [INFO] ========== IndexedDB Initialization Complete (Success) ==========
+
+[90mstdout[2m | src/lib/db/offline-db-transactions.test.ts[2m > [22m[2mIndexedDB Transaction Handling - Issue #8 Fix[2m > [22m[2mshould handle batch writes without TransactionInactiveError
+[22m[39m[2026-10-01T04:39:05.745Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db-transactions.test.ts[2m > [22m[2mIndexedDB Transaction Handling - Issue #8 Fix[2m > [22m[2mshould reuse database connection across operations
+[22m[39m[2026-10-01T04:39:05.761Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db-transactions.test.ts[2m > [22m[2mIndexedDB Transaction Handling - Issue #8 Fix[2m > [22m[2mshould reuse database connection across operations
+[22m[39m[2026-10-01T04:39:05.763Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db-transactions.test.ts[2m > [22m[2mIndexedDB Transaction Handling - Issue #8 Fix[2m > [22m[2mshould reuse database connection across operations
+[22m[39m[2026-10-01T04:39:05.765Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db-transactions.test.ts[2m > [22m[2mIndexedDB Transaction Handling - Issue #8 Fix[2m > [22m[2mshould handle concurrent operations gracefully
+[22m[39m[2026-10-01T04:39:05.773Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:05.775Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:05.775Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:05.776Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:05.777Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db-transactions.test.ts[2m > [22m[2mIndexedDB Transaction Handling - Issue #8 Fix[2m > [22m[2mshould properly close database connection
+[22m[39m[2026-10-01T04:39:05.782Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db-transactions.test.ts[2m > [22m[2mIndexedDB Transaction Handling - Issue #8 Fix[2m > [22m[2mshould properly close database connection
+[22m[39m[2026-10-01T04:39:05.784Z] [INFO] ========== IndexedDB Initialization Start ==========
+[2026-10-01T04:39:05.785Z] [INFO] Database: ith-volunteering-offline, Requesting version: 8
+[2026-10-01T04:39:05.785Z] [INFO] onsuccess fired
+[2026-10-01T04:39:05.785Z] [INFO]   Database version: 8
+[2026-10-01T04:39:05.785Z] [INFO]   Stores available: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:39:05.785Z] [INFO]   onupgradeneeded fired during this connection: NO
+[2026-10-01T04:39:05.785Z] [INFO] ========== IndexedDB Initialization Complete (Success) ==========
+
+[90mstdout[2m | src/lib/db/offline-db-transactions.test.ts[2m > [22m[2mIndexedDB Transaction Handling - Issue #8 Fix[2m > [22m[2mshould properly close database connection
+[22m[39m[2026-10-01T04:39:05.789Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db-transactions.test.ts[2m > [22m[2mIndexedDB Transaction Handling - Issue #8 Fix[2m > [22m[2mshould handle large batch operations efficiently
+[22m[39m[2026-10-01T04:39:05.835Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db-transactions.test.ts[2m > [22m[2mIndexedDB Transaction Handling - Issue #8 Fix[2m > [22m[2mshould handle large batch operations efficiently
+[22m[39m[2026-10-01T04:39:05.850Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+ [32mΓ£ô[39m src/lib/db/offline-db-transactions.test.ts [2m([22m[2m5 tests[22m[2m)[22m[90m 199[2mms[22m[39m
+[90mstderr[2m | src/contexts/AuthContext.test.tsx[2m > [22m[2mAuthContext & useAuth 
+Hook[2m > [22m[2museAuth Hook[2m > [22m[2mshould throw if used outside AuthProvider
+[22m[39mError: Uncaught [Error: useAuth must be used within an AuthProvider]
+    at reportException (D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\node_modules\jsdom\lib\jsd
+om\living\helpers\runtime-script-errors.js:66:24)
+    at innerInvokeEventListeners (D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\node_modules\jsd
+om\lib\jsdom\living\events\EventTarget-impl.js:353:9)
+    at invokeEventListeners (D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\node_modules\jsdom\li
+b\jsdom\living\events\EventTarget-impl.js:286:3)
+    at HTMLUnknownElementImpl._dispatch (D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\node_modu
+les\jsdom\lib\jsdom\living\events\EventTarget-impl.js:233:9)
+    at HTMLUnknownElementImpl.dispatchEvent (D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\node_
+modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:104:17)
+    at HTMLUnknownElement.dispatchEvent (D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\node_modu
+les\jsdom\lib\jsdom\living\generated\EventTarget.js:241:34)
+    at Object.invokeGuardedCallbackDev (D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\node_modul
+es\react-dom\cjs\react-dom.development.js:4213:16)
+    at invokeGuardedCallback (D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\node_modules\react-d
+om\cjs\react-dom.development.js:4277:31)
+    at beginWork$1 (D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\node_modules\react-dom\cjs\rea
+ct-dom.development.js:27490:7)
+    at performUnitOfWork (D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\node_modules\react-dom\c
+js\react-dom.development.js:26599:12) Error: useAuth must be used within an AuthProvider
+    at Module.useAuth 
+[90m(D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\[39msrc\hooks\use-auth.ts:8:11[90m)[39m
+    at __vi_import_1__.renderHook.wrapper [90m(D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\[
+39msrc\contexts\AuthContext.test.tsx:238:26[90m)[39m
+    at TestComponent [90m(D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\[39mnode_modules\[4m@
+testing-library[24m\react\dist\pure.js:330:27[90m)[39m
+    at renderWithHooks [90m(D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\[39mnode_modules\[4
+mreact-dom[24m\cjs\react-dom.development.js:15486:18[90m)[39m
+    at mountIndeterminateComponent [90m(D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\[39mnode
+_modules\[4mreact-dom[24m\cjs\react-dom.development.js:20103:13[90m)[39m
+    at beginWork [90m(D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\[39mnode_modules\[4mreact
+-dom[24m\cjs\react-dom.development.js:21626:16[90m)[39m
+    at HTMLUnknownElement.callCallback [90m(D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\[39m
+node_modules\[4mreact-dom[24m\cjs\react-dom.development.js:4164:14[90m)[39m
+    at HTMLUnknownElement.callTheUserObjectsOperation [90m(D:\InnoTech-Hub\ITH_attendance_doc
+s-Repo-B-\[39mnode_modules\[4mjsdom[24m\lib\jsdom\living\generated\EventListener.js:26:30[
+90m)[39m
+    at innerInvokeEventListeners [90m(D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\[39mnode_m
+odules\[4mjsdom[24m\lib\jsdom\living\events\EventTarget-impl.js:350:25[90m)[39m
+    at invokeEventListeners [90m(D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\[39mnode_module
+s\[4mjsdom[24m\lib\jsdom\living\events\EventTarget-impl.js:286:3[90m)[39m
+Error: Uncaught [Error: useAuth must be used within an AuthProvider]
+    at reportException (D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\node_modules\jsdom\lib\jsd
+om\living\helpers\runtime-script-errors.js:66:24)
+    at innerInvokeEventListeners (D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\node_modules\jsd
+om\lib\jsdom\living\events\EventTarget-impl.js:353:9)
+    at invokeEventListeners (D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\node_modules\jsdom\li
+b\jsdom\living\events\EventTarget-impl.js:286:3)
+    at HTMLUnknownElementImpl._dispatch (D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\node_modu
+les\jsdom\lib\jsdom\living\events\EventTarget-impl.js:233:9)
+    at HTMLUnknownElementImpl.dispatchEvent (D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\node_
+modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:104:17)
+    at HTMLUnknownElement.dispatchEvent (D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\node_modu
+les\jsdom\lib\jsdom\living\generated\EventTarget.js:241:34)
+    at Object.invokeGuardedCallbackDev (D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\node_modul
+es\react-dom\cjs\react-dom.development.js:4213:16)
+    at invokeGuardedCallback (D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\node_modules\react-d
+om\cjs\react-dom.development.js:4277:31)
+    at beginWork$1 (D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\node_modules\react-dom\cjs\rea
+ct-dom.development.js:27490:7)
+    at performUnitOfWork (D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\node_modules\react-dom\c
+js\react-dom.development.js:26599:12) Error: useAuth must be used within an AuthProvider
+    at Module.useAuth 
+[90m(D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\[39msrc\hooks\use-auth.ts:8:11[90m)[39m
+    at __vi_import_1__.renderHook.wrapper [90m(D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\[
+39msrc\contexts\AuthContext.test.tsx:238:26[90m)[39m
+    at TestComponent [90m(D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\[39mnode_modules\[4m@
+testing-library[24m\react\dist\pure.js:330:27[90m)[39m
+    at renderWithHooks [90m(D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\[39mnode_modules\[4
+mreact-dom[24m\cjs\react-dom.development.js:15486:18[90m)[39m
+    at mountIndeterminateComponent [90m(D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\[39mnode
+_modules\[4mreact-dom[24m\cjs\react-dom.development.js:20103:13[90m)[39m
+    at beginWork [90m(D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\[39mnode_modules\[4mreact
+-dom[24m\cjs\react-dom.development.js:21626:16[90m)[39m
+    at HTMLUnknownElement.callCallback [90m(D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\[39m
+node_modules\[4mreact-dom[24m\cjs\react-dom.development.js:4164:14[90m)[39m
+    at HTMLUnknownElement.callTheUserObjectsOperation [90m(D:\InnoTech-Hub\ITH_attendance_doc
+s-Repo-B-\[39mnode_modules\[4mjsdom[24m\lib\jsdom\living\generated\EventListener.js:26:30[
+90m)[39m
+    at innerInvokeEventListeners [90m(D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\[39mnode_m
+odules\[4mjsdom[24m\lib\jsdom\living\events\EventTarget-impl.js:350:25[90m)[39m
+    at invokeEventListeners [90m(D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\[39mnode_module
+s\[4mjsdom[24m\lib\jsdom\living\events\EventTarget-impl.js:286:3[90m)[39m
+The above error occurred in the <TestComponent> component:
+
+    at TestComponent (D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\node_modules\@testing-librar
+y\react\dist\pure.js:328:5)
+    at InvalidWrapper 
+(D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\src\contexts\AuthContext.test.tsx:197:33)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+
+ [32mΓ£ô[39m src/contexts/AuthContext.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 617[2mms[22m[39m
+ [32mΓ£ô[39m src/routes/routing.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 1750[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m Routing & Access Control[2m > [22mLogin Redirect[2m > [22mshould redirect authenticated admin user to admin dashboard [33m854[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m Routing & Access Control[2m > [22mLogin Redirect[2m > [22mshould redirect authenticated member user to member dashboard [33m316[2mms[22m[39m
+ [32mΓ£ô[39m src/routes/activity-routes.test.tsx [2m([22m[2m22 tests[22m[2m)[22m[33m 2648[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m Activity Route Protection[2m > [22mAdmin Activity Routes - Access Control[2m > [22mshould allow admin to access Activity List (/admin/activities) [33m382[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m Activity Route Protection[2m > [22mAdmin Activity Routes - Access Control[2m > [22mshould block member from accessing Activity List (/admin/activities) [33m523[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m Activity Route Protection[2m > [22mAdmin Activity Routes - Access Control[2m > [22mshould block unauthenticated users from accessing Activity List (/admin/activities) [33m314[2mms[22m[39m
+ [32mΓ£ô[39m src/components/monitoring/PresenceTimeline.test.tsx [2m([22m[2m13 tests[22m[2m)[22m[33m 971[2mms[22m[39m
+ [32mΓ£ô[39m src/hooks/use-monitoring.test.tsx [2m([22m[2m9 tests[22m[2m)[22m[33m 3746[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m usePresenceMonitoring[2m > [22mexposes an error state when the request fails [33m3079[2mms[22m[39m
+ [32mΓ£ô[39m src/lib/validations/activity.test.ts [2m([22m[2m21 tests[22m[2m)[22m[90m 60[2mms[22m[39m
+[90mstdout[2m | src/lib/db/offline-db.member-activities.test.ts[2m > [22m[2mMember Activities Caching ΓÇö IndexedDB v7[2m > [22m[2mshould create IndexedDB v7 with cached_member_activities store
+[22m[39m[2026-10-01T04:39:11.179Z] [INFO] ========== IndexedDB Initialization Start ==========
+[2026-10-01T04:39:11.183Z] [INFO] Database: ith-volunteering-offline, Requesting version: 8
+
+[90mstdout[2m | src/lib/db/offline-db.member-activities.test.ts[2m > [22m[2mMember Activities Caching ΓÇö IndexedDB v7[2m > [22m[2mshould create IndexedDB v7 with cached_member_activities store
+[22m[39m[2026-10-01T04:39:11.194Z] [INFO] onupgradeneeded FIRED: v0 ├óΓÇáΓÇÖ v8
+[2026-10-01T04:39:11.195Z] [INFO]   Stores before upgrade: (none)
+[2026-10-01T04:39:11.195Z] [INFO]   v2├óΓÇáΓÇÖv3: No store deletions needed
+[2026-10-01T04:39:11.195Z] [INFO]   v3├óΓÇáΓÇÖv4: No store deletions needed
+[2026-10-01T04:39:11.196Z] [INFO]   v4├óΓÇáΓÇÖv5: Handling session store schema fix
+[2026-10-01T04:39:11.196Z] [INFO]     No legacy session_cache store found
+[2026-10-01T04:39:11.196Z] [INFO]   Creating pending_evidence store
+[2026-10-01T04:39:11.201Z] [INFO]   Creating pending_updates store
+[2026-10-01T04:39:11.205Z] [INFO]   Creating pending_operations store
+[2026-10-01T04:39:11.206Z] [INFO]   Creating cached_sessions store
+[2026-10-01T04:39:11.206Z] [INFO]   v5├óΓÇáΓÇÖv6: No session_cache store found, skipping migration
+[2026-10-01T04:39:11.206Z] [INFO]   v6├óΓÇáΓÇÖv7: Creating cached_member_activities store
+[2026-10-01T04:39:11.207Z] [INFO]   v6├óΓÇáΓÇÖv7: Created cached_member_activities store
+[2026-10-01T04:39:11.207Z] [INFO]   Stores after upgrade: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:39:11.207Z] [INFO] onupgradeneeded completed successfully
+
+[90mstdout[2m | src/lib/db/offline-db.member-activities.test.ts[2m > [22m[2mMember Activities Caching ΓÇö IndexedDB v7[2m > [22m[2mshould create IndexedDB v7 with cached_member_activities store
+[22m[39m[2026-10-01T04:39:11.213Z] [INFO] onsuccess fired
+[2026-10-01T04:39:11.214Z] [INFO]   Database version: 8
+[2026-10-01T04:39:11.214Z] [INFO]   Stores available: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:39:11.214Z] [INFO]   onupgradeneeded fired during this connection: YES
+[2026-10-01T04:39:11.214Z] [INFO] ========== IndexedDB Initialization Complete (Success) ==========
+[2026-10-01T04:39:11.215Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+[2026-10-01T04:39:11.217Z] [INFO] [storeMemberActivities] Caching 1 activities to IndexedDB
+[2026-10-01T04:39:11.217Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.member-activities.test.ts[2m > [22m[2mMember Activities Caching ΓÇö IndexedDB v7[2m > [22m[2mshould create IndexedDB v7 with cached_member_activities store
+[22m[39m[2026-10-01T04:39:11.223Z] [INFO] [storeMemberActivities] Successfully cached 1 activities
+[2026-10-01T04:39:11.224Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.member-activities.test.ts[2m > [22m[2mMember Activities Caching ΓÇö IndexedDB v7[2m > [22m[2mshould create IndexedDB v7 with cached_member_activities store
+[22m[39m[2026-10-01T04:39:11.226Z] [INFO] [getCachedMemberActivities] Retrieved 1 activities from cache
+[2026-10-01T04:39:11.232Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:11.233Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+
+[90mstdout[2m | src/lib/db/offline-db.member-activities.test.ts[2m > [22m[2mMember Activities Caching ΓÇö IndexedDB v7[2m > [22m[2mshould store member activities to IndexedDB
+[22m[39m[2026-10-01T04:39:11.235Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.member-activities.test.ts[2m > [22m[2mMember Activities Caching ΓÇö IndexedDB v7[2m > [22m[2mshould store member activities to IndexedDB
+[22m[39m[2026-10-01T04:39:11.238Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+[2026-10-01T04:39:11.239Z] [INFO] [storeMemberActivities] Caching 2 activities to IndexedDB
+[2026-10-01T04:39:11.239Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.member-activities.test.ts[2m > [22m[2mMember Activities Caching ΓÇö IndexedDB v7[2m > [22m[2mshould store member activities to IndexedDB
+[22m[39m[2026-10-01T04:39:11.243Z] [INFO] [storeMemberActivities] Successfully cached 2 activities
+[2026-10-01T04:39:11.243Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:11.244Z] [INFO] [getCachedMemberActivities] Retrieved 2 activities from cache
+[2026-10-01T04:39:11.246Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.member-activities.test.ts[2m > [22m[2mMember Activities Caching ΓÇö IndexedDB v7[2m > [22m[2mshould store member activities to IndexedDB
+[22m[39m[2026-10-01T04:39:11.248Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+
+[90mstdout[2m | src/lib/db/offline-db.member-activities.test.ts[2m > [22m[2mMember Activities Caching ΓÇö IndexedDB v7[2m > [22m[2mshould replace previous cache when storing new activities
+[22m[39m[2026-10-01T04:39:11.249Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.member-activities.test.ts[2m > [22m[2mMember Activities Caching ΓÇö IndexedDB v7[2m > [22m[2mshould replace previous cache when storing new activities
+[22m[39m[2026-10-01T04:39:11.251Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+[2026-10-01T04:39:11.251Z] [INFO] [storeMemberActivities] Caching 2 activities to IndexedDB
+[2026-10-01T04:39:11.251Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.member-activities.test.ts[2m > [22m[2mMember Activities Caching ΓÇö IndexedDB v7[2m > [22m[2mshould replace previous cache when storing new activities
+[22m[39m[2026-10-01T04:39:11.255Z] [INFO] [storeMemberActivities] Successfully cached 2 activities
+[2026-10-01T04:39:11.255Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:11.256Z] [INFO] [getCachedMemberActivities] Retrieved 2 activities from cache
+[2026-10-01T04:39:11.257Z] [INFO] [storeMemberActivities] Caching 1 activities to IndexedDB
+[2026-10-01T04:39:11.257Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.member-activities.test.ts[2m > [22m[2mMember Activities Caching ΓÇö IndexedDB v7[2m > [22m[2mshould replace previous cache when storing new activities
+[22m[39m[2026-10-01T04:39:11.259Z] [INFO] [storeMemberActivities] Successfully cached 1 activities
+[2026-10-01T04:39:11.259Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:11.259Z] [INFO] [getCachedMemberActivities] Retrieved 1 activities from cache
+[2026-10-01T04:39:11.260Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.member-activities.test.ts[2m > [22m[2mMember Activities Caching ΓÇö IndexedDB v7[2m > [22m[2mshould replace previous cache when storing new activities
+[22m[39m[2026-10-01T04:39:11.262Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+
+[90mstdout[2m | src/lib/db/offline-db.member-activities.test.ts[2m > [22m[2mMember Activities Caching ΓÇö IndexedDB v7[2m > [22m[2mshould handle empty activity list (refresh removes all assignments)
+[22m[39m[2026-10-01T04:39:11.263Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.member-activities.test.ts[2m > [22m[2mMember Activities Caching ΓÇö IndexedDB v7[2m > [22m[2mshould handle empty activity list (refresh removes all assignments)
+[22m[39m[2026-10-01T04:39:11.264Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+[2026-10-01T04:39:11.265Z] [INFO] [storeMemberActivities] Caching 2 activities to IndexedDB
+[2026-10-01T04:39:11.265Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.member-activities.test.ts[2m > [22m[2mMember Activities Caching ΓÇö IndexedDB v7[2m > [22m[2mshould handle empty activity list (refresh removes all assignments)
+[22m[39m[2026-10-01T04:39:11.267Z] [INFO] [storeMemberActivities] Successfully cached 2 activities
+[2026-10-01T04:39:11.267Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:11.267Z] [INFO] [getCachedMemberActivities] Retrieved 2 activities from cache
+[2026-10-01T04:39:11.269Z] [INFO] [storeMemberActivities] Caching 0 activities to IndexedDB
+[2026-10-01T04:39:11.270Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:11.271Z] [INFO] [storeMemberActivities] Successfully cached 0 activities
+[2026-10-01T04:39:11.271Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:11.272Z] [INFO] [getCachedMemberActivities] Retrieved 0 activities from cache
+[2026-10-01T04:39:11.273Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.member-activities.test.ts[2m > [22m[2mMember Activities Caching ΓÇö IndexedDB v7[2m > [22m[2mshould handle empty activity list (refresh removes all assignments)
+[22m[39m[2026-10-01T04:39:11.274Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+
+[90mstdout[2m | src/lib/db/offline-db.member-activities.test.ts[2m > [22m[2mMember Activities Caching ΓÇö IndexedDB v7[2m > [22m[2mshould retrieve cached member activities when offline
+[22m[39m[2026-10-01T04:39:11.274Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:11.275Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+[2026-10-01T04:39:11.276Z] [INFO] [storeMemberActivities] Caching 2 activities to IndexedDB
+[2026-10-01T04:39:11.276Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.member-activities.test.ts[2m > [22m[2mMember Activities Caching ΓÇö IndexedDB v7[2m > [22m[2mshould retrieve cached member activities when offline
+[22m[39m[2026-10-01T04:39:11.278Z] [INFO] [storeMemberActivities] Successfully cached 2 activities
+[2026-10-01T04:39:11.278Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:11.278Z] [INFO] [getCachedMemberActivities] Retrieved 2 activities from cache
+[2026-10-01T04:39:11.279Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:11.280Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+
+[90mstdout[2m | src/lib/db/offline-db.member-activities.test.ts[2m > [22m[2mMember Activities Caching ΓÇö IndexedDB v7[2m > [22m[2mshould return empty array when no activities are cached
+[22m[39m[2026-10-01T04:39:11.281Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:11.282Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+[2026-10-01T04:39:11.282Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:11.283Z] [INFO] [getCachedMemberActivities] Retrieved 0 activities from cache
+[2026-10-01T04:39:11.285Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.member-activities.test.ts[2m > [22m[2mMember Activities Caching ΓÇö IndexedDB v7[2m > [22m[2mshould return empty array when no activities are cached
+[22m[39m[2026-10-01T04:39:11.287Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+
+[90mstdout[2m | src/lib/db/offline-db.member-activities.test.ts[2m > [22m[2mMember Activities Caching ΓÇö IndexedDB v7[2m > [22m[2mshould preserve all required activity fields
+[22m[39m[2026-10-01T04:39:11.288Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:11.289Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+[2026-10-01T04:39:11.290Z] [INFO] [storeMemberActivities] Caching 1 activities to IndexedDB
+[2026-10-01T04:39:11.290Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.member-activities.test.ts[2m > [22m[2mMember Activities Caching ΓÇö IndexedDB v7[2m > [22m[2mshould preserve all required activity fields
+[22m[39m[2026-10-01T04:39:11.291Z] [INFO] [storeMemberActivities] Successfully cached 1 activities
+[2026-10-01T04:39:11.292Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.member-activities.test.ts[2m > [22m[2mMember Activities Caching ΓÇö IndexedDB v7[2m > [22m[2mshould preserve all required activity fields
+[22m[39m[2026-10-01T04:39:11.293Z] [INFO] [getCachedMemberActivities] Retrieved 1 activities from cache
+[2026-10-01T04:39:11.294Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:11.294Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+
+[90mstdout[2m | src/lib/db/offline-db.member-activities.test.ts[2m > [22m[2mMember Activities Caching ΓÇö IndexedDB v7[2m > [22m[2mshould only cache the logged-in member activities
+[22m[39m[2026-10-01T04:39:11.295Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:11.296Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+[2026-10-01T04:39:11.296Z] [INFO] [storeMemberActivities] Caching 1 activities to IndexedDB
+[2026-10-01T04:39:11.297Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.member-activities.test.ts[2m > [22m[2mMember Activities Caching ΓÇö IndexedDB v7[2m > [22m[2mshould only cache the logged-in member activities
+[22m[39m[2026-10-01T04:39:11.298Z] [INFO] [storeMemberActivities] Successfully cached 1 activities
+[2026-10-01T04:39:11.298Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:11.298Z] [INFO] [getCachedMemberActivities] Retrieved 1 activities from cache
+[2026-10-01T04:39:11.299Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:11.300Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+
+[90mstdout[2m | src/lib/db/offline-db.member-activities.test.ts[2m > [22m[2mMember Activities Caching ΓÇö IndexedDB v7[2m > [22m[2mshould clear all cached activities
+[22m[39m[2026-10-01T04:39:11.300Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:11.301Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+[2026-10-01T04:39:11.302Z] [INFO] [storeMemberActivities] Caching 2 activities to IndexedDB
+[2026-10-01T04:39:11.302Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.member-activities.test.ts[2m > [22m[2mMember Activities Caching ΓÇö IndexedDB v7[2m > [22m[2mshould clear all cached activities
+[22m[39m[2026-10-01T04:39:11.304Z] [INFO] [storeMemberActivities] Successfully cached 2 activities
+[2026-10-01T04:39:11.304Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:11.305Z] [INFO] [getCachedMemberActivities] Retrieved 2 activities from cache
+[2026-10-01T04:39:11.306Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:11.307Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+[2026-10-01T04:39:11.307Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:11.307Z] [INFO] [getCachedMemberActivities] Retrieved 0 activities from cache
+[2026-10-01T04:39:11.308Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/lib/db/offline-db.member-activities.test.ts[2m > [22m[2mMember Activities Caching ΓÇö IndexedDB v7[2m > [22m[2mshould clear all cached activities
+[22m[39m[2026-10-01T04:39:11.310Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+
+ [32mΓ£ô[39m src/lib/db/offline-db.member-activities.test.ts [2m([22m[2m9 tests[22m[2m)[22m[90m 139[2mms[22m[39m
+ [32mΓ£ô[39m src/lib/reporting-utils.test.ts [2m([22m[2m23 tests[22m[2m)[22m[90m 113[2mms[22m[39m
+[90mstdout[2m | src/hooks/use-member-activities.offline.test.tsx[2m > [22m[2museMemberActivities ΓÇö Offline Fallback (Layer 1)[2m > [22m[2mshould fetch and cache member activities online
+[22m[39m[2026-10-01T04:39:12.691Z] [INFO] ========== IndexedDB Initialization Start ==========
+[2026-10-01T04:39:12.695Z] [INFO] Database: ith-volunteering-offline, Requesting version: 8
+
+[90mstdout[2m | src/hooks/use-member-activities.offline.test.tsx[2m > [22m[2museMemberActivities ΓÇö Offline Fallback (Layer 1)[2m > [22m[2mshould fetch and cache member activities online
+[22m[39m[2026-10-01T04:39:12.709Z] [INFO] onupgradeneeded FIRED: v0 ├óΓÇáΓÇÖ v8
+[2026-10-01T04:39:12.710Z] [INFO]   Stores before upgrade: (none)
+[2026-10-01T04:39:12.710Z] [INFO]   v2├óΓÇáΓÇÖv3: No store deletions needed
+[2026-10-01T04:39:12.711Z] [INFO]   v3├óΓÇáΓÇÖv4: No store deletions needed
+[2026-10-01T04:39:12.711Z] [INFO]   v4├óΓÇáΓÇÖv5: Handling session store schema fix
+[2026-10-01T04:39:12.711Z] [INFO]     No legacy session_cache store found
+[2026-10-01T04:39:12.711Z] [INFO]   Creating pending_evidence store
+[2026-10-01T04:39:12.716Z] [INFO]   Creating pending_updates store
+[2026-10-01T04:39:12.718Z] [INFO]   Creating pending_operations store
+[2026-10-01T04:39:12.719Z] [INFO]   Creating cached_sessions store
+[2026-10-01T04:39:12.719Z] [INFO]   v5├óΓÇáΓÇÖv6: No session_cache store found, skipping migration
+[2026-10-01T04:39:12.719Z] [INFO]   v6├óΓÇáΓÇÖv7: Creating cached_member_activities store
+[2026-10-01T04:39:12.720Z] [INFO]   v6├óΓÇáΓÇÖv7: Created cached_member_activities store
+[2026-10-01T04:39:12.721Z] [INFO]   Stores after upgrade: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:39:12.721Z] [INFO] onupgradeneeded completed successfully
+
+ [32mΓ£ô[39m src/lib/attendance-utils.test.ts [2m([22m[2m19 tests[22m[2m)[22m[90m 35[2mms[22m[39m
+[90mstdout[2m | src/hooks/use-member-activities.offline.test.tsx[2m > [22m[2museMemberActivities ΓÇö Offline Fallback (Layer 1)[2m > [22m[2mshould fetch and cache member activities online
+[22m[39m[2026-10-01T04:39:12.727Z] [INFO] onsuccess fired
+[2026-10-01T04:39:12.727Z] [INFO]   Database version: 8
+[2026-10-01T04:39:12.727Z] [INFO]   Stores available: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:39:12.727Z] [INFO]   onupgradeneeded fired during this connection: YES
+[2026-10-01T04:39:12.728Z] [INFO] ========== IndexedDB Initialization Complete (Success) ==========
+[2026-10-01T04:39:12.729Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+[2026-10-01T04:39:12.789Z] [INFO] [useMemberActivities] Fetching from API
+[2026-10-01T04:39:12.807Z] [INFO] [storeMemberActivities] Caching 2 activities to IndexedDB
+[2026-10-01T04:39:12.807Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/hooks/use-member-activities.offline.test.tsx[2m > [22m[2museMemberActivities ΓÇö Offline Fallback (Layer 1)[2m > [22m[2mshould fetch and cache member activities online
+[22m[39m[2026-10-01T04:39:12.815Z] [INFO] [storeMemberActivities] Successfully cached 2 activities
+[2026-10-01T04:39:12.816Z] [INFO] [useMemberActivities] Cached 2 activities to IndexedDB
+
+[90mstdout[2m | src/hooks/use-member-activities.offline.test.tsx[2m > [22m[2museMemberActivities ΓÇö Offline Fallback (Layer 1)[2m > [22m[2mshould fetch and cache member activities online
+[22m[39m[2026-10-01T04:39:12.877Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:12.879Z] [INFO] [getCachedMemberActivities] Retrieved 2 activities from cache
+[2026-10-01T04:39:12.883Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/hooks/use-member-activities.offline.test.tsx[2m > [22m[2museMemberActivities ΓÇö Offline Fallback (Layer 1)[2m > [22m[2mshould fetch and cache member activities online
+[22m[39m[2026-10-01T04:39:12.891Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+
+[90mstdout[2m | src/hooks/use-member-activities.offline.test.tsx[2m > [22m[2museMemberActivities ΓÇö Offline Fallback (Layer 1)[2m > [22m[2mshould replace cached activities on refresh
+[22m[39m[2026-10-01T04:39:12.900Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/hooks/use-member-activities.offline.test.tsx[2m > [22m[2museMemberActivities ΓÇö Offline Fallback (Layer 1)[2m > [22m[2mshould replace cached activities on refresh
+[22m[39m[2026-10-01T04:39:12.903Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+[2026-10-01T04:39:12.910Z] [INFO] [useMemberActivities] Fetching from API
+[2026-10-01T04:39:12.912Z] [INFO] [storeMemberActivities] Caching 2 activities to IndexedDB
+[2026-10-01T04:39:12.913Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/hooks/use-member-activities.offline.test.tsx[2m > [22m[2museMemberActivities ΓÇö Offline Fallback (Layer 1)[2m > [22m[2mshould replace cached activities on refresh
+[22m[39m[2026-10-01T04:39:12.916Z] [INFO] [storeMemberActivities] Successfully cached 2 activities
+[2026-10-01T04:39:12.916Z] [INFO] [useMemberActivities] Cached 2 activities to IndexedDB
+
+[90mstdout[2m | src/hooks/use-member-activities.offline.test.tsx[2m > [22m[2museMemberActivities ΓÇö Offline Fallback (Layer 1)[2m > [22m[2mshould replace cached activities on refresh
+[22m[39m[2026-10-01T04:39:13.013Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:13.014Z] [INFO] [getCachedMemberActivities] Retrieved 2 activities from cache
+[2026-10-01T04:39:13.016Z] [INFO] [useMemberActivities] Fetching from API
+[2026-10-01T04:39:13.018Z] [INFO] [storeMemberActivities] Caching 1 activities to IndexedDB
+[2026-10-01T04:39:13.018Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/hooks/use-member-activities.offline.test.tsx[2m > [22m[2museMemberActivities ΓÇö Offline Fallback (Layer 1)[2m > [22m[2mshould replace cached activities on refresh
+[22m[39m[2026-10-01T04:39:13.021Z] [INFO] [storeMemberActivities] Successfully cached 1 activities
+[2026-10-01T04:39:13.021Z] [INFO] [useMemberActivities] Cached 1 activities to IndexedDB
+
+ [32mΓ£ô[39m src/lib/activity-utils.test.ts [2m([22m[2m18 tests[22m[2m)[22m[90m 37[2mms[22m[39m
+ [32mΓ£ô[39m src/lib/attendance-filters.test.ts [2m([22m[2m18 tests[22m[2m)[22m[90m 41[2mms[22m[39m
+[90mstdout[2m | src/hooks/use-member-activities.offline.test.tsx[2m > [22m[2museMemberActivities ΓÇö Offline Fallback (Layer 1)[2m > [22m[2mshould replace cached activities on refresh
+[22m[39m[2026-10-01T04:39:14.097Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:14.098Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+
+[90mstdout[2m | src/hooks/use-member-activities.offline.test.tsx[2m > [22m[2museMemberActivities ΓÇö Offline Fallback (Layer 1)[2m > [22m[2mshould use cache when offline after successful online fetch
+[22m[39m[2026-10-01T04:39:14.102Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:14.103Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+[2026-10-01T04:39:14.111Z] [INFO] [useMemberActivities] Fetching from API
+[2026-10-01T04:39:14.113Z] [INFO] [storeMemberActivities] Caching 1 activities to IndexedDB
+[2026-10-01T04:39:14.113Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/hooks/use-member-activities.offline.test.tsx[2m > [22m[2museMemberActivities ΓÇö Offline Fallback (Layer 1)[2m > [22m[2mshould use cache when offline after successful online fetch
+[22m[39m[2026-10-01T04:39:14.116Z] [INFO] [storeMemberActivities] Successfully cached 1 activities
+[2026-10-01T04:39:14.117Z] [INFO] [useMemberActivities] Cached 1 activities to IndexedDB
+
+ [32mΓ£ô[39m src/lib/api-validation/parse-response.test.ts [2m([22m[2m14 tests[22m[2m)[22m[90m 53[2mms[22m[39m
+[90mstdout[2m | src/hooks/use-member-activities.offline.test.tsx[2m > [22m[2museMemberActivities ΓÇö Offline Fallback (Layer 1)[2m > [22m[2mshould use cache when offline after successful online fetch
+[22m[39m[2026-10-01T04:39:14.190Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:14.190Z] [INFO] [getCachedMemberActivities] Retrieved 1 activities from cache
+[2026-10-01T04:39:14.201Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/hooks/use-member-activities.offline.test.tsx[2m > [22m[2museMemberActivities ΓÇö Offline Fallback (Layer 1)[2m > [22m[2mshould use cache when offline after successful online fetch
+[22m[39m[2026-10-01T04:39:14.204Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+
+[90mstdout[2m | src/hooks/use-member-activities.offline.test.tsx[2m > [22m[2museMemberActivities ΓÇö Offline Fallback (Layer 1)[2m > [22m[2mshould handle error when offline and no cache available
+[22m[39m[2026-10-01T04:39:14.209Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:14.210Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+[2026-10-01T04:39:14.210Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/hooks/use-member-activities.offline.test.tsx[2m > [22m[2museMemberActivities ΓÇö Offline Fallback (Layer 1)[2m > [22m[2mshould handle error when offline and no cache available
+[22m[39m[2026-10-01T04:39:14.212Z] [INFO] [getCachedMemberActivities] Retrieved 0 activities from cache
+[2026-10-01T04:39:14.214Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:14.215Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+
+ [31mΓ¥»[39m src/hooks/use-member-activities.offline.test.tsx [2m([22m[2m4 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[33m 1538[2mms[22m[39m
+[31m   [31m├ù[31m useMemberActivities ΓÇö Offline Fallback (Layer 1)[2m > [22mshould replace cached activities on refresh[33m 1201[2mms[22m[31m[39m
+[31m     ΓåÆ expected [ { ΓÇª(6) }, { ΓÇª(6) } ] to deeply equal [ { ΓÇª(6) } ]
+
+Ignored nodes: comments, script, style
+[36m<html>[31m
+  [36m<head />[31m
+  [36m<body>[31m
+    [36m<div />[31m
+  [36m</body>[31m
+[36m</html>[31m[39m
+[31m   [31m├ù[31m useMemberActivities ΓÇö Offline Fallback (Layer 1)[2m > [22mshould use cache when offline after successful online fetch[90m 107[2mms[22m[31m[39m
+[31m     ΓåÆ vi.mocked(...).mockReturnValue is not a function[39m
+[31m   [31m├ù[31m useMemberActivities ΓÇö Offline Fallback (Layer 1)[2m > [22mshould handle error when offline and no cache available[90m 8[2mms[22m[31m[39m
+[31m     ΓåÆ vi.mocked(...).mockReturnValue is not a function[39m
+ [32mΓ£ô[39m src/components/monitoring/ParticipantPresenceCard.test.tsx [2m([22m[2m17 tests[22m[2m)[22m[33m 996[2mms[22m[39m
+ [31mΓ¥»[39m src/lib/wasm-offline-initialization.test.ts [2m([22m[2m10 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[90m 57[2mms[22m[39m
+[31m   [31m├ù[31m WASM Offline Face Detection - Initialization Order[2m > [22mTest A: Fetch interceptor flag should be false initially[90m 36[2mms[22m[31m[39m
+[31m     ΓåÆ expected false to be true // Object.is equality[39m
+[90mstderr[2m | src/pages/admin/AdminActivityReviewPage.test.tsx[2m > 
+[22m[2mAdminActivityReviewPage[2m > [22m[2msurfaces a backend error and keeps the form 
+open
+[22m[39m[2026-10-01T04:39:18.635Z] [ERROR] Failed to submit review: Error: Submission 
+already reviewed
+    at [90mD:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\[39msrc\pages\admin\AdminActivityRevi
+ewPage.test.tsx:122:49
+    at [90mfile:///D:/InnoTech-Hub/ITH_attendance_docs-Repo-B-/[39mnode_modules/[4m@vitest
+[24m/runner/dist/index.js:146:14
+    at [90mfile:///D:/InnoTech-Hub/ITH_attendance_docs-Repo-B-/[39mnode_modules/[4m@vitest
+[24m/runner/dist/index.js:533:11
+    at runWithTimeout [90m(file:///D:/InnoTech-Hub/ITH_attendance_docs-Repo-B-/[39mnode_modu
+les/[4m@vitest[24m/runner/dist/index.js:39:7[90m)[39m
+    at runTest [90m(file:///D:/InnoTech-Hub/ITH_attendance_docs-Repo-B-/[39mnode_modules/[4
+m@vitest[24m/runner/dist/index.js:1056:17[90m)[39m
+    at runSuite [90m(file:///D:/InnoTech-Hub/ITH_attendance_docs-Repo-B-/[39mnode_modules/[
+4m@vitest[24m/runner/dist/index.js:1205:15[90m)[39m
+    at runSuite [90m(file:///D:/InnoTech-Hub/ITH_attendance_docs-Repo-B-/[39mnode_modules/[
+4m@vitest[24m/runner/dist/index.js:1205:15[90m)[39m
+    at runFiles [90m(file:///D:/InnoTech-Hub/ITH_attendance_docs-Repo-B-/[39mnode_modules/[
+4m@vitest[24m/runner/dist/index.js:1262:5[90m)[39m
+    at startTests [90m(file:///D:/InnoTech-Hub/ITH_attendance_docs-Repo-B-/[39mnode_modules/
+[4m@vitest[24m/runner/dist/index.js:1271:3[90m)[39m
+    at [90mfile:///D:/InnoTech-Hub/ITH_attendance_docs-Repo-B-/[39mnode_modules/[4mvitest[
+24m/dist/chunks/runBaseTests.3qpJUEJM.js:126:11
+
+ [32mΓ£ô[39m src/pages/admin/AdminActivityReviewPage.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 5978[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m AdminActivityReviewPage[2m > [22moffers Verify and Needs Changes but never a Reject control [33m625[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m AdminActivityReviewPage[2m > [22mrequires a remark before the review can be submitted [33m1087[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m AdminActivityReviewPage[2m > [22mverifies with the administrator completion remark [33m707[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m AdminActivityReviewPage[2m > [22msends a needs_revision review (not rejected) [33m1621[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m AdminActivityReviewPage[2m > [22msurfaces a backend error and keeps the form open [33m1861[2mms[22m[39m
+ [32mΓ£ô[39m src/lib/monitoring-utils.test.ts [2m([22m[2m37 tests[22m[2m)[22m[90m 127[2mms[22m[39m
+ [32mΓ£ô[39m src/lib/validations/reporting.test.ts [2m([22m[2m16 tests[22m[2m)[22m[90m 75[2mms[22m[39m
+ [32mΓ£ô[39m src/services/blocks-service.test.ts [2m([22m[2m7 tests[22m[2m)[22m[90m 35[2mms[22m[39m
+[90mstderr[2m | src/hooks/use-evidence-upload.test.tsx[2m > [22m[2museEvidenceUpload[2m 
+> [22m[2mhandles upload errors
+[22m[39m[2026-10-01T04:39:22.483Z] [ERROR] Evidence upload failed: An unexpected error 
+occurred.
+
+ [32mΓ£ô[39m src/hooks/use-evidence-upload.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 552[2mms[22m[39m
+ [32mΓ£ô[39m src/components/evidence/EvidenceSyncStatus.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 827[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m EvidenceSyncStatus[2m > [22mshows a manual "Sync now" action when online with pending evidence [33m390[2mms[22m[39m
+ [32mΓ£ô[39m src/components/BulkAssignmentDialog.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 1884[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m BulkAssignmentDialog[2m > [22mhas dialog semantics with an accessible name [33m455[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m BulkAssignmentDialog[2m > [22massigns a single selected member and reports success [33m654[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m BulkAssignmentDialog[2m > [22msurfaces a per-member conflict reason and keeps the failed member selected for retry [33m518[2mms[22m[39m
+ [32mΓ£ô[39m src/pages/member/MemberActivitiesPage.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 975[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m MemberActivitiesPage[2m > [22mshows the error state with a retry action [33m396[2mms[22m[39m
+ [32mΓ£ô[39m src/components/evidence/EvidenceGallery.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 990[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m EvidenceGallery[2m > [22mrenders the error state with a retry action [33m468[2mms[22m[39m
+ [32mΓ£ô[39m src/components/submission/SubmissionPreparation.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 1011[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m SubmissionPreparation[2m > [22mblocks submission when there is no evidence [33m589[2mms[22m[39m
+ [32mΓ£ô[39m src/contexts/auth-session-isolation.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[90m 182[2mms[22m[39m
+ [32mΓ£ô[39m src/lib/observability/observability.test.ts [2m([22m[2m9 tests[22m[2m)[22m[90m 45[2mms[22m[39m
+[90mstdout[2m | src/hooks/use-login-preload-integration.test.ts[2m > [22m[2mLogin Preload - Hook Integration[2m > [22m[2mverifies useLoginPreload hook is exported and callable
+[22m[39m[2026-10-01T04:39:30.813Z] [INFO] ========== IndexedDB Initialization Start ==========
+[2026-10-01T04:39:30.821Z] [INFO] Database: ith-volunteering-offline, Requesting version: 8
+
+[90mstdout[2m | src/hooks/use-login-preload-integration.test.ts[2m > [22m[2mLogin Preload - Hook Integration[2m > [22m[2mverifies useLoginPreload hook is exported and callable
+[22m[39m[2026-10-01T04:39:30.837Z] [INFO] onupgradeneeded FIRED: v0 ├óΓÇáΓÇÖ v8
+[2026-10-01T04:39:30.838Z] [INFO]   Stores before upgrade: (none)
+[2026-10-01T04:39:30.838Z] [INFO]   v2├óΓÇáΓÇÖv3: No store deletions needed
+[2026-10-01T04:39:30.838Z] [INFO]   v3├óΓÇáΓÇÖv4: No store deletions needed
+[2026-10-01T04:39:30.838Z] [INFO]   v4├óΓÇáΓÇÖv5: Handling session store schema fix
+[2026-10-01T04:39:30.838Z] [INFO]     No legacy session_cache store found
+[2026-10-01T04:39:30.838Z] [INFO]   Creating pending_evidence store
+[2026-10-01T04:39:30.844Z] [INFO]   Creating pending_updates store
+[2026-10-01T04:39:30.846Z] [INFO]   Creating pending_operations store
+[2026-10-01T04:39:30.846Z] [INFO]   Creating cached_sessions store
+[2026-10-01T04:39:30.847Z] [INFO]   v5├óΓÇáΓÇÖv6: No session_cache store found, skipping migration
+[2026-10-01T04:39:30.847Z] [INFO]   v6├óΓÇáΓÇÖv7: Creating cached_member_activities store
+[2026-10-01T04:39:30.848Z] [INFO]   v6├óΓÇáΓÇÖv7: Created cached_member_activities store
+[2026-10-01T04:39:30.848Z] [INFO]   Stores after upgrade: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:39:30.848Z] [INFO] onupgradeneeded completed successfully
+
+[90mstdout[2m | src/hooks/use-login-preload-integration.test.ts[2m > [22m[2mLogin Preload - Hook Integration[2m > [22m[2mverifies useLoginPreload hook is exported and callable
+[22m[39m[2026-10-01T04:39:30.867Z] [INFO] onsuccess fired
+[2026-10-01T04:39:30.867Z] [INFO]   Database version: 8
+[2026-10-01T04:39:30.867Z] [INFO]   Stores available: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:39:30.868Z] [INFO]   onupgradeneeded fired during this connection: YES
+[2026-10-01T04:39:30.868Z] [INFO] ========== IndexedDB Initialization Complete (Success) ==========
+[2026-10-01T04:39:30.871Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/hooks/use-login-preload-integration.test.ts[2m > [22m[2mLogin Preload - Hook Integration[2m > [22m[2mverifies useLoginPreload hook is exported and callable
+[22m[39m[2026-10-01T04:39:30.874Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+[2026-10-01T04:39:30.877Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:30.878Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/hooks/use-login-preload-integration.test.ts[2m > [22m[2mLogin Preload - Hook Integration[2m > [22m[2mverifies useLoginPreload hook is exported and callable
+[22m[39m[2026-10-01T04:39:30.881Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+
+[90mstdout[2m | src/hooks/use-login-preload-integration.test.ts[2m > [22m[2mLogin Preload - Hook Integration[2m > [22m[2mverifies MemberDashboardPage imports and calls useLoginPreload
+[22m[39m[2026-10-01T04:39:30.883Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:30.884Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/hooks/use-login-preload-integration.test.ts[2m > [22m[2mLogin Preload - Hook Integration[2m > [22m[2mverifies MemberDashboardPage imports and calls useLoginPreload
+[22m[39m[2026-10-01T04:39:30.887Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+
+[90mstdout[2m | src/hooks/use-login-preload-integration.test.ts[2m > [22m[2mLogin Preload - Hook Integration[2m > [22m[2mverifies MemberDashboardPage imports and calls useLoginPreload
+[22m[39m[2026-10-01T04:39:31.822Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:31.823Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:31.824Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+
+[90mstdout[2m | src/hooks/use-login-preload-integration.test.ts[2m > [22m[2mLogin Preload - Hook Integration[2m > [22m[2mverifies existing useEvents hook has offline fallback
+[22m[39m[2026-10-01T04:39:31.825Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:31.826Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:31.827Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+[2026-10-01T04:39:31.829Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/hooks/use-login-preload-integration.test.ts[2m > [22m[2mLogin Preload - Hook Integration[2m > [22m[2mverifies existing useEvents hook has offline fallback
+[22m[39m[2026-10-01T04:39:31.830Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:31.831Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+
+[90mstdout[2m | src/hooks/use-login-preload-integration.test.ts[2m > [22m[2mLogin Preload - Hook Integration[2m > [22m[2mverifies existing useMemberActivities hook has offline fallback
+[22m[39m[2026-10-01T04:39:31.832Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/hooks/use-login-preload-integration.test.ts[2m > [22m[2mLogin Preload - Hook Integration[2m > [22m[2mverifies existing useMemberActivities hook has offline fallback
+[22m[39m[2026-10-01T04:39:31.833Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:31.833Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+[2026-10-01T04:39:31.835Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/hooks/use-login-preload-integration.test.ts[2m > [22m[2mLogin Preload - Hook Integration[2m > [22m[2mverifies existing useMemberActivities hook has offline fallback
+[22m[39m[2026-10-01T04:39:31.837Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:31.838Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+
+[90mstdout[2m | src/hooks/use-login-preload-integration.test.ts[2m > [22m[2mLogin Preload - Hook Integration[2m > [22m[2mverifies cached_sessions store exists and works
+[22m[39m[2026-10-01T04:39:31.838Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:31.839Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:31.840Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+[2026-10-01T04:39:31.841Z] [INFO] [storeSession] Attempting to cache session test-session
+[2026-10-01T04:39:31.842Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:31.842Z] [INFO] [storeSession] Database initialized - version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates
+[2026-10-01T04:39:31.842Z] [INFO] [storeSession] Creating transaction for store: cached_sessions
+[2026-10-01T04:39:31.842Z] [INFO] [storeSession] Storing session data
+
+[90mstdout[2m | src/hooks/use-login-preload-integration.test.ts[2m > [22m[2mLogin Preload - Hook Integration[2m > [22m[2mverifies cached_sessions store exists and works
+[22m[39m[2026-10-01T04:39:31.846Z] [INFO] [storeSession] Session cached successfully for event test-session
+[2026-10-01T04:39:31.846Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:31.849Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:31.850Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:31.850Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+
+ [32mΓ£ô[39m src/lib/authz/permissions.test.ts [2m([22m[2m14 tests[22m[2m)[22m[90m 36[2mms[22m[39m
+[90mstdout[2m | src/hooks/use-login-preload-integration.test.ts[2m > [22m[2mLogin Preload - Hook Integration[2m > [22m[2mverifies cached_member_activities store exists and works
+[22m[39m[2026-10-01T04:39:31.852Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:31.853Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/hooks/use-login-preload-integration.test.ts[2m > [22m[2mLogin Preload - Hook Integration[2m > [22m[2mverifies cached_member_activities store exists and works
+[22m[39m[2026-10-01T04:39:31.854Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+[2026-10-01T04:39:31.856Z] [INFO] [storeMemberActivities] Caching 1 activities to IndexedDB
+[2026-10-01T04:39:31.856Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/hooks/use-login-preload-integration.test.ts[2m > [22m[2mLogin Preload - Hook Integration[2m > [22m[2mverifies cached_member_activities store exists and works
+[22m[39m[2026-10-01T04:39:31.858Z] [INFO] [storeMemberActivities] Successfully cached 1 activities
+[2026-10-01T04:39:31.859Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+
+[90mstdout[2m | src/hooks/use-login-preload-integration.test.ts[2m > [22m[2mLogin Preload - Hook Integration[2m > [22m[2mverifies cached_member_activities store exists and works
+[22m[39m[2026-10-01T04:39:31.861Z] [INFO] [getCachedMemberActivities] Retrieved 1 activities from cache
+[2026-10-01T04:39:31.865Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:31.865Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:31.866Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+
+ [32mΓ£ô[39m src/components/activities/ActivityForm.test.tsx [2m([22m[2m8 tests[22m[2m)[22m[33m 5675[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m ActivityForm[2m > [22mblocks submission and lists errors when required fields are empty [33m1123[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m ActivityForm[2m > [22msubmits the entered values once valid [33m2518[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m ActivityForm[2m > [22mpre-populates from initialValues in edit mode [33m502[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m ActivityForm[2m > [22madopts initialValues that arrive after mount [33m361[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m ActivityForm[2m > [22mrejects an over-long title [33m349[2mms[22m[39m
+[90mstdout[2m | src/hooks/use-login-preload-integration.test.ts[2m > [22m[2mLogin Preload - Hook Integration[2m > [22m[2mverifies MemberDashboardPage file contains useLoginPreload import
+[22m[39m[2026-10-01T04:39:31.867Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:31.867Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:31.868Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+
+[90mstdout[2m | src/hooks/use-login-preload-integration.test.ts[2m > [22m[2mLogin Preload - Hook Integration[2m > [22m[2mverifies MemberDashboardPage file contains useLoginPreload import
+[22m[39m[2026-10-01T04:39:31.923Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:31.925Z] [INFO] Returning cached dbInstance (version: 8, stores: cached_member_activities, cached_sessions, pending_evidence, pending_operations, pending_updates)
+[2026-10-01T04:39:31.925Z] [INFO] [clearCachedMemberActivities] Successfully cleared all cached activities
+
+ [31mΓ¥»[39m src/hooks/use-login-preload-integration.test.ts [2m([22m[2m7 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[33m 1122[2mms[22m[39m
+[31m   [31m├ù[31m Login Preload - Hook Integration[2m > [22mverifies MemberDashboardPage imports and calls useLoginPreload[33m 942[2mms[22m[31m[39m
+[31m     ΓåÆ dashboardModule.toString is not a function[39m
+[31m   [31m├ù[31m Login Preload - Hook Integration[2m > [22mverifies MemberDashboardPage file contains useLoginPreload import[90m 60[2mms[22m[31m[39m
+[31m     ΓåÆ expected 'import { Link } from \'react-router-dΓÇª' to contain 'useLoginPreload'[39m
+ [32mΓ£ô[39m src/components/ErrorBoundary.test.tsx [2m([22m[2m7 tests[22m[2m)[22m[33m 972[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m ErrorBoundary[2m > [22mshould provide recovery options [33m429[2mms[22m[39m
+ [32mΓ£ô[39m src/services/health-service.test.ts [2m([22m[2m8 tests[22m[2m)[22m[90m 40[2mms[22m[39m
+ [32mΓ£ô[39m src/hooks/event-workflow.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 458[2mms[22m[39m
+ [32mΓ£ô[39m src/hooks/use-report-export.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 454[2mms[22m[39m
+ [32mΓ£ô[39m src/components/activities/ActivityProgressTimeline.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 759[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m ActivityProgressTimeline[2m > [22mrenders the error state and calls onRefresh when retried [33m408[2mms[22m[39m
+[90mstderr[2m | src/lib/download.test.ts[2m > [22m[2mdownloadBlob[2m > [22m[2mdefers 
+revocation rather than revoking synchronously
+[22m[39mError: Not implemented: navigation (except hash changes)
+    at module.exports (D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\node_modules\jsdom\lib\jsdo
+m\browser\not-implemented.js:9:17)
+    at navigateFetch (D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\node_modules\jsdom\lib\jsdom
+\living\window\navigation.js:77:3)
+    at exports.navigate (D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\node_modules\jsdom\lib\js
+dom\living\window\navigation.js:55:3)
+    at D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\node_modules\jsdom\lib\jsdom\living\nodes\H
+TMLHyperlinkElementUtils-impl.js:81:7
+    at callTimer (file:///D:/InnoTech-Hub/ITH_attendance_docs-Repo-B-/node_modules/vitest/dist
+/chunks/vi.DgezovHB.js:2300:25)
+    at Object.next (file:///D:/InnoTech-Hub/ITH_attendance_docs-Repo-B-/node_modules/vitest/di
+st/chunks/vi.DgezovHB.js:3006:18)
+    at Object.runAll (file:///D:/InnoTech-Hub/ITH_attendance_docs-Repo-B-/node_modules/vitest/
+dist/chunks/vi.DgezovHB.js:3065:24)
+    at FakeTimers.runAllTimers (file:///D:/InnoTech-Hub/ITH_attendance_docs-Repo-B-/node_modul
+es/vitest/dist/chunks/vi.DgezovHB.js:3409:19)
+    at Object.runAllTimers (file:///D:/InnoTech-Hub/ITH_attendance_docs-Repo-B-/node_modules/v
+itest/dist/chunks/vi.DgezovHB.js:3743:16)
+    at D:\InnoTech-Hub\ITH_attendance_docs-Repo-B-\src\lib\download.test.ts:74:8 
+[90mundefined[39m
+
+ [32mΓ£ô[39m src/lib/download.test.ts [2m([22m[2m8 tests[22m[2m)[22m[90m 156[2mms[22m[39m
+ [32mΓ£ô[39m src/lib/http/retry.test.ts [2m([22m[2m25 tests[22m[2m)[22m[90m 36[2mms[22m[39m
+ [32mΓ£ô[39m src/lib/auth/token-storage.test.ts [2m([22m[2m12 tests[22m[2m)[22m[90m 86[2mms[22m[39m
+ [32mΓ£ô[39m src/lib/env.test.ts [2m([22m[2m15 tests[22m[2m)[22m[90m 66[2mms[22m[39m
+ [32mΓ£ô[39m src/routes/RequirePermission.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[90m 258[2mms[22m[39m
+ [32mΓ£ô[39m src/lib/event-utils.test.ts [2m([22m[2m11 tests[22m[2m)[22m[90m 112[2mms[22m[39m
+ [32mΓ£ô[39m src/pages/member/evidence/UploadProgress.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 986[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m UploadProgress[2m > [22moffers retry for failed files and invokes the callback [33m496[2mms[22m[39m
+ [32mΓ£ô[39m src/lib/notification-categories.test.ts [2m([22m[2m29 tests[22m[2m)[22m[90m 26[2mms[22m[39m
+[90mstderr[2m | src/services/notification-service.test.ts[2m > 
+[22m[2mnotificationService.get (GET /notifications/{notificationId})[2m > [22m[2mthrows 
+ResponseValidationError when the payload violates the shape
+[22m[39m[2026-10-01T04:39:45.655Z] [ERROR] Response validation failed for GET 
+/notifications/ntf-3: [
+  [32m'data.type: Required'[39m,
+  [32m'data.title: Required'[39m,
+  [32m'data.message: Required'[39m,
+  [32m'data.status: Required'[39m,
+  [32m'data.created_at: Required'[39m
+]
+
+ [32mΓ£ô[39m src/services/notification-service.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 48[2mms[22m[39m
+ [32mΓ£ô[39m src/lib/validations/event.test.ts [2m([22m[2m9 tests[22m[2m)[22m[90m 39[2mms[22m[39m
+ [32mΓ£ô[39m src/lib/report-filters.test.ts [2m([22m[2m12 tests[22m[2m)[22m[90m 28[2mms[22m[39m
+ [32mΓ£ô[39m src/lib/logger.test.ts [2m([22m[2m6 tests[22m[2m)[22m[90m 39[2mms[22m[39m
+ [32mΓ£ô[39m src/hooks/use-permissions.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[90m 69[2mms[22m[39m
+ [32mΓ£ô[39m src/pages/admin/AdminReviewQueuePage.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 392[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m AdminReviewQueuePage[2m > [22mlists submissions with member, activity, time and priority [33m352[2mms[22m[39m
+ [32mΓ£ô[39m src/lib/dashboard-utils.test.ts [2m([22m[2m4 tests[22m[2m)[22m[90m 20[2mms[22m[39m
+ [32mΓ£ô[39m src/pages/LoginPage.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 1093[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m LoginPage Validation[2m > [22mshould render the login form [33m376[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m LoginPage Validation[2m > [22mshould show email validation error for invalid email [33m501[2mms[22m[39m
+ [32mΓ£ô[39m src/lib/utils.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 26[2mms[22m[39m
+ [32mΓ£ô[39m src/components/ui/toast.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[90m 278[2mms[22m[39m
+ [32mΓ£ô[39m src/components/reporting/ExportDialog.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 353[2mms[22m[39m
+
+[31mΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1m[7m Failed Tests 6 [27m[22mΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/hooks/use-login-preload-integration.test.ts[2m > 
+[22mLogin Preload - Hook Integration[2m > [22mverifies MemberDashboardPage imports and 
+calls useLoginPreload
+[31m[1mTypeError[22m: dashboardModule.toString is not a function[39m
+[36m [2mΓ¥»[22m src/hooks/use-login-preload-integration.test.ts:[2m34:36[22m[39m
+    [90m 32| [39m  [34mit[39m([32m'verifies MemberDashboardPage imports and calls 
+useLoginPreload'[39m[33m,[39mΓÇª
+    [90m 33| [39m    [35mconst[39m dashboardModule [33m=[39m [35mawait[39m 
+[35mimport[39m([32m'@/pages/member/MemberDashboa[39mΓÇª
+    [90m 34| [39m    [35mconst[39m source [33m=[39m 
+dashboardModule[33m.[39m[34mtoString[39m()
+    [90m   | [39m                                   [31m^[39m
+    [90m 35| [39m    
+    [90m 36| [39m    [90m// Check that the component is exported[39m
+
+[31m[2mΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/6]ΓÄ»[22m
+[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/hooks/use-login-preload-integration.test.ts[2m > 
+[22mLogin Preload - Hook Integration[2m > [22mverifies MemberDashboardPage file contains 
+useLoginPreload import
+[31m[1mAssertionError[22m: expected 'import { Link } from \'react-router-dΓÇª' to contain 
+'useLoginPreload'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- useLoginPreload[39m
+[31m+ import { Link } from 'react-router-dom'[39m
+[31m+ import { ArrowRight, Bell, CalendarDays, ClipboardCheck, History, ShieldAlert } from 
+'lucide-react'[39m
+[31m+ import { useAuth } from '@/hooks/use-auth'[39m
+[31m+ import { useEvents } from '@/hooks/use-events'[39m
+[31m+ import { useAttendanceHistory } from '@/hooks/use-attendance'[39m
+[31m+ import { useMyBlockStatus } from '@/hooks/use-blocks'[39m
+[31m+ import { PageHeader } from '@/pages/PageHeader'[39m
+[31m+ import { Alert, AlertDescription } from '@/components/ui/alert'[39m
+[31m+ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'[39m
+[31m+ import { Badge } from '@/components/ui/badge'[39m
+[31m+ import { Button } from '@/components/ui/button'[39m
+[31m+ import {[39m
+[31m+   formatEventTime,[39m
+[31m+   getEventStatusColor,[39m
+[31m+   getEventStatusLabel,[39m
+[31m+   isEventActive,[39m
+[31m+ } from '@/lib/event-utils'[39m
+[31m+[39m
+[31m+ /**[39m
+[31m+  * Member dashboard.[39m
+[31m+  *[39m
+[31m+  * Previously four "Coming soon" placeholder cards. The underlying features now[39m
+[31m+  * exist, so the cards are real entry points ∩┐╜ leaving them as placeholders[39m
+[31m+  * would have told volunteers the app could not do things it can.[39m
+[31m+  *[39m
+[31m+  * Post-login entry point: Preloads member session and activity data for offline 
+access.[39m
+[31m+  */[39m
+[31m+ export function MemberDashboardPage() {[39m
+[31m+   const { user } = useAuth()[39m
+[31m+   const firstName = user?.full_name?.split(' ')[0] ?? 'there'[39m
+[31m+[39m
+[31m+   const eventsQuery = useEvents()[39m
+[31m+   const historyQuery = useAttendanceHistory()[39m
+[31m+   const blockQuery = useMyBlockStatus()[39m
+[31m+   const activeBlock = blockQuery.data?.status === 'ACTIVE' ? blockQuery.data : 
+null[39m
+[31m+[39m
+[31m+   const events = eventsQuery.data ?? [][39m
+[31m+   const history = historyQuery.data ?? [][39m
+[31m+[39m
+[31m+   const checkedInIds = new Set(history.map((record) => record.session_id))[39m
+[31m+   const openEvents = events.filter((event) => event.status === 'open')[39m
+[31m+   const activeEvent =[39m
+[31m+     openEvents.find((event) => isEventActive(event.start_time, event.end_time)) ?? 
+null[39m
+[31m+[39m
+[31m+   return ([39m
+[31m+     <div className="space-y-8">[39m
+[31m+       <PageHeader[39m
+[31m+         title={`Hi, ${firstName}`}[39m
+[31m+         description="Your volunteer dashboard ∩┐╜ find sessions, check in, and track 
+your attendance."[39m
+[31m+       />[39m
+[31m+[39m
+[31m+       {activeBlock && ([39m
+[31m+         <Alert variant="destructive">[39m
+[31m+           <ShieldAlert className="h-4 w-4" aria-hidden="true" />[39m
+[31m+           <AlertDescription>[39m
+[31m+             <span className="font-medium">Your account is currently blocked.</span>{' 
+'}[39m
+[31m+             {activeBlock.reason}[39m
+[31m+             {' '}[39m
+[31m+             ({activeBlock.blocked_events_remaining} event[39m
+[31m+             {activeBlock.blocked_events_remaining === 1 ? '' : 's'} remaining).[39m
+[31m+             You cannot check in to sessions until the block is lifted.[39m
+[31m+           </AlertDescription>[39m
+[31m+         </Alert>[39m
+[31m+       )}[39m
+[31m+[39m
+[31m+       {/* The single most useful thing right now. */}[39m
+[31m+       {activeEvent && ([39m
+[31m+         <Card className="border-primary/40 bg-primary/5">[39m
+[31m+           <CardHeader className="pb-3">[39m
+[31m+             <CardTitle className="text-base">Happening now</CardTitle>[39m
+[31m+           </CardHeader>[39m
+[31m+           <CardContent className="flex flex-col gap-3 sm:flex-row sm:items-center 
+sm:justify-between">[39m
+[31m+             <div className="min-w-0">[39m
+[31m+               <p className="truncate font-medium">{activeEvent.title}</p>[39m
+[31m+               <p className="text-sm text-muted-foreground">[39m
+[31m+                 {formatEventTime(activeEvent.start_time)} ∩┐╜ 
+{formatEventTime(activeEvent.end_time)}[39m
+[31m+               </p>[39m
+[31m+             </div>[39m
+[31m+             {checkedInIds.has(activeEvent.id) ? ([39m
+[31m+               <Badge className={getEventStatusColor('open')}>Checked in</Badge>[39m
+[31m+             ) : ([39m
+[31m+               <Button asChild>[39m
+[31m+                 <Link to={`/member/check-in/${activeEvent.id}`}>Check in</Link>[39m
+[31m+               </Button>[39m
+[31m+             )}[39m
+[31m+           </CardContent>[39m
+[31m+         </Card>[39m
+[31m+       )}[39m
+[31m+[39m
+[31m+       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">[39m
+[31m+         <ActionCard[39m
+[31m+           icon={CalendarDays}[39m
+[31m+           title="Available sessions"[39m
+[31m+           description={[39m
+[31m+             eventsQuery.isLoading[39m
+[31m+               ? 'Loading sessions∩┐╜'[39m
+[31m+               : `${openEvents.length} session${openEvents.length === 1 ? '' : 's'} 
+open for check-in.`[39m
+[31m+           }[39m
+[31m+           to="/member/events"[39m
+[31m+         />[39m
+[31m+         <ActionCard[39m
+[31m+           icon={ClipboardCheck}[39m
+[31m+           title="Check in"[39m
+[31m+           description="Check in with your live location and a camera photo."[39m
+[31m+           to="/member/events"[39m
+[31m+         />[39m
+[31m+         <ActionCard[39m
+[31m+           icon={History}[39m
+[31m+           title="Attendance history"[39m
+[31m+           description={[39m
+[31m+             historyQuery.isLoading[39m
+[31m+               ? 'Loading history∩┐╜'[39m
+[31m+               : `${history.length} record${history.length === 1 ? '' : 's'} so 
+far.`[39m
+[31m+           }[39m
+[31m+           to="/member/attendance"[39m
+[31m+         />[39m
+[31m+         <ActionCard[39m
+[31m+           icon={Bell}[39m
+[31m+           title="Notifications"[39m
+[31m+           description="Stay updated on attendance and session activity."[39m
+[31m+           to="/member/notifications"[39m
+[31m+         />[39m
+[31m+       </div>[39m
+[31m+[39m
+[31m+       {/* Upcoming and recent sessions */}[39m
+[31m+       <Card>[39m
+[31m+         <CardHeader className="flex flex-row items-center justify-between 
+space-y-0">[39m
+[31m+           <CardTitle>Your sessions</CardTitle>[39m
+[31m+           <Link[39m
+[31m+             to="/member/events"[39m
+[31m+             className="inline-flex items-center text-sm font-medium text-primary 
+hover:underline"[39m
+[31m+           >[39m
+[31m+             View all[39m
+[31m+             <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />[39m
+[31m+           </Link>[39m
+[31m+         </CardHeader>[39m
+[31m+         <CardContent>[39m
+[31m+           {eventsQuery.isLoading ? ([39m
+[31m+             <p className="text-sm text-muted-foreground">Loading sessions∩┐╜</p>[39m
+[31m+           ) : eventsQuery.isError ? ([39m
+[31m+             <p className="text-sm text-destructive">Failed to load sessions.</p>[39m
+[31m+           ) : events.length === 0 ? ([39m
+[31m+             <p className="text-sm text-muted-foreground">No sessions are available to 
+you yet.</p>[39m
+[31m+           ) : ([39m
+[31m+             <ul className="divide-y">[39m
+[31m+               {events.slice(0, 5).map((event) => ([39m
+[31m+                 <li key={event.id} className="flex items-center justify-between gap-4 
+py-3">[39m
+[31m+                   <div className="min-w-0">[39m
+[31m+                     <p className="truncate font-medium">{event.title}</p>[39m
+[31m+                     <p className="text-xs text-muted-foreground">[39m
+[31m+                       {formatEventTime(event.start_time)} ∩┐╜ 
+{formatEventTime(event.end_time)}[39m
+[31m+                     </p>[39m
+[31m+                   </div>[39m
+[31m+                   <Badge className={getEventStatusColor(event.status)}>[39m
+[31m+                     {getEventStatusLabel(event.status)}[39m
+[31m+                   </Badge>[39m
+[31m+                 </li>[39m
+[31m+               ))}[39m
+[31m+             </ul>[39m
+[31m+           )}[39m
+[31m+         </CardContent>[39m
+[31m+       </Card>[39m
+[31m+     </div>[39m
+[31m+   )[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ function ActionCard({[39m
+[31m+   icon: Icon,[39m
+[31m+   title,[39m
+[31m+   description,[39m
+[31m+   to,[39m
+[31m+ }: {[39m
+[31m+   icon: typeof CalendarDays[39m
+[31m+   title: string[39m
+[31m+   description: string[39m
+[31m+   to: string[39m
+[31m+ }) {[39m
+[31m+   return ([39m
+[31m+     <Card className="transition-shadow hover:shadow-md">[39m
+[31m+       <CardHeader className="flex flex-row items-center gap-3 space-y-0">[39m
+[31m+         <span className="flex h-10 w-10 items-center justify-center rounded-lg 
+bg-primary/10 text-primary">[39m
+[31m+           <Icon className="h-5 w-5" aria-hidden="true" />[39m
+[31m+         </span>[39m
+[31m+         <CardTitle className="text-base">{title}</CardTitle>[39m
+[31m+       </CardHeader>[39m
+[31m+       <CardContent className="space-y-3">[39m
+[31m+         <p className="text-sm text-muted-foreground">{description}</p>[39m
+[31m+         <Link[39m
+[31m+           to={to}[39m
+[31m+           className="inline-flex items-center text-sm font-medium text-primary 
+hover:underline"[39m
+[31m+         >[39m
+[31m+           Open[39m
+[31m+           <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />[39m
+[31m+         </Link>[39m
+[31m+       </CardContent>[39m
+[31m+     </Card>[39m
+[31m+   )[39m
+[31m+ }
+[39m
+[31m+ 
+[39m
+[31m+[39m
+
+[36m [2mΓ¥»[22m src/hooks/use-login-preload-integration.test.ts:[2m103:21[22m[39m
+    [90m101| [39m    [35mconst[39m content [33m=[39m [35mawait[39m 
+fs[33m.[39m[34mreadFile[39m(dashboardPath[33m,[39m [32m'utf-8'[39m)
+    [90m102| [39m    
+    [90m103| [39m    
+[34mexpect[39m(content)[33m.[39m[34mtoContain[39m([32m'useLoginPreload'[39m)
+    [90m   | [39m                    [31m^[39m
+    [90m104| [39m    [34mexpect[39m(content)[33m.[39m[34mtoContain[39m([32m'from 
+\'@/hooks/use-login-preload\''[39m)
+    [90m105| [39m  })
+
+[31m[2mΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[2/6]ΓÄ»[22m
+[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/hooks/use-member-activities.offline.test.tsx[2m > 
+[22museMemberActivities ΓÇö Offline Fallback (Layer 1)[2m > [22mshould replace cached 
+activities on refresh
+[31m[1mAssertionError[22m: expected [ { ΓÇª(6) }, { ΓÇª(6) } ] to deeply equal [ { ΓÇª(6) 
+} ]
+
+Ignored nodes: comments, script, style
+[36m<html>[31m
+  [36m<head />[31m
+  [36m<body>[31m
+    [36m<div />[31m
+  [36m</body>[31m
+[36m</html>[31m[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  Array [[22m
+[2m    Object {[22m
+[32m-     "activity_id": "act-xxaqqly2h1j",[39m
+[32m-     "assignment_id": "assign-t7t03dburnd",[39m
+[31m+     "activity_id": "act-i5wcjeo9z1",[39m
+[31m+     "assignment_id": "assign-otro051ccvj",[39m
+[2m      "due_time": "2026-09-15T14:00:00Z",[22m
+[2m      "priority": "HIGH",[22m
+[2m      "status": "ASSIGNED",[22m
+[32m-     "title": "Activity 3",[39m
+[31m+     "title": "Activity 1",[39m
+[31m+   },[39m
+[2m Test Files [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m66 passed[39m[22m[90m (69)[39m
+[2m      Tests [22m [1m[31m6 failed[39m[22m[2m | [22m[1m[32m826 passed[39m[22m[90m (832)[39m
+[2m   Start at [22m 10:08:47
+[2m   Duration [22m 63.25s[2m (transform 14.10s, setup 68.82s, collect 72.50s, tests 42.39s, environment 359.18s, prepare 56.49s)[22m
+
+[31m+   Object {[39m
+[31m+     "activity_id": "act-l9wo8uxqev",[39m
+[31m+     "assignment_id": "assign-eww5goprnp",[39m
+[31m+     "due_time": "2026-09-15T14:00:00Z",[39m
+[31m+     "priority": "HIGH",[39m
+[31m+     "status": "ASSIGNED",[39m
+[31m+     "title": "Activity 2",[39m
+[2m    },[22m
+[2m  ][22m
+
+[36m [2mΓ¥»[22m src/hooks/use-member-activities.offline.test.tsx:[2m97:40[22m[39m
+    [90m 95| [39m
+    [90m 96| [39m    [35mawait[39m [34mwaitFor[39m(() [33m=>[39m {
+    [90m 97| [39m      [34mexpect[39m(hook[33m.[39mresult[33m.[39mcurrent[33m.[39mda
+ta)[33m.[39m[34mtoEqual[39m([activity3])
+    [90m   | [39m                                       [31m^[39m
+    [90m 98| [39m    })
+    [90m 99| [39m
+[90m [2mΓ¥»[22m runWithExpensiveErrorDiagnosticsDisabled 
+node_modules/@testing-library/dom/dist/config.js:[2m47:12[22m[39m
+[90m [2mΓ¥»[22m checkCallback 
+node_modules/@testing-library/dom/dist/wait-for.js:[2m124:77[22m[39m
+[90m [2mΓ¥»[22m Timeout.checkRealTimersCallback 
+node_modules/@testing-library/dom/dist/wait-for.js:[2m118:16[22m[39m
+
+[31m[2mΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[3/6]ΓÄ»[22m
+[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/hooks/use-member-activities.offline.test.tsx[2m > 
+[22museMemberActivities ΓÇö Offline Fallback (Layer 1)[2m > [22mshould use cache when 
+offline after successful online fetch
+[31m[1mTypeError[22m: vi.mocked(...).mockReturnValue is not a function[39m
+[36m [2mΓ¥»[22m src/hooks/use-member-activities.offline.test.tsx:[2m134:32[22m[39m
+    [90m132| [39m    [90m// Re-mock useOfflineState to return true[39m
+    [90m133| [39m    [35mconst[39m { useOfflineState } [33m=[39m [35mawait[39m 
+[35mimport[39m([32m'@/lib/connectivity'[39m)
+    [90m134| [39m    vi[33m.[39m[34mmocked[39m(useOfflineState)[33m.[39m[34mmockRetur
+nValue[39m([35mtrue[39m)
+    [90m   | [39m                               [31m^[39m
+    [90m135| [39m
+    [90m136| [39m    [35mconst[39m offlineClient [33m=[39m [35mnew[39m 
+[33mQueryClient[39m({
+
+[31m[2mΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[4/6]ΓÄ»[22m
+[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/hooks/use-member-activities.offline.test.tsx[2m > 
+[22museMemberActivities ΓÇö Offline Fallback (Layer 1)[2m > [22mshould handle error when 
+offline and no cache available
+[31m[1mTypeError[22m: vi.mocked(...).mockReturnValue is not a function[39m
+[36m [2mΓ¥»[22m src/hooks/use-member-activities.offline.test.tsx:[2m162:32[22m[39m
+    [90m160| [39m    [90m// Mock offline state[39m
+    [90m161| [39m    [35mconst[39m { useOfflineState } [33m=[39m [35mawait[39m 
+[35mimport[39m([32m'@/lib/connectivity'[39m)
+    [90m162| [39m    vi[33m.[39m[34mmocked[39m(useOfflineState)[33m.[39m[34mmockRetur
+nValue[39m([35mtrue[39m)
+    [90m   | [39m                               [31m^[39m
+    [90m163| [39m
+    [90m164| [39m    [35mconst[39m wrapper [33m=[39m [34mmakeWrapper[39m()
+
+[31m[2mΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[5/6]ΓÄ»[22m
+[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/lib/wasm-offline-initialization.test.ts[2m > 
+[22mWASM Offline Face Detection - Initialization Order[2m > [22mTest A: Fetch interceptor 
+flag should be false initially
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2mΓ¥»[22m src/lib/wasm-offline-initialization.test.ts:[2m28:21[22m[39m
+    [90m 26| [39m    [90m// Reset by calling reinit (this is a diagnostic-only check)[39m
+    [90m 27| [39m    [35mconst[39m isReady [33m=[39m [34misFetchInterceptorReady[39m()
+    [90m 28| [39m    [34mexpect[39m(isReady)[33m.[39m[34mtoBe[39m([35mtrue[39m) 
+[90m// It will be true if already initializ[39mΓÇª
+    [90m   | [39m                    [31m^[39m
+    [90m 29| [39m    [90m// This is expected - we just verify the function exists and 
+retur[39mΓÇª
+    [90m 30| [39m    [34mexpect[39m([35mtypeof[39m 
+isReady)[33m.[39m[34mtoBe[39m([32m'boolean'[39m)
+
+[31m[2mΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[6/6]ΓÄ»[22m
+[39m
+

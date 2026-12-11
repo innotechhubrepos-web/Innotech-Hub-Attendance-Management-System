@@ -1,0 +1,14 @@
+node_modules
+dist
+coverage
+.git
+.github
+.vscode
+.kiro
+.claude
+docs
+*.md
+!README.md
+.env
+.env.local
+*.log

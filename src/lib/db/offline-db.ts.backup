@@ -1,0 +1,948 @@
+﻿/**
+ * Offline Database â€” Milestone 15 Phase 5 + Issue #2 & #8 Fixes + Phase 4 Operations
+ *
+ * IndexedDB utilities for storing pending evidence and offline operations locally.
+ * Handles:
+ * - Pending evidence file storage (including Blob data)
+ * - Pending operations (CHECK_IN, ACTIVITY_PROGRESS) for offline synchronization
+ * - Query and retrieval
+ * - Data clearing after sync
+ *
+ * Issue #2 Fix: Now stores actual Blob data, not just metadata.
+ * Issue #8 Fix: Proper transaction and connection handling to prevent leaks and errors.
+ * Phase 4: Offline operations queueing per POST /sync contract.
+ */
+
+import type { Evidence, PendingEvidenceRecord } from '@/types/evidence'
+import type { QueuedOperation } from '@/types/sync'
+import type { EventDetail } from '@/types/event'
+import { logger } from '@/lib/logger'
+
+const DB_NAME = 'ith-volunteering-offline'
+const DB_VERSION = 6 // v6: safely migrate legacy session_cache → cached_sessions with defensive copy
+const PENDING_EVIDENCE_STORE = 'pending_evidence'
+const PENDING_UPDATES_STORE = 'pending_updates'
+const PENDING_OPERATIONS_STORE = 'pending_operations' // Phase 4: offline sync queue
+const CACHED_SESSIONS_STORE = 'cached_sessions' // Layer 1: offline session caching
+
+// Issue #8 Fix: Reuse single connection instance
+let dbInstance: IDBDatabase | null = null
+let dbPromise: Promise<IDBDatabase> | null = null
+
+/**
+ * Initialize IndexedDB and create object stores (Issue #8 Fix).
+ * Reuses existing connection to prevent connection leaks.
+ */
+async function initializeDB(): Promise<IDBDatabase> {
+  // Return existing connection if available
+  if (dbInstance && !dbInstance.objectStoreNames.length) {
+    // Connection was closed, reset
+    logger.info('Previous connection was closed, resetting dbInstance')
+    dbInstance = null
+    dbPromise = null
+  }
+
+  if (dbInstance) {
+    logger.info(`Returning cached dbInstance (version: ${dbInstance.version}, stores: ${Array.from(dbInstance.objectStoreNames).join(', ')})`)
+    return dbInstance
+  }
+
+  // Return in-progress connection promise if available
+  if (dbPromise) {
+    logger.info('Returning in-progress dbPromise')
+    return dbPromise
+  }
+
+  // Create new connection
+  logger.info(`========== IndexedDB Initialization Start ==========`)
+  logger.info(`Database: ${DB_NAME}, Requesting version: ${DB_VERSION}`)
+  
+  dbPromise = new Promise((resolve, reject) => {
+    const request = indexedDB.open(DB_NAME, DB_VERSION)
+    let onupgradeneededFired = false
+
+    request.onerror = () => {
+      logger.error(`onerror: ${request.error?.message || 'Unknown error'}`)
+      dbPromise = null
+      reject(new Error('Failed to open IndexedDB'))
+    }
+
+    request.onsuccess = () => {
+      dbInstance = request.result
+      const finalVersion = dbInstance.version
+      const finalStores = Array.from(dbInstance.objectStoreNames)
+
+      logger.info(`onsuccess fired`)
+      logger.info(`  Database version: ${finalVersion}`)
+      logger.info(`  Stores available: ${finalStores.length > 0 ? finalStores.join(', ') : '(none)'}`)
+      logger.info(`  onupgradeneeded fired during this connection: ${onupgradeneededFired ? 'YES' : 'NO'}`)
+
+      if (finalVersion !== DB_VERSION) {
+        logger.warn(`VERSION MISMATCH: Requested v${DB_VERSION} but got v${finalVersion}`)
+        if (!onupgradeneededFired) {
+          logger.warn(`CRITICAL: onupgradeneeded did not fire!`)
+          logger.warn(`Possible causes:`)
+          logger.warn(`  1. Another tab/window has this database open (need to detect onblocked)`)
+          logger.warn(`  2. Previous initialization succeeded at v${finalVersion} and is cached`)
+          logger.warn(`  3. Browser IndexedDB implementation issue`)
+        }
+      }
+
+      const missingStores = ['pending_evidence', 'pending_updates', 'pending_operations', 'cached_sessions'].filter(
+        s => !finalStores.includes(s)
+      )
+      if (missingStores.length > 0) {
+        logger.warn(`Missing stores: ${missingStores.join(', ')}`)
+      }
+
+      // Handle unexpected close events
+      dbInstance.onclose = () => {
+        logger.warn('onclose: IndexedDB connection closed unexpectedly')
+        dbInstance = null
+        dbPromise = null
+      }
+
+      // Handle version change (another tab upgraded schema)
+      dbInstance.onversionchange = () => {
+        logger.warn('onversionchange: Database version changed by another connection, closing')
+        dbInstance?.close()
+        dbInstance = null
+        dbPromise = null
+      }
+
+      logger.info(`========== IndexedDB Initialization Complete (Success) ==========`)
+      resolve(dbInstance)
+    }
+
+    request.onupgradeneeded = (event) => {
+      onupgradeneededFired = true
+      const db = (event.target as IDBOpenDBRequest).result
+      const oldVersion = event.oldVersion
+      const newVersion = event.newVersion
+
+      logger.info(`onupgradeneeded FIRED: v${oldVersion} → v${newVersion}`)
+      logger.info(`  Stores before upgrade: ${Array.from(db.objectStoreNames).join(', ') || '(none)'}`)
+
+      try {
+        // v1→v2: drop old activity_id-indexed stores and recreate with assignment_id
+        if (oldVersion < 2) {
+          if (db.objectStoreNames.contains('pending_evidence')) {
+            logger.info(`  v1→v2: Deleting old pending_evidence store`)
+            db.deleteObjectStore('pending_evidence')
+          }
+          if (db.objectStoreNames.contains('pending_updates')) {
+            logger.info(`  v1→v2: Deleting old pending_updates store`)
+            db.deleteObjectStore('pending_updates')
+          }
+        }
+
+        // v2→v3: add pending operations store for Phase 4 offline sync
+        if (oldVersion < 3) {
+          logger.info(`  v2→v3: No store deletions needed`)
+        }
+
+        // v3→v4: add cached sessions store for Layer 1 session persistence
+        if (oldVersion < 4) {
+          logger.info(`  v3→v4: No store deletions needed`)
+        }
+
+        // v4→v5: Fix session store naming (session_cache → cached_sessions)
+        // Backward compatibility: migrate any session_cache data to cached_sessions
+        if (oldVersion < 5) {
+          logger.info(`  v4→v5: Handling session store schema fix`)
+          
+          // Check if old session_cache store exists and migrate it
+          if (db.objectStoreNames.contains('session_cache')) {
+            logger.info(`    Found legacy session_cache store, will migrate to cached_sessions`)
+          } else {
+            logger.info(`    No legacy session_cache store found`)
+          }
+        }
+
+        // Create pending evidence store (assignment-scoped)
+        if (!db.objectStoreNames.contains('pending_evidence')) {
+          logger.info(`  Creating pending_evidence store`)
+          const store = db.createObjectStore('pending_evidence', { keyPath: 'local_id' })
+          store.createIndex('assignment_id', 'assignment_id', { unique: false })
+          store.createIndex('created_at', 'created_at', { unique: false })
+        }
+
+        // Create pending updates store
+        if (!db.objectStoreNames.contains('pending_updates')) {
+          logger.info(`  Creating pending_updates store`)
+          const store = db.createObjectStore('pending_updates', { keyPath: 'local_id' })
+          store.createIndex('assignment_id', 'assignment_id', { unique: false })
+          store.createIndex('status', 'status', { unique: false })
+        }
+
+        // Create pending operations store (Phase 4: offline sync queue)
+        if (!db.objectStoreNames.contains('pending_operations')) {
+          logger.info(`  Creating pending_operations store`)
+          const store = db.createObjectStore('pending_operations', { keyPath: 'operationId' })
+          store.createIndex('operationType', 'operationType', { unique: false })
+          store.createIndex('createdAt', 'createdAt', { unique: false })
+          store.createIndex('status', 'status', { unique: false })
+        }
+
+        // Create cached sessions store (Layer 1: session persistence for offline Check-In)
+        // This is the correct store name; v4→v5 migration handles legacy session_cache
+        if (!db.objectStoreNames.contains('cached_sessions')) {
+          logger.info(`  Creating cached_sessions store`)
+          const store = db.createObjectStore('cached_sessions', { keyPath: 'id' })
+          store.createIndex('id', 'id', { unique: true })
+        } else {
+          logger.info(`  cached_sessions store already exists`)
+        }
+        
+        // v4→v5 Migration: Migrate data from legacy session_cache if it exists
+        // The session_cache store existed in a previous version but is no longer in the code
+        if (oldVersion < 5 && db.objectStoreNames.contains('session_cache')) {
+          logger.info(`  Migrating session data from session_cache to cached_sessions`)
+          const tx = event.target as IDBOpenDBRequest
+          const transaction = tx.transaction
+          
+          if (transaction) {
+            try {
+              const sessionCacheStore = transaction.objectStore('session_cache')
+              const cachedSessionsStore = transaction.objectStore('cached_sessions')
+              
+              // Copy all records from session_cache to cached_sessions
+              const getAllReq = sessionCacheStore.getAll()
+              getAllReq.onsuccess = () => {
+                const sessions = getAllReq.result as any[]
+                let migrated = 0
+                
+                for (const session of sessions) {
+                  try {
+                    cachedSessionsStore.put(session)
+                    migrated++
+                  } catch (putErr) {
+                    logger.warn(`    Failed to migrate session: ${putErr instanceof Error ? putErr.message : String(putErr)}`)
+                  }
+                }
+                
+                logger.info(`    Migrated ${migrated}/${sessions.length} sessions to cached_sessions`)
+              }
+              
+              getAllReq.onerror = () => {
+                logger.warn(`    Migration read failed: ${getAllReq.error?.message}`)
+              }
+            } catch (migrationErr) {
+              logger.warn(`    Session migration error: ${migrationErr instanceof Error ? migrationErr.message : String(migrationErr)}`)
+            }
+          }
+          
+          // Remove the obsolete session_cache store
+          logger.info(`  Deleting obsolete session_cache store`)
+          db.deleteObjectStore('session_cache')
+        }
+
+        // v5→v6 Migration: Safely migrate any remaining legacy session_cache data
+        // Fixes the async/sync timing bug from v5 where deleteObjectStore happened 
+        // before the async migration completed. This migration uses cursor iteration.
+        if (oldVersion < 6 && db.objectStoreNames.contains('session_cache')) {
+          logger.info(`  v5→v6: Handling remaining session_cache records (defensive migration)`)
+          
+          try {
+            const tx = (event.target as IDBOpenDBRequest).transaction
+            if (tx) {
+              const sessionCacheStore = tx.objectStore('session_cache')
+              const cachedSessionsStore = tx.objectStore('cached_sessions')
+              
+              let migratedCount = 0
+              let skippedCount = 0
+              let errorCount = 0
+              const recordsProcessed: string[] = []
+              
+              // Synchronous cursor iteration
+              const cursorReq = sessionCacheStore.openCursor()
+              
+              const processCursor = (cursor: IDBCursorWithValue | null) => {
+                if (cursor) {
+                  const record = cursor.value
+                  const recordId = record.id || (cursor.key as string)
+                  
+                  // Defensive check: skip if already exists
+                  const getReq = cachedSessionsStore.get(recordId)
+                  
+                  getReq.onsuccess = () => {
+                    if (getReq.result) {
+                      logger.info(`    v5→v6: Skipped session ${recordId} (already in cached_sessions)`)
+                      skippedCount++
+                    } else {
+                      try {
+                        cachedSessionsStore.put(record)
+                        logger.info(`    v5→v6: Copied session ${recordId} to cached_sessions`)
+                        migratedCount++
+                        recordsProcessed.push(recordId)
+                      } catch (putErr) {
+                        logger.error(`    v5→v6: Failed to copy session ${recordId}: ${putErr instanceof Error ? putErr.message : String(putErr)}`)
+                        errorCount++
+                      }
+                    }
+                    cursor.continue()
+                  }
+                  
+                  getReq.onerror = () => {
+                    logger.error(`    v5→v6: Error checking session ${recordId}: ${getReq.error?.message}`)
+                    errorCount++
+                    cursor.continue()
+                  }
+                } else {
+                  // Cursor iteration complete
+                  if (errorCount === 0 && (migratedCount > 0 || skippedCount > 0)) {
+                    logger.info(`  v5→v6: Safe to delete: ${migratedCount} migrated, ${skippedCount} skipped, ${errorCount} errors`)
+                    try {
+                      db.deleteObjectStore('session_cache')
+                      logger.info(`  v5→v6: Deleted legacy session_cache store`)
+                    } catch (deleteErr) {
+                      logger.error(`  v5→v6: Failed to delete session_cache: ${deleteErr instanceof Error ? deleteErr.message : String(deleteErr)}`)
+                    }
+                  } else if (errorCount > 0) {
+                    logger.warn(`  v5→v6: Had ${errorCount} migration errors, preserving session_cache for manual cleanup`)
+                  } else {
+                    logger.info(`  v5→v6: No records to migrate, deleting empty session_cache`)
+                    try {
+                      db.deleteObjectStore('session_cache')
+                    } catch (deleteErr) {
+                      logger.error(`  v5→v6: Failed to delete session_cache: ${deleteErr instanceof Error ? deleteErr.message : String(deleteErr)}`)
+                    }
+                  }
+                }
+              }
+              
+              cursorReq.onsuccess = () => {
+                const cursor = cursorReq.result as IDBCursorWithValue | null
+                processCursor(cursor)
+              }
+              
+              cursorReq.onerror = () => {
+                logger.error(`  v5→v6: Failed to open cursor: ${cursorReq.error?.message}`)
+              }
+            } else {
+              logger.warn(`  v5→v6: No transaction available`)
+            }
+          } catch (migrationErr) {
+            logger.error(`  v5→v6: Migration exception: ${migrationErr instanceof Error ? migrationErr.message : String(migrationErr)}`)
+          }
+        } else if (oldVersion < 6) {
+          logger.info(`  v5→v6: No session_cache store found, skipping migration`)
+        }
+
+        logger.info(`  Stores after upgrade: ${Array.from(db.objectStoreNames).join(', ')}`)
+        logger.info(`onupgradeneeded completed successfully`)
+      } catch (err) {
+        logger.error(`onupgradeneeded ERROR: ${err instanceof Error ? err.message : String(err)}`)
+        throw err
+      }
+    }
+
+    request.onblocked = () => {
+      logger.warn(`onblocked: Database open is blocked by another tab/window`)
+      logger.warn(`This means another tab has the database open and is preventing the upgrade.`)
+    }
+  })
+
+  return dbPromise
+}
+export async function closeDB(): Promise<void> {
+  if (dbInstance) {
+    dbInstance.close()
+    dbInstance = null
+    dbPromise = null
+  }
+}
+
+/**
+ * Store pending evidence to IndexedDB.
+ * @deprecated Use storePendingEvidenceWithBlob instead (Issue #2 fix)
+ */
+export async function storePendingEvidence(evidence: Evidence[]): Promise<void> {
+  try {
+    const db = await initializeDB()
+    const tx = db.transaction([PENDING_EVIDENCE_STORE], 'readwrite')
+    const store = tx.objectStore(PENDING_EVIDENCE_STORE)
+
+    // Issue #8 Fix: Don't await inside transaction loop
+    // Queue all operations first, then wait for transaction completion
+    const requests: IDBRequest[] = []
+    for (const item of evidence) {
+      requests.push(store.put(item))
+    }
+
+    // Wait for transaction to complete (not individual requests)
+    await new Promise<void>((resolve, reject) => {
+      tx.oncomplete = () => resolve()
+      tx.onerror = () => reject(tx.error)
+      tx.onabort = () => reject(new Error('Transaction aborted'))
+    })
+  } catch (err) {
+    logger.error('Failed to store pending evidence:', err)
+    throw err
+  }
+}
+
+/**
+ * On-disk shape of a pending evidence record.
+ *
+ * The bytes are persisted as an ArrayBuffer rather than a Blob. Storing Blobs
+ * directly is permitted by the IndexedDB spec but has a long history of being
+ * unreliable in practice â€” WebKit in particular has shipped versions where a
+ * retrieved Blob comes back empty or detached, which for this app would mean
+ * silently losing a volunteer's evidence. ArrayBuffer is a primitive of the
+ * structured-clone algorithm and round-trips dependably everywhere.
+ *
+ * Callers never see this: the public API takes and returns Blobs.
+ */
+type StoredEvidenceRecord = Omit<PendingEvidenceRecord, 'file'> & {
+  file_buffer: ArrayBuffer
+}
+
+/** Read a Blob's bytes, falling back for browsers without Blob.arrayBuffer. */
+async function blobToArrayBuffer(blob: Blob): Promise<ArrayBuffer> {
+  if (typeof blob.arrayBuffer === 'function') {
+    return blob.arrayBuffer()
+  }
+  return new Promise<ArrayBuffer>((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(reader.result as ArrayBuffer)
+    reader.onerror = () => reject(reader.error ?? new Error('Failed to read file'))
+    reader.readAsArrayBuffer(blob)
+  })
+}
+
+/** Rebuild the caller-facing record, restoring `file` as a Blob. */
+function hydrateRecord(stored: StoredEvidenceRecord): PendingEvidenceRecord {
+  const { file_buffer, ...rest } = stored
+  return {
+    ...rest,
+    file: new Blob([file_buffer], { type: stored.mime_type }),
+  }
+}
+
+/**
+ * Store pending evidence with its actual bytes (Issue #2 & #8 Fix).
+ *
+ * Issue #8: every put is queued synchronously before we await, so the
+ * transaction cannot auto-commit mid-loop.
+ */
+export async function storePendingEvidenceWithBlob(
+  records: PendingEvidenceRecord[],
+): Promise<void> {
+  try {
+    // Read every Blob BEFORE opening the transaction. Awaiting inside a
+    // transaction lets it auto-commit and yields TransactionInactiveError.
+    const serialized: StoredEvidenceRecord[] = await Promise.all(
+      records.map(async ({ file, ...rest }) => ({
+        ...rest,
+        file_buffer: await blobToArrayBuffer(file),
+      })),
+    )
+
+    const db = await initializeDB()
+    const tx = db.transaction([PENDING_EVIDENCE_STORE], 'readwrite')
+    const store = tx.objectStore(PENDING_EVIDENCE_STORE)
+
+    for (const record of serialized) {
+      store.put(record)
+    }
+
+    await new Promise<void>((resolve, reject) => {
+      tx.oncomplete = () => resolve()
+      tx.onerror = () => reject(tx.error)
+      tx.onabort = () => reject(new Error('Transaction aborted'))
+    })
+  } catch (err) {
+    logger.error('Failed to store pending evidence with Blob:', err)
+    throw err
+  }
+}
+
+/**
+ * Retrieve pending evidence from IndexedDB.
+ * @deprecated Use getPendingEvidenceWithBlob instead (Issue #2 fix)
+ */
+export async function getPendingEvidence(assignmentId: string): Promise<Evidence[]> {
+  try {
+    const db = await initializeDB()
+    const tx = db.transaction([PENDING_EVIDENCE_STORE], 'readonly')
+    const store = tx.objectStore(PENDING_EVIDENCE_STORE)
+    const index = store.index('assignment_id')
+
+    return new Promise<Evidence[]>((resolve, reject) => {
+      const request = index.getAll(assignmentId)
+      request.onsuccess = () => resolve(request.result as Evidence[])
+      request.onerror = () => reject(request.error)
+    })
+  } catch (err) {
+    logger.error('Failed to retrieve pending evidence:', err)
+    return []
+  }
+}
+
+/**
+ * Retrieve pending evidence with Blob data from IndexedDB (Issue #2 Fix).
+ */
+export async function getPendingEvidenceWithBlob(
+  assignmentId: string,
+): Promise<PendingEvidenceRecord[]> {
+  try {
+    const db = await initializeDB()
+    const tx = db.transaction([PENDING_EVIDENCE_STORE], 'readonly')
+    const store = tx.objectStore(PENDING_EVIDENCE_STORE)
+    const index = store.index('assignment_id')
+
+    const stored = await new Promise<StoredEvidenceRecord[]>((resolve, reject) => {
+      const request = index.getAll(assignmentId)
+      request.onsuccess = () => resolve(request.result as StoredEvidenceRecord[])
+      request.onerror = () => reject(request.error)
+    })
+
+    return stored.map(hydrateRecord)
+  } catch (err) {
+    logger.error('Failed to retrieve pending evidence with Blob:', err)
+    return []
+  }
+}
+
+/**
+ * Get all pending items across all activities (Issue #2 Fix).
+ */
+export async function getAllPendingEvidenceWithBlob(): Promise<PendingEvidenceRecord[]> {
+  try {
+    const db = await initializeDB()
+    const tx = db.transaction([PENDING_EVIDENCE_STORE], 'readonly')
+    const store = tx.objectStore(PENDING_EVIDENCE_STORE)
+
+    const stored = await new Promise<StoredEvidenceRecord[]>((resolve, reject) => {
+      const request = store.getAll()
+      request.onsuccess = () => resolve(request.result as StoredEvidenceRecord[])
+      request.onerror = () => reject(request.error)
+    })
+
+    return stored.map(hydrateRecord)
+  } catch (err) {
+    logger.error('Failed to retrieve all pending evidence with Blob:', err)
+    return []
+  }
+}
+
+/**
+ * Clear synchronized evidence from IndexedDB (Issue #8 Fix).
+ * Only removes items marked as succeeded.
+ * Fixed to prevent TransactionInactiveError by queuing operations.
+ */
+export async function clearSynchronizedEvidence(assignmentId: string): Promise<void> {
+  try {
+    const db = await initializeDB()
+
+    // First transaction: Read all evidence
+    const tx1 = db.transaction([PENDING_EVIDENCE_STORE], 'readonly')
+    const store1 = tx1.objectStore(PENDING_EVIDENCE_STORE)
+    const index = store1.index('assignment_id')
+
+    const allEvidence = await new Promise<Evidence[]>((resolve, reject) => {
+      const request = index.getAll(assignmentId)
+      request.onsuccess = () => resolve(request.result as Evidence[])
+      request.onerror = () => reject(request.error)
+    })
+
+    // Issue #8 Fix: Separate transaction for batch deletes
+    // Don't await inside the transaction loop
+    if (allEvidence.length > 0) {
+      const succeededIds = allEvidence
+        .filter((item) => item.upload_status === 'succeeded')
+        .map((item) => item.local_id)
+
+      if (succeededIds.length > 0) {
+        const tx2 = db.transaction([PENDING_EVIDENCE_STORE], 'readwrite')
+        const store2 = tx2.objectStore(PENDING_EVIDENCE_STORE)
+
+        // Queue all delete operations synchronously
+        for (const localId of succeededIds) {
+          store2.delete(localId)
+        }
+
+        // Wait for transaction to complete
+        await new Promise<void>((resolve, reject) => {
+          tx2.oncomplete = () => resolve()
+          tx2.onerror = () => reject(tx2.error)
+          tx2.onabort = () => reject(new Error('Transaction aborted'))
+        })
+      }
+    }
+  } catch (err) {
+    logger.error('Failed to clear synchronized evidence:', err)
+    throw err
+  }
+}
+
+/**
+ * Delete a specific evidence item from IndexedDB (Issue #8 Fix).
+ */
+export async function deletePendingEvidence(localId: string): Promise<void> {
+  try {
+    const db = await initializeDB()
+    const tx = db.transaction([PENDING_EVIDENCE_STORE], 'readwrite')
+    const store = tx.objectStore(PENDING_EVIDENCE_STORE)
+
+    store.delete(localId)
+
+    // Wait for transaction to complete
+    await new Promise<void>((resolve, reject) => {
+      tx.oncomplete = () => resolve()
+      tx.onerror = () => reject(tx.error)
+      tx.onabort = () => reject(new Error('Transaction aborted'))
+    })
+  } catch (err) {
+    logger.error('Failed to delete pending evidence:', err)
+    throw err
+  }
+}
+
+/**
+ * Get all pending items across all activities.
+ */
+export async function getAllPendingEvidence(): Promise<Evidence[]> {
+  try {
+    const db = await initializeDB()
+    const tx = db.transaction([PENDING_EVIDENCE_STORE], 'readonly')
+    const store = tx.objectStore(PENDING_EVIDENCE_STORE)
+
+    return new Promise<Evidence[]>((resolve, reject) => {
+      const request = store.getAll()
+      request.onsuccess = () => resolve(request.result as Evidence[])
+      request.onerror = () => reject(request.error)
+    })
+  } catch (err) {
+    logger.error('Failed to retrieve all pending evidence:', err)
+    return []
+  }
+}
+
+/**
+ * Clear all pending evidence (for testing or manual reset).
+ */
+export async function clearAllPendingEvidence(): Promise<void> {
+  try {
+    const db = await initializeDB()
+    const tx = db.transaction([PENDING_EVIDENCE_STORE], 'readwrite')
+    const store = tx.objectStore(PENDING_EVIDENCE_STORE)
+
+    return new Promise<void>((resolve, reject) => {
+      const request = store.clear()
+      request.onsuccess = () => resolve()
+      request.onerror = () => reject(request.error)
+    })
+  } catch (err) {
+    logger.error('Failed to clear all pending evidence:', err)
+    throw err
+  }
+}
+
+// ========================================================================
+// OFFLINE OPERATIONS QUEUEING â€” Phase 4
+// ========================================================================
+
+/**
+ * Queue an offline operation for later synchronization.
+ * Stores the operation in IndexedDB with 'pending' status.
+ *
+ * @param operation - The operation to queue (without status)
+ * @returns The operation with status set to 'pending'
+ */
+export async function queueOperation(
+  operation: Omit<QueuedOperation, 'attempt' | 'lastAttemptAt' | 'error'>,
+): Promise<QueuedOperation> {
+  try {
+    const queued: QueuedOperation = {
+      ...operation,
+      attempt: 0,
+    }
+
+    const db = await initializeDB()
+    const tx = db.transaction([PENDING_OPERATIONS_STORE], 'readwrite')
+    const store = tx.objectStore(PENDING_OPERATIONS_STORE)
+
+    store.put(queued)
+
+    await new Promise<void>((resolve, reject) => {
+      tx.oncomplete = () => resolve()
+      tx.onerror = () => reject(tx.error)
+      tx.onabort = () => reject(new Error('Transaction aborted'))
+    })
+
+    return queued
+  } catch (err) {
+    logger.error('Failed to queue operation:', err)
+    throw err
+  }
+}
+
+/**
+ * Get all pending operations from the queue.
+ * Returns operations in chronological order.
+ */
+export async function getPendingOperations(): Promise<QueuedOperation[]> {
+  try {
+    const db = await initializeDB()
+    const tx = db.transaction([PENDING_OPERATIONS_STORE], 'readonly')
+    const store = tx.objectStore(PENDING_OPERATIONS_STORE)
+    const index = store.index('createdAt')
+
+    return new Promise<QueuedOperation[]>((resolve, reject) => {
+      const request = index.getAll()
+      request.onsuccess = () => {
+        const all = request.result as QueuedOperation[]
+        resolve(all)
+      }
+      request.onerror = () => reject(request.error)
+    })
+  } catch (err) {
+    logger.error('Failed to retrieve pending operations:', err)
+    return []
+  }
+}
+
+/**
+ * Mark an operation as synchronized (successfully sent to backend).
+ * Removes it from the queue after confirmation.
+ */
+export async function markOperationSynchronized(operationId: string): Promise<void> {
+  try {
+    const db = await initializeDB()
+    const tx = db.transaction([PENDING_OPERATIONS_STORE], 'readwrite')
+    const store = tx.objectStore(PENDING_OPERATIONS_STORE)
+
+    store.delete(operationId)
+
+    await new Promise<void>((resolve, reject) => {
+      tx.oncomplete = () => resolve()
+      tx.onerror = () => reject(tx.error)
+      tx.onabort = () => reject(new Error('Transaction aborted'))
+    })
+  } catch (err) {
+    logger.error('Failed to mark operation as synchronized:', err)
+    throw err
+  }
+}
+
+/**
+ * Mark an operation as failed and update retry metadata.
+ * Keeps the operation in the queue for later retry.
+ */
+export async function markOperationFailed(
+  operationId: string,
+  error: string,
+): Promise<void> {
+  try {
+    const db = await initializeDB()
+    const tx = db.transaction([PENDING_OPERATIONS_STORE], 'readwrite')
+    const store = tx.objectStore(PENDING_OPERATIONS_STORE)
+
+    // Get existing operation
+    const getReq = store.get(operationId)
+
+    await new Promise<void>((resolve, reject) => {
+      getReq.onsuccess = () => {
+        const op = getReq.result as QueuedOperation | undefined
+        if (!op) {
+          reject(new Error(`Operation ${operationId} not found`))
+          return
+        }
+
+        // Update with retry metadata
+        const updated: QueuedOperation = {
+          ...op,
+          attempt: (op.attempt || 0) + 1,
+          lastAttemptAt: new Date().toISOString(),
+          error,
+        }
+
+        const putReq = store.put(updated)
+        putReq.onsuccess = () => resolve()
+        putReq.onerror = () => reject(putReq.error)
+      }
+      getReq.onerror = () => reject(getReq.error)
+    })
+  } catch (err) {
+    logger.error('Failed to mark operation as failed:', err)
+    throw err
+  }
+}
+
+/**
+ * Get a specific operation from the queue.
+ */
+export async function getOperation(operationId: string): Promise<QueuedOperation | null> {
+  try {
+    const db = await initializeDB()
+    const tx = db.transaction([PENDING_OPERATIONS_STORE], 'readonly')
+    const store = tx.objectStore(PENDING_OPERATIONS_STORE)
+
+    return new Promise<QueuedOperation | null>((resolve, reject) => {
+      const request = store.get(operationId)
+      request.onsuccess = () => resolve(request.result as QueuedOperation | null)
+      request.onerror = () => reject(request.error)
+    })
+  } catch (err) {
+    logger.error('Failed to retrieve operation:', err)
+    return null
+  }
+}
+
+/**
+ * Check if an operation exists (for duplicate detection).
+ * Used to prevent queueing the same operation twice.
+ */
+export async function operationExists(operationId: string): Promise<boolean> {
+  const op = await getOperation(operationId)
+  return op !== null
+}
+
+/**
+ * Clear all pending operations (for testing or manual reset).
+ */
+export async function clearAllPendingOperations(): Promise<void> {
+  try {
+    const db = await initializeDB()
+    const tx = db.transaction([PENDING_OPERATIONS_STORE], 'readwrite')
+    const store = tx.objectStore(PENDING_OPERATIONS_STORE)
+
+    return new Promise<void>((resolve, reject) => {
+      const request = store.clear()
+      request.onsuccess = () => resolve()
+      request.onerror = () => reject(request.error)
+    })
+  } catch (err) {
+    logger.error('Failed to clear all pending operations:', err)
+    throw err
+  }
+}
+
+// ========================================================================
+// CACHED SESSIONS â€” Layer 1: Session Persistence for Offline Check-In
+// ========================================================================
+
+/**
+ * Store a session (EventDetail) to IndexedDB cache.
+ * Called after successful online fetch to enable offline fallback.
+ *
+ * Layer 1: Enables Check-In page to render offline without React Query cache.
+ * Stores the full session including boundary data (geojson) required by Check-In.
+ *
+ * @param session - The EventDetail to cache
+ */
+export async function storeSession(session: EventDetail): Promise<void> {
+  try {
+    logger.info(`[storeSession] Attempting to cache session ${session.id}`)
+    
+    const db = await initializeDB()
+    logger.info(`[storeSession] Database initialized - version: ${db.version}, stores: ${Array.from(db.objectStoreNames).join(', ')}`)
+
+    if (!db.objectStoreNames.contains(CACHED_SESSIONS_STORE)) {
+      logger.error(`[storeSession] CRITICAL: Store "${CACHED_SESSIONS_STORE}" not found in database!`)
+      logger.error(`[storeSession] Available stores: ${Array.from(db.objectStoreNames).join(', ')}`)
+      throw new Error(`ObjectStore "${CACHED_SESSIONS_STORE}" does not exist in database version ${db.version}`)
+    }
+
+    logger.info(`[storeSession] Creating transaction for store: ${CACHED_SESSIONS_STORE}`)
+    const tx = db.transaction([CACHED_SESSIONS_STORE], 'readwrite')
+    const store = tx.objectStore(CACHED_SESSIONS_STORE)
+
+    logger.info(`[storeSession] Storing session data`)
+    store.put(session)
+
+    await new Promise<void>((resolve, reject) => {
+      tx.oncomplete = () => {
+        logger.info(`[storeSession] Session cached successfully for event ${session.id}`)
+        resolve()
+      }
+      tx.onerror = () => {
+        logger.error(`[storeSession] Transaction error: ${tx.error?.message}`)
+        reject(tx.error)
+      }
+      tx.onabort = () => {
+        logger.error(`[storeSession] Transaction aborted`)
+        reject(new Error('Transaction aborted'))
+      }
+    })
+  } catch (err) {
+    logger.error('Failed to store session to cache:', err)
+    throw err
+  }
+}
+export async function getSessionById(eventId: string): Promise<EventDetail | null> {
+  try {
+    const db = await initializeDB()
+    const tx = db.transaction([CACHED_SESSIONS_STORE], 'readonly')
+    const store = tx.objectStore(CACHED_SESSIONS_STORE)
+
+    return new Promise<EventDetail | null>((resolve, reject) => {
+      const request = store.get(eventId)
+      request.onsuccess = () => {
+        const result = request.result as EventDetail | undefined
+        resolve(result ?? null)
+      }
+      request.onerror = () => reject(request.error)
+    })
+  } catch (err) {
+    logger.error('Failed to retrieve cached session:', err)
+    return null
+  }
+}
+
+/**
+ * Remove a specific cached session from IndexedDB.
+ * Used for cleanup when session is no longer needed.
+ *
+ * @param eventId - The session ID to remove
+ */
+export async function clearCachedSession(eventId: string): Promise<void> {
+  try {
+    const db = await initializeDB()
+    const tx = db.transaction([CACHED_SESSIONS_STORE], 'readwrite')
+    const store = tx.objectStore(CACHED_SESSIONS_STORE)
+
+    store.delete(eventId)
+
+    await new Promise<void>((resolve, reject) => {
+      tx.oncomplete = () => resolve()
+      tx.onerror = () => reject(tx.error)
+      tx.onabort = () => reject(new Error('Transaction aborted'))
+    })
+  } catch (err) {
+    logger.error('Failed to clear cached session:', err)
+    throw err
+  }
+}
+
+/**
+ * Clear all cached sessions from IndexedDB.
+ * Used for testing or manual reset.
+ */
+export async function clearAllCachedSessions(): Promise<void> {
+  try {
+    const db = await initializeDB()
+    const tx = db.transaction([CACHED_SESSIONS_STORE], 'readwrite')
+    const store = tx.objectStore(CACHED_SESSIONS_STORE)
+
+    return new Promise<void>((resolve, reject) => {
+      const request = store.clear()
+      request.onsuccess = () => resolve()
+      request.onerror = () => reject(request.error)
+    })
+  } catch (err) {
+    logger.error('Failed to clear all cached sessions:', err)
+    throw err
+  }
+}
+
+
+
+
+
+
+
+
+

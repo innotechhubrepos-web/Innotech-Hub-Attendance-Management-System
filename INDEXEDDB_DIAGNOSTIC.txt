@@ -1,0 +1,20 @@
+﻿# IndexedDB Diagnostic Summary
+
+Three read-only logging enhancements added to src/lib/db/offline-db.ts:
+
+1. initializeDB() - Line 36-183
+   Logs: version requested, whether upgrade fires, actual version returned, all stores
+
+2. storeSession() - Line 686-722
+   Logs: session ID, database state, CRITICAL check for cached_sessions store
+
+3. getSessionById() - Line 737+
+   Logs: session ID, store verification, found/not-found status
+
+To Collect Diagnostics:
+1. Use only ONE tab with the app
+2. Go offline
+3. Open Check-In page
+4. Copy DevTools Console logs (search for [INFO] and [WARN])
+5. Check DevTools Application IndexedDB version and stores
+

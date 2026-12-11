@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Cancel superseded runs on the same branch — no value in testing stale commits.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Type-check, lint, test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # `npm ci` respects the lockfile exactly; `npm install` may silently drift.
+      - run: npm ci
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm run test
+
+  build:
+    name: Production build
+    runs-on: ubuntu-latest
+    needs: verify
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Proves the production guard accepts a well-formed config. The real
+      # deploy supplies its own origin; this is a representative stand-in.
+      - name: Build
+        env:
+          VITE_API_BASE_URL: https://api.example.org
+        run: npm run build
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          retention-days: 7
+
+  audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      # Gate on CRITICAL rather than HIGH, with a documented exception.
+      #
+      # The only current high advisory is GHSA-qwww-vcr4-c8h2 (react-router
+      # "RSC Mode CSRF Bypass"). This app is a client-rendered SPA using
+      # BrowserRouter and does not run React Router's RSC server mode, so the
+      # vulnerable code path is never reached. The only published fix is a
+      # downgrade to 7.11.0, which is a breaking change.
+      #
+      # Revisit when react-router ships a forward fix — see SECURITY.md.
+      - name: Audit production dependencies (blocking)
+        run: npm audit --omit=dev --audit-level=critical
+
+      # Visible but non-blocking, so a newly-published advisory is noticed
+      # without turning every unrelated PR red.
+      - name: Audit all dependencies (informational)
+        run: npm audit || true

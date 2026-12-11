@@ -1,0 +1,142 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Testing
+.coverage
+.pytest_cache/
+htmlcov/
+.tox/
+coverage/
+*.cover
+
+# Logs
+*.log
+logs/
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Build cache
+.vite/
+
+# Local env files
+.env
+.env.*
+!.env.example
+*.local
+.env.local
+
+# Database
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Media/Storage (runtime generated)
+backend/media/
+backend/storage/
+storage/
+
+# Temporary/debug files
+*.ps1
+*.tmp
+*.temp
+test-*.py
+diagnose*.py
+trace*.py
+verify*.py
+check*.py
+complete_diagnostic.py
+investigate*.py
+reset_db.py
+reseed*.py
+
+# Documentation reports (temporary)
+*_AUDIT.md
+*_REPORT.md
+*_SUMMARY.md
+*_REPORT*.md
+*_FIX*.md
+*_COMPLETE*.md
+*_DIAGNOSIS*.md
+*_DIAGNOSTIC*.md
+*_VERIFICATION*.md
+*_ISSUES*.md
+*_FIXES*.md
+*_ANALYSIS*.md
+*_IMPLEMENTATION*.md
+*_STATUS*.md
+*_PLAN*.md
+*_RESULTS*.md
+*_EVIDENCE*.md
+*_INVESTIGATION*.md
+*_ROOT_CAUSE*.md
+*_DISCREPANCY*.md
+*_CHECKLIST*.md
+BUGFIX*.md
+FINAL_*.md
+SEVEN_*.md
+THREE_*.md
+TWO_*.md
+URGENT_*.md
+SESSION_*.md
+ACTIVITY_*.md
+ADMIN_*.md
+ATTENDANCE_*.md
+AUTHORIZATION_*.md
+BACKEND_*.md
+BOUNDARY_*.md
+CHECKIN_*.md
+CONTEXT_*.md
+COORDINATE_*.md
+CORE_*.md
+CORRECTED_*.md
+CSP_*.md
+CURRENT_*.md
+DATABASE_*.md
+DEFINITIVE_*.md
+DIAGNOSTIC_*.md
+EVIDENCE_*.md
+FACE_*.md
+FRONTEND_*.md
+GEOLOCATION_*.md
+GETTING_*.md
+IMMEDIATE_*.md
+IMPLEMENTATION_*.md
+INTEGRATION_*.md
+ISSUE*.md
+LIFECYCLE_*.md
+MANUAL_*.md
+MAP_*.md
+MILESTONE_*.md
+MOCK_*.md
+NEW_*.md
+PHASE*.md
+PREREQUISITE_*.md
+PROJECT_*.md
+PROPOSED_*.md
+READY_*.md
+REMAINING_*.md
+ROOT_*.md
+RUNTIME_*.md
+TASK*.md

@@ -1,0 +1,223 @@
+{
+  "methodology": "Controlled pagination performance testing",
+  "test_data_size": 1200,
+  "endpoints_tested": [
+    "activity_history",
+    "activity_assignments"
+  ],
+  "results": [
+    {
+      "endpoint": "activity_history",
+      "page": 1,
+      "page_size": 20,
+      "offset": 0,
+      "label": "Small (p=1, size=20)",
+      "response_time_ms": 69.71,
+      "items_returned": 20,
+      "total_records": 1200,
+      "status": "OK"
+    },
+    {
+      "endpoint": "activity_history",
+      "page": 2,
+      "page_size": 20,
+      "offset": 20,
+      "label": "Small (p=2, size=20)",
+      "response_time_ms": 28.75,
+      "items_returned": 20,
+      "total_records": 1200,
+      "status": "OK"
+    },
+    {
+      "endpoint": "activity_history",
+      "page": 10,
+      "page_size": 20,
+      "offset": 180,
+      "label": "Medium (p=10, size=20)",
+      "response_time_ms": 17.82,
+      "items_returned": 20,
+      "total_records": 1200,
+      "status": "OK"
+    },
+    {
+      "endpoint": "activity_history",
+      "page": 50,
+      "page_size": 20,
+      "offset": 980,
+      "label": "Medium (p=50, size=20)",
+      "response_time_ms": 20.67,
+      "items_returned": 20,
+      "total_records": 1200,
+      "status": "OK"
+    },
+    {
+      "endpoint": "activity_history",
+      "page": 1,
+      "page_size": 50,
+      "offset": 0,
+      "label": "Large page (p=1, size=50)",
+      "response_time_ms": 24.29,
+      "items_returned": 50,
+      "total_records": 1200,
+      "status": "OK"
+    },
+    {
+      "endpoint": "activity_history",
+      "page": 20,
+      "page_size": 50,
+      "offset": 950,
+      "label": "Large page (p=20, size=50)",
+      "response_time_ms": 33.05,
+      "items_returned": 50,
+      "total_records": 1200,
+      "status": "OK"
+    },
+    {
+      "endpoint": "activity_history",
+      "page": 1,
+      "page_size": 100,
+      "offset": 0,
+      "label": "Max allowed (p=1, size=100)",
+      "response_time_ms": 31.84,
+      "items_returned": 100,
+      "total_records": 1200,
+      "status": "OK"
+    },
+    {
+      "endpoint": "activity_history",
+      "page": 10,
+      "page_size": 100,
+      "offset": 900,
+      "label": "Max allowed (p=10, size=100)",
+      "response_time_ms": 27.38,
+      "items_returned": 100,
+      "total_records": 1200,
+      "status": "OK"
+    },
+    {
+      "endpoint": "activity_assignments",
+      "page": 1,
+      "page_size": 20,
+      "offset": 0,
+      "label": "Small (p=1, size=20)",
+      "response_time_ms": 318.78,
+      "items_returned": 20,
+      "total_records": 1200,
+      "status": "SLOW"
+    },
+    {
+      "endpoint": "activity_assignments",
+      "page": 2,
+      "page_size": 20,
+      "offset": 20,
+      "label": "Small (p=2, size=20)",
+      "response_time_ms": 89.05,
+      "items_returned": 20,
+      "total_records": 1200,
+      "status": "OK"
+    },
+    {
+      "endpoint": "activity_assignments",
+      "page": 10,
+      "page_size": 20,
+      "offset": 180,
+      "label": "Medium (p=10, size=20)",
+      "response_time_ms": 77.46,
+      "items_returned": 20,
+      "total_records": 1200,
+      "status": "OK"
+    },
+    {
+      "endpoint": "activity_assignments",
+      "page": 50,
+      "page_size": 20,
+      "offset": 980,
+      "label": "Medium (p=50, size=20)",
+      "response_time_ms": 78.43,
+      "items_returned": 20,
+      "total_records": 1200,
+      "status": "OK"
+    },
+    {
+      "endpoint": "activity_assignments",
+      "page": 1,
+      "page_size": 50,
+      "offset": 0,
+      "label": "Large page (p=1, size=50)",
+      "response_time_ms": 98.73,
+      "items_returned": 50,
+      "total_records": 1200,
+      "status": "OK"
+    },
+    {
+      "endpoint": "activity_assignments",
+      "page": 20,
+      "page_size": 50,
+      "offset": 950,
+      "label": "Large page (p=20, size=50)",
+      "response_time_ms": 85.78,
+      "items_returned": 50,
+      "total_records": 1200,
+      "status": "OK"
+    },
+    {
+      "endpoint": "activity_assignments",
+      "page": 1,
+      "page_size": 100,
+      "offset": 0,
+      "label": "Max allowed (p=1, size=100)",
+      "response_time_ms": 96.35,
+      "items_returned": 100,
+      "total_records": 1200,
+      "status": "OK"
+    },
+    {
+      "endpoint": "activity_assignments",
+      "page": 10,
+      "page_size": 100,
+      "offset": 900,
+      "label": "Max allowed (p=10, size=100)",
+      "response_time_ms": 84.43,
+      "items_returned": 100,
+      "total_records": 1200,
+      "status": "OK"
+    }
+  ],
+  "database_queries": [
+    {
+      "test": "Count all activity_assignments",
+      "error": "(sqlalchemy.dialects.postgresql.asyncpg.ProgrammingError) <class 'asyncpg.exceptions.UndefinedTableE",
+      "status": "ERROR"
+    },
+    {
+      "test": "Fetch 20 assignments (offset=0)",
+      "error": "(sqlalchemy.dialects.postgresql.asyncpg.Error) <class 'asyncpg.exceptions.InFailedSQLTransactionErro",
+      "status": "ERROR"
+    },
+    {
+      "test": "Fetch 20 assignments (offset=980)",
+      "error": "(sqlalchemy.dialects.postgresql.asyncpg.Error) <class 'asyncpg.exceptions.InFailedSQLTransactionErro",
+      "status": "ERROR"
+    },
+    {
+      "test": "Fetch 50 history records (offset=0)",
+      "error": "(sqlalchemy.dialects.postgresql.asyncpg.Error) <class 'asyncpg.exceptions.InFailedSQLTransactionErro",
+      "status": "ERROR"
+    },
+    {
+      "test": "Fetch 50 history records (offset=1000)",
+      "error": "(sqlalchemy.dialects.postgresql.asyncpg.Error) <class 'asyncpg.exceptions.InFailedSQLTransactionErro",
+      "status": "ERROR"
+    }
+  ],
+  "query_plans": [
+    {
+      "query": "activity_assignment offset=0",
+      "error": "(sqlalchemy.dialects.postgresql.asyncpg.Error) <class 'asyncpg.exceptions.InFailedSQLTransactionError'>: current transaction is aborted, commands ignored until end of transaction block\n[SQL: \n                    EXPLAIN ANALYZE\n                    SELECT * FROM activity_assignment \n                    WHERE user_id = $1 \n                    ORDER BY created_at DESC \n                    LIMIT 20 OFFSET 0\n                ]\n[parameters: ('1e0c8972-c87f-448f-a9b5-1a44d733e57d',)]\n(Background on this error at: https://sqlalche.me/e/20/dbapi)"
+    },
+    {
+      "query": "activity_assignment offset=1000",
+      "error": "(sqlalchemy.dialects.postgresql.asyncpg.Error) <class 'asyncpg.exceptions.InFailedSQLTransactionError'>: current transaction is aborted, commands ignored until end of transaction block\n[SQL: \n                    EXPLAIN ANALYZE\n                    SELECT * FROM activity_assignment \n                    WHERE user_id = $1 \n                    ORDER BY created_at DESC \n                    LIMIT 20 OFFSET 1000\n                ]\n[parameters: ('1e0c8972-c87f-448f-a9b5-1a44d733e57d',)]\n(Background on this error at: https://sqlalche.me/e/20/dbapi)"
+    }
+  ]
+}

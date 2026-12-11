@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="InnoTech-Hub Attendance & Activity Tracking" />
+
+    <!--
+      Content Security Policy is injected at build time from VITE_API_BASE_URL
+      (see the `inject-csp` plugin in vite.config.ts), so the allowed API origin
+      always matches the environment being built rather than a hardcoded guess.
+
+      A <meta> CSP cannot express frame-ancestors reliably and cannot set the
+      other security headers. Serve the real headers at the edge — see
+      deploy/nginx.conf and docs/DEPLOYMENT.md.
+    -->
+    <!--CSP-PLACEHOLDER-->
+
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <title>ITH Attendance</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
