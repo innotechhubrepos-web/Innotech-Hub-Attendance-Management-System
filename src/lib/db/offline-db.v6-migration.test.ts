@@ -14,7 +14,7 @@
  * - cached_sessions existing records preserved
  */
 
-import { describe, it, expect, _beforeEach, afterEach, _vi } from 'vitest'
+import { describe, it, expect, afterEach } from 'vitest'
 import type { EventDetail } from '@/types/event'
 
 // Mock logger functionality is available but not used in current tests

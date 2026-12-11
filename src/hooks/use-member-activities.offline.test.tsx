@@ -45,7 +45,7 @@ describe('useMemberActivities — Offline Fallback (Layer 1)', () => {
   beforeEach(async () => {
     vi.clearAllMocks()
     await clearCachedMemberActivities()
-    
+
     // Set up default mocks
     const { useOfflineState } = await import('@/lib/connectivity')
     vi.mocked(useOfflineState).mockReturnValue(false) // Default to online
@@ -96,7 +96,7 @@ describe('useMemberActivities — Offline Fallback (Layer 1)', () => {
     
     // Force refetch and await the result
     await hook.result.current.refetch()
-    
+
     // Verify cache was updated
     cached = await getCachedMemberActivities()
     expect(cached).toHaveLength(1)
@@ -167,7 +167,7 @@ describe('useMemberActivities — Offline Fallback (Layer 1)', () => {
     await waitFor(() => {
       expect(hook.result.current.isPending).toBe(false)
     }, { timeout: 10000 })
-    
+
     // Now check that it's in error state
     expect(hook.result.current.isError).toBe(true)
     expect(hook.result.current.error).toBeDefined()

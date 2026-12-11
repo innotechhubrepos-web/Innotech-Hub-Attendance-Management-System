@@ -6,7 +6,7 @@
  * cached WASM resources when offline.
  */
 
-import { describe, it, expect, beforeEach, afterEach, _vi } from 'vitest'
+import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { isFetchInterceptorReady, initializeFetchInterceptor } from '@/lib/wasm-resource-cache'
 
 describe('WASM Offline Face Detection - Initialization Order', () => {
