@@ -14,15 +14,15 @@
  * - cached_sessions existing records preserved
  */
 
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
+import { describe, it, expect, _beforeEach, afterEach, _vi } from 'vitest'
 import type { EventDetail } from '@/types/event'
 
-// Mock the logger to capture migration logs
-const mockLogger = {
-  info: vi.fn(),
-  warn: vi.fn(),
-  error: vi.fn(),
-}
+// Mock logger functionality is available but not used in current tests
+// const mockLogger = {
+//   info: vi.fn(),
+//   warn: vi.fn(),
+//   error: vi.fn(),
+// }
 
 // Helper: Create test session with all required fields
 function createTestSession(id: string, title: string = 'Test Session'): EventDetail {
@@ -275,7 +275,7 @@ describe('V5→V6 Migration - Legacy session_cache Cleanup', () => {
     for (const dbName of testDbs) {
       try {
         indexedDB.deleteDatabase(dbName)
-      } catch (err) {
+      } catch {
         // Ignore cleanup errors
       }
     }

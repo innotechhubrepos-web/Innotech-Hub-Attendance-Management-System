@@ -35,8 +35,8 @@ interface UseFaceDetectionOptions {
 }
 
 // Singleton instance to avoid re-initializing for each video element
-let visionInstancePromise: Promise<any> | null = null
-let visionInstance: any = null
+let visionInstancePromise: Promise<Awaited<ReturnType<typeof FilesetResolver.forVisionTasks>>> | null = null
+let visionInstance: Awaited<ReturnType<typeof FilesetResolver.forVisionTasks>> | null = null
 
 async function getVisionInstance() {
   if (visionInstance) {
@@ -71,9 +71,9 @@ async function getVisionInstance() {
       visionInstance = vision
       return vision
     })
-    .catch((error) => {
+    .catch((_error) => {
       visionInstancePromise = null
-      throw error
+      throw _error
     })
 
   return visionInstancePromise
@@ -166,7 +166,7 @@ export function useFaceDetection({ videoElement, enabled }: UseFaceDetectionOpti
               const newResult = validateFaceDetection(detectionResult, videoElement)
               setResult(newResult)
             }
-          } catch (err) {
+          } catch {
             // Silently continue - some frames may fail
           }
 
@@ -185,7 +185,6 @@ export function useFaceDetection({ videoElement, enabled }: UseFaceDetectionOpti
       } catch (err) {
         if (mounted) {
           const errorMsg = err instanceof Error ? err.message : 'Failed to initialize face detection'
-          console.error('[Face Detection] Initialization error:', errorMsg)
           setError(errorMsg)
           setIsLoading(false)
           // DO NOT allow fallback capture - fail closed

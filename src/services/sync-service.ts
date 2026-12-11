@@ -88,7 +88,7 @@ export async function synchronizeOfflineOperations(): Promise<SyncResponse> {
     const lastSyncAt = getLastSyncAt()
 
     const request: SyncRequest = {
-      deviceId: deviceId as any, // deviceId is stored as string, backend accepts it as UUID
+      deviceId: deviceId as string, // deviceId is stored as string, backend accepts it as UUID
       lastSyncAt,
       operations: operations.map((op) => ({
         operationId: op.operationId,

@@ -105,7 +105,7 @@ export function MemberActivityPage() {
     try {
       await chooseActivityMutation.mutateAsync(activityId)
       // Mutation hook handles cache invalidation
-    } catch (err) {
+    } catch {
       // Error is handled by the mutation hook
     }
   }

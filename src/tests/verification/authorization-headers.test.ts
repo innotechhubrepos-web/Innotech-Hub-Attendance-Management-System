@@ -10,10 +10,10 @@
  * 4. Missing/invalid tokens result in proper error responses
  */
 
-import { describe, it, expect, beforeEach, vi } from 'vitest'
-import axios from 'axios'
+import { describe, it, expect, beforeEach, _vi } from 'vitest'
+import _axios from 'axios'
 import MockAdapter from 'axios-mock-adapter'
-import { api, normalizeApiError } from '@/lib/api'
+import { api, _normalizeApiError } from '@/lib/api'
 import { tokenStorage, setTokenStorageStrategy } from '@/utils/storage'
 
 describe('Authorization Header Verification', () => {
@@ -181,7 +181,7 @@ describe('Authorization Header Verification', () => {
 
       try {
         await api.get('/activities')
-      } catch (error) {
+      } catch {
         // Token should be cleared after 401
         expect(tokenStorage.get()).toBeNull()
       }

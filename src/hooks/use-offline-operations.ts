@@ -9,7 +9,7 @@
  *   const isOffline = useOfflineState()
  */
 
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useEffect } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { generateUUID } from '@/lib/uuid-utils'
 import { queueOperation, getPendingOperations } from '@/lib/db/offline-db'
@@ -27,7 +27,7 @@ import type { CheckInPayload, QueuedOperation, ActivityProgressPayload } from '@
  *   const { queue: queueCheckIn, isPending } = useOfflineCheckIn(onlineCheckInFn)
  *   await queueCheckIn({ sessionId, latitude, longitude, gpsAccuracyMeters, photoReference })
  */
-export function useOfflineCheckIn(onlineCheckInFn?: () => Promise<any>) {
+export function useOfflineCheckIn(onlineCheckInFn?: () => Promise<Response>) {
   const isOffline = useOfflineState()
   const [isPending, setIsPending] = useState(false)
 
@@ -76,7 +76,7 @@ export function useOfflineCheckIn(onlineCheckInFn?: () => Promise<any>) {
  * Usage:
  *   const { queue: queueProgress, isPending } = useOfflineActivityProgress(onlineProgressFn)
  */
-export function useOfflineActivityProgress(onlineProgressFn?: () => Promise<any>) {
+export function useOfflineActivityProgress(onlineProgressFn?: () => Promise<Response>) {
   const isOffline = useOfflineState()
   const [isPending, setIsPending] = useState(false)
 
@@ -203,7 +203,6 @@ export function usePendingOperationCount() {
   }, [])
 
   // Update count on mount
-  const { useEffect } = require('react')
   useEffect(() => {
     updateCount()
   }, [updateCount])

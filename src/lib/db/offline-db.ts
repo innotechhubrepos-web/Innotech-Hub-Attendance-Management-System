@@ -653,7 +653,7 @@ export async function clearAllPendingOperations(): Promise<void> {
 }
 
 // ========================================================================
-// STAGE 1 READ-SIDE CACHING — Session, Activity, Member Activity Cache
+// STAGE 1 READ-SIDE CACHING ï¿½ Session, Activity, Member Activity Cache
 // ========================================================================
 
 /**
@@ -708,8 +708,12 @@ export async function getSessionById(sessionId: string): Promise<(Event | EventD
         const cached = request.result
         if (cached) {
           logger.debug(`Retrieved cached session ${sessionId}`)
+          // Strip the cached_at metadata before returning to caller
+          const { cached_at: _, ...sessionData } = cached
+          resolve(sessionData as Event | EventDetail)
+        } else {
+          resolve(null)
         }
-        resolve(cached || null)
       }
       request.onerror = () => reject(request.error)
     })
@@ -736,8 +740,10 @@ export async function storeMemberActivities(activities: MemberAssignmentListItem
 
     await new Promise<void>((resolve, reject) => {
       clearReq.onsuccess = () => {
-        // Now insert new activities
-        for (const activity of activities) {
+        // Now insert new activities with insertion order index
+        const now = new Date().getTime()
+        for (let i = 0; i < activities.length; i++) {
+          const activity = activities[i]
           store.put({
             assignment_id: activity.assignment_id,
             activity_id: activity.activity_id,
@@ -745,7 +751,8 @@ export async function storeMemberActivities(activities: MemberAssignmentListItem
             priority: activity.priority,
             status: activity.status,
             due_time: activity.due_time,
-            cached_at: new Date().toISOString(),
+            cached_at: new Date(now + i).toISOString(), // Increment timestamp for stable ordering
+            _insertion_order: i, // Track insertion order explicitly
           })
         }
 
@@ -778,9 +785,17 @@ export async function getCachedMemberActivities(): Promise<MemberAssignmentListI
     return new Promise<MemberAssignmentListItem[]>((resolve, reject) => {
       const request = store.getAll()
       request.onsuccess = () => {
-        const cached = request.result as MemberAssignmentListItem[]
-        logger.debug(`Retrieved ${cached.length} cached member activities`)
-        resolve(cached)
+        const cached = request.result as Array<MemberAssignmentListItem & { cached_at?: string; _insertion_order?: number }>
+        // Sort by insertion order if available, otherwise by cached_at
+        const sorted = cached.sort((a, b) => {
+          const aOrder = a._insertion_order ?? (a.cached_at ? new Date(a.cached_at).getTime() : 0)
+          const bOrder = b._insertion_order ?? (b.cached_at ? new Date(b.cached_at).getTime() : 0)
+          return aOrder - bOrder
+        })
+        // Strip the cached_at and _insertion_order metadata from each item before returning
+        const cleaned = sorted.map(({ cached_at: _, _insertion_order: __, ...item }) => item as MemberAssignmentListItem)
+        logger.debug(`Retrieved ${cleaned.length} cached member activities`)
+        resolve(cleaned)
       }
       request.onerror = () => reject(request.error)
     })
@@ -905,6 +920,66 @@ export async function clearAllCachedData(): Promise<void> {
     logger.info('Cleared all cached data')
   } catch (err) {
     logger.error('Failed to clear cached data:', err)
+    throw err
+  }
+}
+
+/**
+ * Clear all cached sessions (for testing).
+ */
+export async function clearAllCachedSessions(): Promise<void> {
+  try {
+    const db = await initializeDB()
+    const tx = db.transaction([CACHED_SESSIONS_STORE], 'readwrite')
+    const store = tx.objectStore(CACHED_SESSIONS_STORE)
+
+    await new Promise<void>((resolve, reject) => {
+      const request = store.clear()
+      request.onsuccess = () => resolve()
+      request.onerror = () => reject(request.error)
+    })
+  } catch (err) {
+    logger.error('Failed to clear cached sessions:', err)
+    throw err
+  }
+}
+
+/**
+ * Clear a specific cached session by ID (for testing).
+ */
+export async function clearCachedSession(sessionId: string): Promise<void> {
+  try {
+    const db = await initializeDB()
+    const tx = db.transaction([CACHED_SESSIONS_STORE], 'readwrite')
+    const store = tx.objectStore(CACHED_SESSIONS_STORE)
+
+    await new Promise<void>((resolve, reject) => {
+      const request = store.delete(sessionId)
+      request.onsuccess = () => resolve()
+      request.onerror = () => reject(request.error)
+    })
+  } catch (err) {
+    logger.error(`Failed to clear cached session ${sessionId}:`, err)
+    throw err
+  }
+}
+
+/**
+ * Clear all cached member activities (for testing).
+ */
+export async function clearCachedMemberActivities(): Promise<void> {
+  try {
+    const db = await initializeDB()
+    const tx = db.transaction([CACHED_MEMBER_ACTIVITIES_STORE], 'readwrite')
+    const store = tx.objectStore(CACHED_MEMBER_ACTIVITIES_STORE)
+
+    await new Promise<void>((resolve, reject) => {
+      const request = store.clear()
+      request.onsuccess = () => resolve()
+      request.onerror = () => reject(request.error)
+    })
+  } catch (err) {
+    logger.error('Failed to clear cached member activities:', err)
     throw err
   }
 }
