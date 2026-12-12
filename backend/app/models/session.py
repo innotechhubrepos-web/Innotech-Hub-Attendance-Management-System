@@ -48,6 +48,9 @@ class Session(Base):
     status = Column(SQLEnum(SessionStatus, name="session_status"), nullable=False, default=SessionStatus.SCHEDULED)
     created_by = Column(UUID(as_uuid=True), ForeignKey("users.id"), nullable=False)
     
+    # Block decrement processing
+    blocks_processed_at = Column(DateTime(timezone=True), nullable=True, comment="Timestamp when block decrements were processed for session closure")
+    
     created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
     

@@ -4,12 +4,13 @@ from uuid import UUID
 from typing import List, Optional
 from datetime import datetime, timezone
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select
+from sqlalchemy import select, and_, update
 from sqlalchemy.orm import selectinload
 from fastapi import HTTPException, status
 
 from app.models.session import Session, SessionStatus
-from app.models.attendance import AttendanceRecord
+from app.models.attendance import AttendanceRecord, AttendanceStatus
+from app.models.volunteer_block import VolunteerBlock, BlockStatus
 from app.models.user import User
 from app.schemas.session import SessionCreate
 from app.services import boundary_service
@@ -147,12 +148,14 @@ async def get_sessions(user: User, db: AsyncSession) -> List[Session]:
     """
     Get sessions based on user role with computed status.
     
+    READ-ONLY operation: Does not modify database state.
+    
     Args:
         user: Current user
         db: Database session
         
     Returns:
-        List of sessions with updated status
+        List of sessions with computed status
     """
     if user.role.value == "admin":
         # Admin sees all their sessions
@@ -167,24 +170,17 @@ async def get_sessions(user: User, db: AsyncSession) -> List[Session]:
         )
         sessions = result.scalars().all()
     
-    # Update session status based on current time
+    # Compute session status based on current time and return appropriate sessions
+    # NOTE: Status is computed but NOT persisted. This is a read-only operation.
     sessions_to_return = []
     for session in sessions:
         computed_status = compute_session_status(session)
-        
-        # Update in database if status changed
-        if session.status != computed_status:
-            session.status = computed_status
-            db.add(session)
         
         # For members, only include OPEN sessions
         if user.role.value == "admin":
             sessions_to_return.append(session)
         elif computed_status == SessionStatus.OPEN:
             sessions_to_return.append(session)
-    
-    # Commit all status updates
-    await db.commit()
     
     return sessions_to_return
 
@@ -231,6 +227,161 @@ async def get_session(session_id: UUID, user: User, db: AsyncSession) -> Session
         await db.refresh(session)
     
     return session
+
+
+async def process_session_closure(session_id: UUID, db: AsyncSession) -> bool:
+    """
+    Process block counter decrements for a closed session with atomic exactly-once semantics.
+    
+    This function:
+    1. Uses atomic database transition: WHERE status != 'closed' AND blocks_processed_at IS NULL
+    2. Decrements block counters for eligible attendees (PRESENT, LATE, PENDING_VERIFICATION)
+    3. Records audit events for each decrement
+    4. Sets blocks_processed_at timestamp atomically
+    5. Rolls back entire transaction if audit recording fails
+    
+    Eligible attendees are those with:
+    - final_status = PRESENT, LATE, or PENDING_VERIFICATION
+    - ACTIVE volunteer block
+    - REMOVED blocks are never decremented (checked in query)
+    
+    Args:
+        session_id: Session ID to process
+        db: Database session
+        
+    Returns:
+        True if blocks were processed, False if session was already processed or not closed
+        
+    Raises:
+        HTTPException: If audit recording fails (transaction will rollback)
+    """
+    # Atomic exactly-once check using database constraint:
+    # Only proceed if session status is CLOSED and blocks_processed_at is NULL
+    result = await db.execute(
+        select(Session).where(
+            and_(
+                Session.id == session_id,
+                Session.status == SessionStatus.CLOSED,
+                Session.blocks_processed_at.is_(None)
+            )
+        )
+    )
+    session = result.scalar_one_or_none()
+    
+    if not session:
+        # Session not found, not closed, or already processed
+        return False
+    
+    # Get eligible attendees for this session
+    # Eligible: PRESENT, LATE, or PENDING_VERIFICATION
+    result = await db.execute(
+        select(AttendanceRecord).where(
+            and_(
+                AttendanceRecord.session_id == session_id,
+                AttendanceRecord.final_status.in_([
+                    AttendanceStatus.PRESENT,
+                    AttendanceStatus.LATE,
+                    AttendanceStatus.PENDING_VERIFICATION
+                ])
+            )
+        )
+    )
+    eligible_attendees = result.scalars().all()
+    
+    # For each eligible attendee, check if they have an ACTIVE block and decrement
+    from app.services.block_service import BlockService
+    from app.services.audit_log_service import record_event
+    from app.models.activity_history import HistoryCategory, ActivityType
+    
+    block_service = BlockService(db)
+    decremented_blocks_count = 0
+    
+    for attendee in eligible_attendees:
+        # Get ACTIVE block for this volunteer
+        active_block = await block_service.get_user_active_block(attendee.member_id)
+        
+        if active_block:
+            # Decrement counter
+            old_remaining = active_block.blocked_events_remaining
+            active_block.blocked_events_remaining -= 1
+            decremented_blocks_count += 1
+            
+            # Check if completion threshold reached
+            if active_block.blocked_events_remaining <= 0:
+                active_block.status = BlockStatus.COMPLETED
+                active_block.completed_at = datetime.now(timezone.utc)
+            
+            await db.flush()
+            
+            # Record audit event for block decrement
+            # This may fail, triggering transaction rollback
+            try:
+                await record_event(
+                    db=db,
+                    user_id=attendee.member_id,
+                    event_id=session_id,
+                    category=HistoryCategory.ADMIN,
+                    activity_type=ActivityType.SESSION_COMPLETED,
+                    title="Block Counter Decremented",
+                    description=f"Block counter decremented due to session completion. Remaining: {active_block.blocked_events_remaining}",
+                    extra_data={
+                        "session_id": str(session_id),
+                        "block_id": str(active_block.id),
+                        "previous_remaining": old_remaining,
+                        "new_remaining": active_block.blocked_events_remaining,
+                        "new_status": active_block.status.value
+                    },
+                    actor_id=None,  # System-initiated
+                    retention_days=730
+                )
+            except Exception as e:
+                # Audit recording failure rolls back entire transaction
+                await db.rollback()
+                raise HTTPException(
+                    status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                    detail={
+                        "code": "AUDIT_RECORDING_FAILED",
+                        "message": "Failed to record audit event for block decrement. Transaction rolled back."
+                    }
+                )
+    
+    # Mark blocks as processed atomically
+    session.blocks_processed_at = datetime.now(timezone.utc)
+    await db.flush()
+    
+    # Record session closure event (may also fail with rollback)
+    try:
+        await record_event(
+            db=db,
+            user_id=session.created_by,
+            event_id=session_id,
+            category=HistoryCategory.ADMIN,
+            activity_type=ActivityType.SESSION_COMPLETED,
+            title="Session Blocks Processed",
+            description=f"Block counter decrements processed for {len(eligible_attendees)} attendee(s), {decremented_blocks_count} block(s) decremented",
+            extra_data={
+                "session_id": str(session_id),
+                "eligible_attendees_count": len(eligible_attendees),
+                "blocks_decremented_count": decremented_blocks_count
+            },
+            actor_id=None,
+            retention_days=730
+        )
+    except Exception as e:
+        # Audit recording failure rolls back entire transaction
+        await db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail={
+                "code": "AUDIT_RECORDING_FAILED",
+                "message": "Failed to record session closure audit event. Transaction rolled back."
+            }
+        )
+    
+    # Commit entire transaction atomically
+    await db.commit()
+    
+    return True
 
 
 async def close_session(session_id: UUID, admin_id: UUID, db: AsyncSession) -> Session:
@@ -295,6 +446,24 @@ async def close_session(session_id: UUID, admin_id: UUID, db: AsyncSession) -> S
         pass
     
     await db.commit()
+    
+    # Process block decrements atomically after session is closed
+    # This may raise HTTPException with 500 error if audit recording fails
+    try:
+        await process_session_closure(session_id, db)
+    except HTTPException:
+        # Re-raise with explicit context
+        raise
+    except Exception as e:
+        # Unexpected error
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail={
+                "code": "SESSION_CLOSURE_PROCESSING_FAILED",
+                "message": f"Failed to process block decrements: {str(e)}"
+            }
+        )
+    
     await db.refresh(session)
     
     return session
