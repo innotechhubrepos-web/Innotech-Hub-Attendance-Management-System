@@ -65,7 +65,7 @@ def test_list_notifications_empty(mock_user):
     
     original_get_notifications = NotificationService.get_notifications
     
-    async def mock_get_notifications(self, user_id, status_filter=None):
+    async def mock_get_notifications(self, user_id, status_filter=None, type_filter=None):
         return []
     
     NotificationService.get_notifications = mock_get_notifications
@@ -117,7 +117,7 @@ def test_list_notifications_returns_unread_and_read(mock_user):
     original_init = NotificationService.__init__
     original_get_notifications = NotificationService.get_notifications
     
-    async def mock_get_notifications(self, user_id, status_filter=None):
+    async def mock_get_notifications(self, user_id, status_filter=None, type_filter=None):
         if status_filter is None:
             return [unread, read]
         elif status_filter == NotificationStatus.UNREAD:
@@ -167,7 +167,7 @@ def test_list_notifications_filters_by_unread(mock_user):
     
     original_get_notifications = NotificationService.get_notifications
     
-    async def mock_get_notifications(self, user_id, status_filter=None):
+    async def mock_get_notifications(self, user_id, status_filter=None, type_filter=None):
         if status_filter == NotificationStatus.UNREAD:
             return [unread]
         return []
@@ -186,6 +186,183 @@ def test_list_notifications_filters_by_unread(mock_user):
     finally:
         app.dependency_overrides.clear()
         NotificationService.get_notifications = original_get_notifications
+
+
+def test_list_notifications_filters_by_type_block_applied(mock_user):
+    """Test list_notifications filters by BLOCK_APPLIED type."""
+    block_notif = create_mock_notification(
+        mock_user.id,
+        "Blocking Action",
+        "You have been blocked",
+        status=NotificationStatus.UNREAD
+    )
+    block_notif.type = NotificationType.BLOCK_APPLIED
+    
+    check_in_notif = create_mock_notification(
+        mock_user.id,
+        "Check In",
+        "You checked in",
+        status=NotificationStatus.UNREAD
+    )
+    check_in_notif.type = NotificationType.CHECK_IN
+    
+    async def override_get_current_user():
+        return mock_user
+    
+    async def mock_get_db():
+        return MagicMock()
+    
+    from app.core.database import get_db
+    from app.services.notification_service import NotificationService
+    
+    app.dependency_overrides[get_current_user] = override_get_current_user
+    app.dependency_overrides[get_db] = mock_get_db
+    
+    original_get_notifications = NotificationService.get_notifications
+    
+    async def mock_get_notifications(self, user_id, status_filter=None, type_filter=None):
+        all_notifs = [block_notif, check_in_notif]
+        if type_filter:
+            return [n for n in all_notifs if n.type == type_filter]
+        return all_notifs
+    
+    NotificationService.get_notifications = mock_get_notifications
+    
+    try:
+        client = TestClient(app)
+        response = client.get("/notifications?type=BLOCK_APPLIED")
+        
+        assert response.status_code == 200
+        data = response.json()
+        assert data["success"] is True
+        assert len(data["data"]) == 1
+        assert data["data"][0]["type"] == "BLOCK_APPLIED"
+    finally:
+        app.dependency_overrides.clear()
+        NotificationService.get_notifications = original_get_notifications
+
+
+def test_list_notifications_filters_by_type_check_in(mock_user):
+    """Test list_notifications filters by CHECK_IN type."""
+    block_notif = create_mock_notification(
+        mock_user.id,
+        "Blocking Action",
+        "You have been blocked",
+        status=NotificationStatus.UNREAD
+    )
+    block_notif.type = NotificationType.BLOCK_APPLIED
+    
+    check_in_notif = create_mock_notification(
+        mock_user.id,
+        "Check In",
+        "You checked in",
+        status=NotificationStatus.UNREAD
+    )
+    check_in_notif.type = NotificationType.CHECK_IN
+    
+    async def override_get_current_user():
+        return mock_user
+    
+    async def mock_get_db():
+        return MagicMock()
+    
+    from app.core.database import get_db
+    from app.services.notification_service import NotificationService
+    
+    app.dependency_overrides[get_current_user] = override_get_current_user
+    app.dependency_overrides[get_db] = mock_get_db
+    
+    original_get_notifications = NotificationService.get_notifications
+    
+    async def mock_get_notifications(self, user_id, status_filter=None, type_filter=None):
+        all_notifs = [block_notif, check_in_notif]
+        if type_filter:
+            return [n for n in all_notifs if n.type == type_filter]
+        return all_notifs
+    
+    NotificationService.get_notifications = mock_get_notifications
+    
+    try:
+        client = TestClient(app)
+        response = client.get("/notifications?type=CHECK_IN")
+        
+        assert response.status_code == 200
+        data = response.json()
+        assert data["success"] is True
+        assert len(data["data"]) == 1
+        assert data["data"][0]["type"] == "CHECK_IN"
+    finally:
+        app.dependency_overrides.clear()
+        NotificationService.get_notifications = original_get_notifications
+
+
+def test_list_notifications_filters_by_type_activity_assigned(mock_user):
+    """Test list_notifications filters by ACTIVITY_ASSIGNED type."""
+    activity_notif = create_mock_notification(
+        mock_user.id,
+        "Activity Assigned",
+        "You have been assigned to an activity",
+        status=NotificationStatus.UNREAD
+    )
+    activity_notif.type = NotificationType.ACTIVITY_ASSIGNED
+    
+    async def override_get_current_user():
+        return mock_user
+    
+    async def mock_get_db():
+        return MagicMock()
+    
+    from app.core.database import get_db
+    from app.services.notification_service import NotificationService
+    
+    app.dependency_overrides[get_current_user] = override_get_current_user
+    app.dependency_overrides[get_db] = mock_get_db
+    
+    original_get_notifications = NotificationService.get_notifications
+    
+    async def mock_get_notifications(self, user_id, status_filter=None, type_filter=None):
+        if type_filter == NotificationType.ACTIVITY_ASSIGNED:
+            return [activity_notif]
+        return []
+    
+    NotificationService.get_notifications = mock_get_notifications
+    
+    try:
+        client = TestClient(app)
+        response = client.get("/notifications?type=ACTIVITY_ASSIGNED")
+        
+        assert response.status_code == 200
+        data = response.json()
+        assert data["success"] is True
+        assert len(data["data"]) == 1
+        assert data["data"][0]["type"] == "ACTIVITY_ASSIGNED"
+    finally:
+        app.dependency_overrides.clear()
+        NotificationService.get_notifications = original_get_notifications
+
+
+def test_list_notifications_invalid_type_returns_400(mock_user):
+    """Test list_notifications returns 400 for invalid type."""
+    async def override_get_current_user():
+        return mock_user
+    
+    async def mock_get_db():
+        return MagicMock()
+    
+    from app.core.database import get_db
+    
+    app.dependency_overrides[get_current_user] = override_get_current_user
+    app.dependency_overrides[get_db] = mock_get_db
+    
+    try:
+        client = TestClient(app)
+        response = client.get("/notifications?type=INVALID_TYPE")
+        
+        assert response.status_code == 400
+        data = response.json()
+        assert data["detail"]["code"] == "INVALID_TYPE"
+    finally:
+        app.dependency_overrides.clear()
 
 
 def test_list_notifications_requires_auth():
@@ -363,7 +540,7 @@ def test_list_notifications_response_structure(mock_user):
     
     original_get_notifications = NotificationService.get_notifications
     
-    async def mock_get_notifications(self, user_id, status_filter=None):
+    async def mock_get_notifications(self, user_id, status_filter=None, type_filter=None):
         return [notif]
     
     NotificationService.get_notifications = mock_get_notifications

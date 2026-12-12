@@ -9,7 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.database import get_db
 from app.core.security import get_current_user
 from app.models.user import User
-from app.models.notification import NotificationStatus
+from app.models.notification import NotificationStatus, NotificationType
 from app.services.notification_service import NotificationService
 
 router = APIRouter()
@@ -30,14 +30,15 @@ def _serialize_notification(notification):
 @router.get("")
 async def list_notifications(
     status: Optional[str] = Query(None, description="Filter by read/unread status (UNREAD or READ)"),
+    type: Optional[str] = Query(None, description="Filter by notification type (e.g., BLOCK_APPLIED, CHECK_IN)"),
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
 ):
     """
     List notifications for the authenticated user.
     
-    Per API_contract.md: Returns notifications filtered by optional status (UNREAD/READ).
-    Default returns both unread and read notifications.
+    Per API_contract.md: Returns notifications filtered by optional status (UNREAD/READ) and type.
+    Default returns both unread and read notifications of all types.
     """
     service = NotificationService(db)
     
@@ -50,13 +51,26 @@ async def list_notifications(
             status_filter = NotificationStatus.READ
         else:
             raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
+                status_code=400,
                 detail={"code": "INVALID_STATUS", "message": "Status must be UNREAD or READ"}
+            )
+    
+    # Parse type filter
+    type_filter = None
+    if type:
+        try:
+            type_filter = NotificationType(type)
+        except ValueError:
+            valid_types = [t.value for t in NotificationType]
+            raise HTTPException(
+                status_code=400,
+                detail={"code": "INVALID_TYPE", "message": f"Type must be one of: {', '.join(valid_types)}"}
             )
     
     notifications = await service.get_notifications(
         user_id=current_user.id,
-        status_filter=status_filter
+        status_filter=status_filter,
+        type_filter=type_filter
     )
     
     items = [_serialize_notification(n) for n in notifications]
