@@ -170,6 +170,15 @@ async def check_in(
     )
     db.add(audit_record)
 
+    # Decrement block counter if volunteer has ACTIVE block after successful check-in.
+    # Per API_contract.md: After each eligible event, remaining count decreases automatically.
+    # When remaining count reaches zero, block status changes to COMPLETED.
+    from app.services.block_service import BlockService
+    block_service = BlockService(db)
+    active_block = await block_service.get_user_active_block(member_id)
+    if active_block:
+        await block_service.decrement_block_count(active_block.id)
+
     # Commit all changes atomically
     await db.commit()
     await db.refresh(attendance)
