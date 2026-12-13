@@ -234,45 +234,58 @@ async def process_session_closure(session_id: UUID, db: AsyncSession) -> bool:
     Process block counter decrements for a closed session with atomic exactly-once semantics.
     
     This function:
-    1. Uses atomic database transition: WHERE status != 'closed' AND blocks_processed_at IS NULL
-    2. Decrements block counters for eligible attendees (PRESENT, LATE, PENDING_VERIFICATION)
-    3. Records audit events for each decrement
-    4. Sets blocks_processed_at timestamp atomically
+    1. Atomically marks session as processed via UPDATE with RETURNING (database-level lock)
+    2. Only proceeds if exactly one row is updated (won the concurrency race)
+    3. Decrements block counters for eligible attendees (PRESENT, LATE, PENDING_VERIFICATION)
+    4. Records audit events for each decrement
     5. Rolls back entire transaction if audit recording fails
     
     Eligible attendees are those with:
     - final_status = PRESENT, LATE, or PENDING_VERIFICATION
     - ACTIVE volunteer block
-    - REMOVED blocks are never decremented (checked in query)
+    - REMOVED blocks are never decremented (implicit via get_user_active_block())
     
     Args:
         session_id: Session ID to process
         db: Database session
         
     Returns:
-        True if blocks were processed, False if session was already processed or not closed
+        True if blocks were processed, False if session was already processed, not closed, or not found
         
     Raises:
         HTTPException: If audit recording fails (transaction will rollback)
     """
-    # Atomic exactly-once check using database constraint:
-    # Only proceed if session status is CLOSED and blocks_processed_at is NULL
-    result = await db.execute(
-        select(Session).where(
+    # ATOMIC STEP 1: Conditional UPDATE with RETURNING
+    # Only mark as processed if status=CLOSED and blocks_processed_at IS NULL
+    # This is atomic at the database level: PostgreSQL locks the row and only one transaction succeeds
+    update_stmt = (
+        update(Session)
+        .where(
             and_(
                 Session.id == session_id,
                 Session.status == SessionStatus.CLOSED,
                 Session.blocks_processed_at.is_(None)
             )
         )
+        .values({Session.blocks_processed_at: datetime.now(timezone.utc)})
+        .returning(Session.id)
     )
-    session = result.scalar_one_or_none()
     
-    if not session:
-        # Session not found, not closed, or already processed
+    result = await db.execute(update_stmt)
+    updated_rows = result.fetchall()
+    
+    # Only proceed if exactly one row was updated (atomic success)
+    if not updated_rows:
+        # Session not found, not closed, or already processed by another transaction
         return False
     
-    # Get eligible attendees for this session
+    # STEP 2: Retrieve updated session to get attendee records
+    result = await db.execute(
+        select(Session).where(Session.id == session_id)
+    )
+    session = result.scalar_one()
+    
+    # STEP 3: Get eligible attendees for this session
     # Eligible: PRESENT, LATE, or PENDING_VERIFICATION
     result = await db.execute(
         select(AttendanceRecord).where(
@@ -288,7 +301,7 @@ async def process_session_closure(session_id: UUID, db: AsyncSession) -> bool:
     )
     eligible_attendees = result.scalars().all()
     
-    # For each eligible attendee, check if they have an ACTIVE block and decrement
+    # STEP 4: For each eligible attendee, check if they have an ACTIVE block and decrement
     from app.services.block_service import BlockService
     from app.services.audit_log_service import record_event
     from app.models.activity_history import HistoryCategory, ActivityType
@@ -297,7 +310,7 @@ async def process_session_closure(session_id: UUID, db: AsyncSession) -> bool:
     decremented_blocks_count = 0
     
     for attendee in eligible_attendees:
-        # Get ACTIVE block for this volunteer
+        # Get ACTIVE block for this volunteer (never returns REMOVED blocks)
         active_block = await block_service.get_user_active_block(attendee.member_id)
         
         if active_block:
@@ -335,7 +348,7 @@ async def process_session_closure(session_id: UUID, db: AsyncSession) -> bool:
                     retention_days=730
                 )
             except Exception as e:
-                # Audit recording failure rolls back entire transaction
+                # Audit recording failure rolls back entire transaction (including blocks_processed_at)
                 await db.rollback()
                 raise HTTPException(
                     status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -345,11 +358,7 @@ async def process_session_closure(session_id: UUID, db: AsyncSession) -> bool:
                     }
                 )
     
-    # Mark blocks as processed atomically
-    session.blocks_processed_at = datetime.now(timezone.utc)
-    await db.flush()
-    
-    # Record session closure event (may also fail with rollback)
+    # STEP 5: Record session closure event (may also fail with rollback)
     try:
         await record_event(
             db=db,
@@ -368,7 +377,7 @@ async def process_session_closure(session_id: UUID, db: AsyncSession) -> bool:
             retention_days=730
         )
     except Exception as e:
-        # Audit recording failure rolls back entire transaction
+        # Audit recording failure rolls back entire transaction (including blocks_processed_at)
         await db.rollback()
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -378,7 +387,8 @@ async def process_session_closure(session_id: UUID, db: AsyncSession) -> bool:
             }
         )
     
-    # Commit entire transaction atomically
+    # STEP 6: Commit entire transaction atomically
+    # Conditional UPDATE is now committed along with block decrements and audit records
     await db.commit()
     
     return True
