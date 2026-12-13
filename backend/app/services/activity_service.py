@@ -280,7 +280,9 @@ async def list_activities(
     category: Optional[str] = None,
     priority: Optional[str] = None,
     status: Optional[str] = None,
-    assigned_member: Optional[UUID] = None
+    assigned_member: Optional[UUID] = None,
+    skip: int = 0,
+    limit: int = 100
 ) -> List[Activity]:
     """
     List activities (filtered by role and optional search/filter parameters).
@@ -292,6 +294,8 @@ async def list_activities(
     - status: Exact match on status (DRAFT, PUBLISHED, CANCELLED, ARCHIVED)
     - assigned_member: Filter by assigned member
     - session_id: Filter by session (existing)
+    - skip: Number of records to skip (pagination)
+    - limit: Number of records to return (pagination, max 1000)
     
     Args:
         db: Database session
@@ -303,6 +307,8 @@ async def list_activities(
         priority: Optional priority filter
         status: Optional status filter
         assigned_member: Optional assigned member filter
+        skip: Number of records to skip (default 0)
+        limit: Number of records to return (default 100, max 1000)
         
     Returns:
         List of Activity objects with assignment_count populated
@@ -369,6 +375,9 @@ async def list_activities(
     
     # Order by creation date (newest first)
     query = query.order_by(Activity.created_at.desc())
+    
+    # Apply pagination (skip/limit)
+    query = query.offset(skip).limit(limit)
     
     # Execute query
     result = await db.execute(query)

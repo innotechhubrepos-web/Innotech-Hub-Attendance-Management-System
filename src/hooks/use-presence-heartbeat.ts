@@ -28,6 +28,8 @@ export interface UsePresenceHeartbeatOptions {
   intervalSeconds?: number
   /** Set false to stop reporting (e.g. after checkout, or off-screen). */
   enabled?: boolean
+  /** Callback when heartbeat is stopping (for cleanup like checkout). */
+  onStop?: () => void
 }
 
 export interface PresenceHeartbeatState {
@@ -49,6 +51,7 @@ export function usePresenceHeartbeat({
   attendanceId,
   intervalSeconds = DEFAULT_INTERVAL_SECONDS,
   enabled = true,
+  onStop,
 }: UsePresenceHeartbeatOptions): PresenceHeartbeatState {
   const [sentCount, setSentCount] = useState(0)
   const [failureCount, setFailureCount] = useState(0)
@@ -143,8 +146,10 @@ export function usePresenceHeartbeat({
     return () => {
       activeRef.current = false
       clearInterval(timer)
+      // Call onStop callback when monitoring stops (cleanup like checkout)
+      onStop?.()
     }
-  }, [enabled, attendanceId, intervalSeconds, sendBeat])
+  }, [enabled, attendanceId, intervalSeconds, sendBeat, onStop])
 
   return {
     sentCount,

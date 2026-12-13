@@ -110,6 +110,35 @@ describe('attendanceService', () => {
     expect(mockedApi.get).toHaveBeenCalledWith('/attendance/history')
     expect(result[0].session_id).toBe('s1')
   })
+
+  it('posts checkout via POST /attendance/check-out', async () => {
+    const { attendanceService } = await import('./attendance-service')
+    mockedApi.post.mockResolvedValue({
+      data: {
+        id: 'att1',
+        check_out_time: '2026-08-01T10:15:00Z',
+        final_status: 'present',
+      },
+    })
+
+    const result = await attendanceService.checkOut(
+      'att1',
+      12.9,
+      77.5,
+      5,
+      '2026-08-01T10:15:00Z'
+    )
+
+    expect(mockedApi.post).toHaveBeenCalledWith('/attendance/check-out', {
+      attendance_id: 'att1',
+      latitude: 12.9,
+      longitude: 77.5,
+      accuracy: 5,
+      captured_at: '2026-08-01T10:15:00Z',
+    })
+    expect(result.id).toBe('att1')
+    expect(result.check_out_time).toBe('2026-08-01T10:15:00Z')
+  })
 })
 
 describe('reportingService', () => {

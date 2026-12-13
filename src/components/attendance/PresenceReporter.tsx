@@ -12,6 +12,8 @@ export interface PresenceReporterProps {
   intervalSeconds?: number
   /** Stop reporting (session ended, or the member opted out). */
   enabled?: boolean
+  /** Callback when heartbeat stops (for cleanup like checkout). */
+  onStop?: () => void | Promise<void>
 }
 
 /**
@@ -27,8 +29,9 @@ export function PresenceReporter({
   attendanceId,
   intervalSeconds,
   enabled = true,
+  onStop,
 }: PresenceReporterProps) {
-  const heartbeat = usePresenceHeartbeat({ attendanceId, intervalSeconds, enabled })
+  const heartbeat = usePresenceHeartbeat({ attendanceId, intervalSeconds, enabled, onStop })
 
   const reporting = enabled && heartbeat.failureCount === 0
 

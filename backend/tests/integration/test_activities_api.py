@@ -1419,6 +1419,98 @@ async def test_list_activities_invalid_priority_filter(admin_token, override_get
 
 
 @pytest.mark.asyncio
+async def test_list_activities_pagination_skip_limit(admin_token, override_get_db):
+    """Test GET /activities?skip=0&limit=10 - Pagination works correctly."""
+    token = admin_token
+    
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        # Create 5 activities
+        for i in range(5):
+            await client.post(
+                "/activities",
+                json={
+                    "session_id": None,
+                    "title": f"Activity {i+1}",
+                    "description": f"Description {i+1}",
+                    "category": "Testing",
+                    "priority": "HIGH"
+                },
+                headers={"Authorization": f"Bearer {token}"}
+            )
+        
+        # Test skip=0, limit=2 (should return 2 items)
+        response = await client.get(
+            "/activities?skip=0&limit=2",
+            headers={"Authorization": f"Bearer {token}"}
+        )
+        
+        assert response.status_code == 200
+        data = response.json()
+        assert len(data) == 2  # Only 2 items returned (limit=2)
+        
+        # Test skip=2, limit=2 (should return 2 items, skipping first 2)
+        response = await client.get(
+            "/activities?skip=2&limit=2",
+            headers={"Authorization": f"Bearer {token}"}
+        )
+        
+        assert response.status_code == 200
+        data = response.json()
+        assert len(data) == 2  # 2 more items
+        
+        # Test skip=4, limit=5 (should return 1 item, only 1 left after skipping 4)
+        response = await client.get(
+            "/activities?skip=4&limit=5",
+            headers={"Authorization": f"Bearer {token}"}
+        )
+        
+        assert response.status_code == 200
+        data = response.json()
+        assert len(data) == 1  # Only 1 item left
+        
+        # Test skip=5, limit=10 (should return empty list)
+        response = await client.get(
+            "/activities?skip=5&limit=10",
+            headers={"Authorization": f"Bearer {token}"}
+        )
+        
+        assert response.status_code == 200
+        data = response.json()
+        assert len(data) == 0  # No items left
+
+
+@pytest.mark.asyncio
+async def test_list_activities_pagination_default_values(admin_token, override_get_db):
+    """Test GET /activities - Default pagination (skip=0, limit=100)."""
+    token = admin_token
+    
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        # Create 3 activities
+        for i in range(3):
+            await client.post(
+                "/activities",
+                json={
+                    "session_id": None,
+                    "title": f"Activity {i+1}",
+                    "description": f"Description {i+1}",
+                    "category": "Testing",
+                    "priority": "HIGH"
+                },
+                headers={"Authorization": f"Bearer {token}"}
+            )
+        
+        # Test default pagination (no skip/limit specified)
+        response = await client.get(
+            "/activities",
+            headers={"Authorization": f"Bearer {token}"}
+        )
+        
+        assert response.status_code == 200
+        data = response.json()
+        assert len(data) == 3  # All 3 items returned with default limit
+
+
+@pytest.mark.asyncio
 async def test_list_activities_invalid_status_filter(admin_token, override_get_db):
     """Test GET /activities?status=INVALID - Returns empty list for invalid status."""
     token = admin_token

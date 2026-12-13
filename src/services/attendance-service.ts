@@ -20,6 +20,7 @@ interface AttendancePhotoUploadResponse {
  * Attendance API — per API_contract.md → Attendance / Check-in.
  * - POST /attendance/check-in: multipart (session_id, latitude, longitude, gps_accuracy_meters, photo file)
  * - POST /attendance/photos: upload photo for offline check-in reference (device_id, photo file)
+ * - POST /attendance/check-out: end attendance session (attendance_id, latitude, longitude, accuracy, captured_at)
  * - GET  /attendance/history: bare array of history items
  *
  * Emergency leave is handled by the Emergency Tickets module (ticket-service.ts),
@@ -108,6 +109,44 @@ export const attendanceService = {
     } catch (err) {
       logger.error('Failed to get current session:', err)
       return null
+    }
+  },
+
+  /**
+   * POST /attendance/check-out — End an attendance session.
+   * Submits final GPS location and captures the checkout timestamp.
+   * 
+   * Per Phase 2+: Members can explicitly check out before session timeout.
+   * This provides an audit trail for early exits and allows presence monitoring cleanup.
+   *
+   * @param attendanceId - Attendance record ID (from check-in response)
+   * @param latitude - Final GPS latitude
+   * @param longitude - Final GPS longitude
+   * @param accuracy - GPS accuracy in meters
+   * @param capturedAt - ISO 8601 timestamp when location was captured
+   * @returns Checkout response with confirmation
+   */
+  async checkOut(
+    attendanceId: string,
+    latitude: number,
+    longitude: number,
+    accuracy: number,
+    capturedAt: string,
+  ): Promise<{ id: string; check_out_time: string; final_status: string }> {
+    const payload = {
+      attendance_id: attendanceId,
+      latitude,
+      longitude,
+      accuracy,
+      captured_at: capturedAt,
+    }
+
+    try {
+      const { data } = await api.post<unknown>('/attendance/check-out', payload)
+      return data as { id: string; check_out_time: string; final_status: string }
+    } catch (err) {
+      logger.error('Failed to check out:', err)
+      throw err
     }
   },
 }

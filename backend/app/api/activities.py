@@ -33,10 +33,12 @@ async def list_activities(
     priority: Optional[str] = Query(None, description="Exact match on priority (HIGH, MEDIUM, LOW, CRITICAL)"),
     status: Optional[str] = Query(None, description="Exact match on status (DRAFT, PUBLISHED, CANCELLED, ARCHIVED)"),
     assigned_member: Optional[UUID] = Query(None, description="Filter by assigned member"),
+    skip: int = Query(0, ge=0, description="Number of records to skip (pagination)"),
+    limit: int = Query(100, ge=1, le=1000, description="Number of records to return (pagination, max 1000)"),
     current_user = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
 ):
-    """List activities (role-based filtering with optional search/filter parameters)."""
+    """List activities (role-based filtering with optional search/filter parameters and pagination)."""
     # Support both 'search' (new) and 'title' (deprecated) parameters
     search_term = search or title
     
@@ -48,6 +50,8 @@ async def list_activities(
         title=search_term,
         category=category,
         priority=priority,
+        skip=skip,
+        limit=limit,
         status=status,
         assigned_member=assigned_member
     )

@@ -341,6 +341,31 @@ export function MemberCheckInPage() {
           <PresenceReporter
             attendanceId={attendanceRecord.id}
             intervalSeconds={session.gps_update_interval}
+            enabled={true}
+            onStop={async () => {
+              // Checkout when presence monitoring stops
+              try {
+                const position = await new Promise<GeolocationPosition>((resolve, reject) => {
+                  navigator.geolocation.getCurrentPosition(resolve, reject, {
+                    enableHighAccuracy: true,
+                    timeout: 20000,
+                    maximumAge: 0,
+                  })
+                })
+                
+                await attendanceService.checkOut(
+                  attendanceRecord.id,
+                  position.coords.latitude,
+                  position.coords.longitude,
+                  position.coords.accuracy,
+                  new Date(position.timestamp).toISOString()
+                )
+                logger.info('Checkout successful')
+              } catch (err) {
+                logger.error('Checkout failed:', err)
+                // Non-fatal: checkout can fail and monitoring still stops
+              }
+            }}
           />
         )}
       </div>
