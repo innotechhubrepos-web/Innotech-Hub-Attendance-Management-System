@@ -48,19 +48,18 @@ export const activityManagementService = {
    * Filtered by user role: admins see all, members see assigned activities.
    *
    * Backend returns a bare array: List[ActivityRead] → [{...}, {...}]
-   * Frontend expects pagination envelope: { items: [...], total, skip, limit }
-   * This wrapper transforms the bare array into the expected shape.
+   * Backend applies skip/limit but does NOT return total_count.
+   * Frontend cannot determine total without a separate API call.
    *
    * Note: Backend Activity records include all fields but assignment_count
    * must be derived or defaulted.
    *
    * @param filters - Query filters and pagination
-   * @returns Paginated list of activities
+   * @returns Paginated list of activities with best-effort total calculation
    */
   async listActivities(filters?: ActivityFilters): Promise<ActivityListResponse> {
     const { data } = await api.get<Activity[]>('/activities', { params: filters })
     
-    // Backend returns bare array - wrap it in pagination envelope
     // Transform Activity[] to ActivityListItem[] by extracting list fields
     const items = data.map((activity) => ({
       id: activity.id,
@@ -75,15 +74,43 @@ export const activityManagementService = {
       created_by_name: activity.created_by_name,
       created_date: activity.created_date,
       due_date: activity.due_date,
-      assignment_count: activity.assignments?.length ?? 0, // Count assignments or default to 0
-      progress: 0, // Simplified - backend may provide actual progress
+      assignment_count: activity.assignments?.length ?? 0,
+      progress: 0,
     }))
+
+    // Backend does not return total_count in the response.
+    // We can only infer:
+    // - On first page (skip=0): total >= items.length (might be more if limit hit)
+    // - On other pages: total is unknown (could be items.length + skip, but could be less)
+    // 
+    // Safe heuristic: If we got fewer items than limit, we're at the end
+    // Otherwise, we cannot determine the true total
+    const skip = filters?.skip ?? 0
+    const limit = filters?.limit ?? 100
+    const pageSize = data.length
+
+    let total: number
+    if (skip === 0 && pageSize < limit) {
+      // First page and got fewer than limit → this is the entire result set
+      total = pageSize
+    } else if (skip > 0 && pageSize === 0) {
+      // Requested beyond available data → total must be <= skip
+      total = skip
+    } else if (skip === 0) {
+      // First page and got exactly limit items → could be more data
+      // Use length as lower bound; actual total unknown
+      total = pageSize
+    } else {
+      // Middle page with data → cannot determine total
+      // Use length as page size; actual total unknown
+      total = pageSize
+    }
 
     return {
       items,
-      total: data.length,
-      skip: filters?.skip ?? 0,
-      limit: filters?.limit ?? 10,
+      total,
+      skip,
+      limit,
     }
   },
 
@@ -205,12 +232,34 @@ export const activityManagementService = {
    * GET /activities/{id}/assignments
    * List all assignments for an activity.
    *
+   * Backend returns: { success: true, message: "...", data: [...] }
+   * This method unwraps the envelope to return bare array.
+   *
    * @param activityId - Activity ID
    * @returns Array of assignments
    */
   async getActivityAssignments(activityId: string): Promise<Assignment[]> {
-    const { data } = await api.get<Assignment[]>(`/activities/${activityId}/assignments`)
-    return data
+    const { data } = await api.get<{
+      success: boolean
+      message: string
+      data: Array<{
+        assignment_id: string
+        member_id: string
+        member_name: string
+        status: string
+        assigned_at: string
+      }>
+    }>(`/activities/${activityId}/assignments`)
+    
+    // Unwrap envelope and map backend fields to frontend interface
+    return data.data.map((item) => ({
+      id: item.assignment_id,
+      activity_id: activityId,
+      assigned_to_user_id: item.member_id,
+      assigned_to_name: item.member_name,
+      status: item.status as AssignmentStatus,
+      assigned_date: item.assigned_at,
+    } as Assignment))
   },
 
   /**

@@ -79,8 +79,69 @@ describe('activityManagementService', () => {
         items: [],
         total: 0,
         skip: 0,
-        limit: 10,
+        limit: 100,  // Backend default is 100, not 10
       })
+    })
+
+    it('should calculate pagination correctly when first page is not full', async () => {
+      // First page, got fewer items than limit → we know the total
+      const mockResponse = Array(5).fill({ 
+        id: 'act1', 
+        title: 'Activity', 
+        status: 'PUBLISHED',
+        category: 'training',
+        priority: 'medium',
+        assignments: []
+      })
+
+      vi.mocked(api.get).mockResolvedValue({ data: mockResponse })
+
+      const filters = { skip: 0, limit: 20 }
+      const result = await activityManagementService.listActivities(filters)
+
+      // With 5 items on first page when limit is 20, total must be exactly 5
+      expect(result.total).toBe(5)
+      expect(result.items).toHaveLength(5)
+      expect(result.skip).toBe(0)
+      expect(result.limit).toBe(20)
+    })
+
+    it('should handle page 2 with data', async () => {
+      // Page 2 (skip=100, limit=50) with full page of data
+      // Cannot determine true total, so total = items.length (conservative)
+      const mockResponse = Array(50).fill({ 
+        id: 'act1', 
+        title: 'Activity', 
+        status: 'PUBLISHED',
+        category: 'training',
+        priority: 'medium',
+        assignments: []
+      })
+
+      vi.mocked(api.get).mockResolvedValue({ data: mockResponse })
+
+      const filters = { skip: 100, limit: 50 }
+      const result = await activityManagementService.listActivities(filters)
+
+      // Page 2 with full page of data
+      expect(result.total).toBe(50)
+      expect(result.items).toHaveLength(50)
+      expect(result.skip).toBe(100)
+      expect(result.limit).toBe(50)
+    })
+
+    it('should handle request beyond available data', async () => {
+      // Requested skip=1000, limit=50 but got no data (don't exist)
+      const mockResponse: never[] = []
+
+      vi.mocked(api.get).mockResolvedValue({ data: mockResponse })
+
+      const filters = { skip: 1000, limit: 50 }
+      const result = await activityManagementService.listActivities(filters)
+
+      expect(result.total).toBe(1000)  // Total is at most skip position
+      expect(result.items).toHaveLength(0)
+      expect(result.skip).toBe(1000)
     })
   })
 
@@ -252,6 +313,73 @@ describe('activityManagementService', () => {
 
       expect(api.delete).toHaveBeenCalledWith('/assignments/assign1')
       expect(result).toEqual(mockResponse)
+    })
+  })
+
+  describe('getActivityAssignments', () => {
+    it('should unwrap enveloped assignment list response from GET /activities/{id}/assignments', async () => {
+      const activityId = 'act1'
+      const mockEnvelope = {
+        success: true,
+        message: 'Assignments retrieved successfully.',
+        data: [
+          {
+            assignment_id: 'assign1',
+            member_id: 'user1',
+            member_name: 'Alice Johnson',
+            status: 'assigned',
+            assigned_at: '2026-08-01T10:00:00Z'
+          },
+          {
+            assignment_id: 'assign2',
+            member_id: 'user2',
+            member_name: 'Bob Smith',
+            status: 'assigned',
+            assigned_at: '2026-08-02T11:00:00Z'
+          }
+        ]
+      }
+
+      vi.mocked(api.get).mockResolvedValue({ data: mockEnvelope })
+
+      const result = await activityManagementService.getActivityAssignments(activityId)
+
+      expect(api.get).toHaveBeenCalledWith(`/activities/${activityId}/assignments`)
+      expect(result).toHaveLength(2)
+      
+      // Verify field mapping: snake_case backend → camelCase frontend
+      expect(result[0]).toMatchObject({
+        id: 'assign1',
+        activity_id: activityId,
+        assigned_to_user_id: 'user1',
+        assigned_to_name: 'Alice Johnson',
+        status: 'assigned',
+        assigned_date: '2026-08-01T10:00:00Z'
+      })
+      
+      expect(result[1]).toMatchObject({
+        id: 'assign2',
+        activity_id: activityId,
+        assigned_to_user_id: 'user2',
+        assigned_to_name: 'Bob Smith',
+        status: 'assigned',
+        assigned_date: '2026-08-02T11:00:00Z'
+      })
+    })
+
+    it('should handle empty assignment list', async () => {
+      const activityId = 'act-with-no-assignments'
+      const mockEnvelope = {
+        success: true,
+        message: 'Assignments retrieved successfully.',
+        data: []
+      }
+
+      vi.mocked(api.get).mockResolvedValue({ data: mockEnvelope })
+
+      const result = await activityManagementService.getActivityAssignments(activityId)
+
+      expect(result).toEqual([])
     })
   })
 

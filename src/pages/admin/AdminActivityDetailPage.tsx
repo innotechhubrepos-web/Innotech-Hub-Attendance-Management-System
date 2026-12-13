@@ -1,14 +1,15 @@
 ﻿import { logger } from '@/lib/logger'
 /**
- * Admin Activity Detail Page — Phase 3 Milestone 12
+ * Admin Activity Detail Page — Phase 3 Milestone 12 + Stage 5 D4
  *
  * Displays full activity details, assignments, progress, evidence, and reviews.
  * Supports editing, lifecycle transitions, and administrative actions.
+ * D4: Added assignment dialog for conflict detection (409 handling).
  */
 
 import { useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import { AlertCircle, Edit2, Archive, XCircle, Loader2, Copy } from 'lucide-react'
+import { AlertCircle, Edit2, Archive, XCircle, Loader2, Copy, Users } from 'lucide-react'
 import {
   useActivity,
   // useDeleteActivity, // REMOVED: Not in API Contract - use useArchiveActivity or useCancelActivity
@@ -18,6 +19,7 @@ import {
   useDuplicateActivity,
   // useEligibleVolunteers, // DEPRECATED: Not in API Contract
 } from '@/hooks/use-activity-management'
+import { useAssignmentMembers } from '@/hooks/use-assignment-members'
 import {
   getActivityStatusLabel,
   getActivityStatusColor,
@@ -32,6 +34,7 @@ import {
 } from '@/lib/activity-utils'
 import { isApiError } from '@/lib/api'
 // import { BulkAssignmentDialog } from '@/components/BulkAssignmentDialog' // DEPRECATED: Not in API Contract
+import { AssignmentDialog } from '@/components/AssignmentDialog'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Alert, AlertDescription } from '@/components/ui/alert'
@@ -42,6 +45,7 @@ export function AdminActivityDetailPage() {
   const navigate = useNavigate()
   const [showConfirmDialog, setShowConfirmDialog] = useState(false)
   const [confirmAction, setConfirmAction] = useState<'cancel' | 'archive' | null>(null)
+  const [showAssignmentDialog, setShowAssignmentDialog] = useState(false)
   // const [showBulkAssignment, setShowBulkAssignment] = useState(false) // DEPRECATED: Bulk assignment not in API Contract
 
   // Fetch activity details
@@ -317,11 +321,21 @@ export function AdminActivityDetailPage() {
       </div>
 
       {/* Assignments Section */}
-      {activity.assignments && activity.assignments.length > 0 && (
-        <Card>
-          <CardHeader>
-            <CardTitle>Assignments ({activity.assignments.length})</CardTitle>
-          </CardHeader>
+      <Card>
+        <CardHeader className="flex flex-row items-center justify-between">
+          <CardTitle>Assignments ({activity.assignments?.length || 0})</CardTitle>
+          {activity.status === 'PUBLISHED' && (
+            <Button
+              onClick={() => setShowAssignmentDialog(true)}
+              className="gap-2"
+              size="sm"
+            >
+              <Users className="h-4 w-4" />
+              Assign Members
+            </Button>
+          )}
+        </CardHeader>
+        {activity.assignments && activity.assignments.length > 0 && (
           <CardContent>
             <div className="space-y-4">
               {activity.assignments.map((assignment) => (
@@ -339,8 +353,13 @@ export function AdminActivityDetailPage() {
               ))}
             </div>
           </CardContent>
-        </Card>
-      )}
+        )}
+        {(!activity.assignments || activity.assignments.length === 0) && (
+          <CardContent className="text-sm text-gray-500 text-center py-6">
+            No assignments yet. {activity.status === 'PUBLISHED' ? 'Click "Assign Members" to get started.' : 'Publish the activity to enable assignments.'}
+          </CardContent>
+        )}
+      </Card>
 
       {/* TODO: Admin progress view - Redesign in future module
           API Contract Progress is now per-assignment updates, not aggregate.
@@ -417,6 +436,16 @@ export function AdminActivityDetailPage() {
       )}
 
       {/* Bulk Assignment Dialog REMOVED: Not in API Contract - use individual assignment instead */}
+      
+      {/* Assignment Dialog - Stage 5 D4 */}
+      <AssignmentDialog
+        activityId={activityId || ''}
+        activityTitle={activity?.title || ''}
+        open={showAssignmentDialog}
+        onOpenChange={setShowAssignmentDialog}
+      />
+      />
     </div>
   )
 }
+
